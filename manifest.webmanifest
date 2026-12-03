@@ -1,0 +1,19 @@
+{
+ "name": "ترددات القنوات الفضائية",
+ "short_name": "ترددات",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f6f7f9",
+ "theme_color": "#0e7c6b",
+ "lang": "ar",
+ "dir": "rtl",
+ "icons": [
+  {
+   "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7c6b'/%3E%3Cpath d='M14 40a18 18 0 0 1 36 0' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='4' fill='white'/%3E%3C/svg%3E",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
