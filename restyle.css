@@ -12,3 +12,8 @@ input,select,textarea{border:1px solid var(--line,#dde2e8);border-radius:8px;min
 @media(max-width:600px){.hero-img{height:150px}}
 :root{--bg:#fff;--card:#f4f6f8;--ink:#1a1d21;--line:#dde2e8;--muted:#5b6470;--accent:#0b6b4d;--accent-2:#0b6b4d;--soft:#e7f3ee;--warn:#8a5a12}.hero h1{text-align:center}.wrap{max-width:1000px}
 @media(prefers-color-scheme:dark){html{background:#fff;filter:invert(.92) hue-rotate(180deg)}html img,html video,html canvas,html picture,html iframe{filter:invert(1) hue-rotate(180deg)}}
+
+.emptyhelp{background:#f4f6f8;border:1px solid #dde2e8;border-radius:10px;padding:14px 16px;line-height:1.8}
+.emptyhelp p{margin:.3em 0}
+.suggs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+a.sugg{background:#fff;border:1px solid #dde2e8;border-radius:999px;padding:3px 12px;color:#0b6b4d}

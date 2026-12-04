@@ -223,6 +223,7 @@ details.tps[open]>summary{border-radius:12px 12px 0 0}
   <section id="results" class="results" hidden>
     <h2 id="results-title">نتيجة البحث</h2>
     <div class="rtable-wrap"><table class="rtable"><thead><tr><th>القناة</th><th>التردد</th><th>الاستقطاب</th><th>معدل الترميز</th><th>FEC</th><th>النظام</th><th>التشفير</th><th>آخر تحديث</th><th>القمر</th></tr></thead><tbody id="result-body"></tbody></table></div>
+    <div id="empty-help" class="emptyhelp" hidden></div>
   </section>
   <section class="block" id="sats">
     <h2>الأقمار</h2>
@@ -291,10 +292,44 @@ document.addEventListener('DOMContentLoaded',initReports);
       cnt=document.getElementById('qcount'), fe=document.getElementById('s-enc'), fh=document.getElementById('s-hd'), fs=document.getElementById('s-sat');
   if(!q||!body) return;
   function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  var TR={msr:'مصر',misr:'مصر',masr:'مصر',egypt:'مصر',quran:'قران',koran:'قران',nile:'نايل',nilesat:'نايل سات',life:'لايف',sport:'سبورت',sports:'سبورت',news:'نيوز',kids:'كيدز',cinema:'سينما',drama:'دراما',music:'ميوزك',aljazeera:'الجزيرة',jazeera:'الجزيرة',arabiya:'العربية',alarabiya:'العربية',hd:'hd',sat:'سات',ahly:'الاهلي',zamalek:'الزمالك',cairo:'القاهرة',cbc:'سي بي سي',dmc:'دي ام سي',ten:'تن',iraq:'العراق',saudi:'السعودية',kuwait:'الكويت',dubai:'دبي',abu:'ابو',dhabi:'ظبي',mekka:'مكة',makkah:'مكة',sunna:'السنة',hayah:'الحياة',nahar:'النهار'};
+  var STOP={'قناه':1,'قنوات':1,'تردد':1,'ترددات':1,'channel':1,'channels':1,'frequency':1};
+  function expand(t){
+    var out=[t], toks=normAr(t).split(' ').filter(function(w){return !STOP[w];}), tr=[], ch=false;
+    if(toks.length&&toks.join(' ')!==normAr(t)) out.push(toks.join(' '));
+    for(var i=0;i<toks.length;i++){ var m=TR[toks[i]]; if(m){ tr.push(m); ch=true; } else tr.push(toks[i]); }
+    if(ch) out.push(tr.join(' '));
+    var AR={'مصر':'masr','قران':'quran','نايل':'nile','لايف':'life','سبورت':'sport','نيوز':'news'}, la=[], ch2=false;
+    for(var j=0;j<toks.length;j++){ if(AR[toks[j]]){ la.push(AR[toks[j]]); ch2=true; } else la.push(toks[j]); }
+    if(ch2) out.push(la.join(' '));
+    return out;
+  }
+  function suggest(term){
+    var best=[], nq=normAr(term).replace(/ /g,'');
+    for(var i=0;i<DATA.length;i++){
+      var c=DATA[i], names=[c[0],c[1]];
+      for(var n=0;n<names.length;n++){
+        var nm=normAr(names[n]).replace(/ /g,''); if(nm.length<3) continue;
+        var d=nm.indexOf(nq)>=0||nq.indexOf(nm)>=0 ? 0 : lev(nq.slice(0,nm.length+2),nm.slice(0,nq.length+2));
+        if(d<=2){ best.push([d,names[n]]); break; }
+      }
+    }
+    best.sort(function(a,b){return a[0]-b[0];});
+    var seen={}, out=[];
+    for(var k=0;k<best.length&&out.length<6;k++){ if(!seen[best[k][1]]){ seen[best[k][1]]=1; out.push(best[k][1]); } }
+    return out;
+  }
+  function emptyHelp(term){
+    var sg=suggest(term), h='<p><b>مفيش نتيجة لـ «'+esc(term)+'».</b></p>';
+    if(sg.length){ h+='<p>يمكن تقصد:</p><div class="suggs">'; for(var i=0;i<sg.length;i++){ h+='<a href="#" class="sugg" data-s="'+esc(sg[i])+'">'+esc(sg[i])+'</a>'; } h+='</div>'; }
+    h+='<p>مش عارف القمر؟ شيل فلتر القمر أو الجودة، واكتب جزء من الاسم بالعربي أو بالإنجليزي (مثال: «مصر» أو «masr»).</p><p>لو القناة جديدة، تابعها من صفحة <a href="alerts.html">التنبيهات</a> أو شوف <a href="changes.html">آخر التغييرات</a>. ولو لسه مش لاقيها، جرّب <a href="guide.html">الدليل</a>.</p>';
+    return h;
+  }
+  document.addEventListener('click',function(e){ var a=e.target&&e.target.closest&&e.target.closest('a.sugg'); if(a){ e.preventDefault(); q.value=a.dataset.s; render(); } });
   function render(){
     var term=q.value.trim();
     if(!term){ res.hidden=true; if(cnt) cnt.textContent=''; return; }
-    var hits=[];
+    var hits=[], alts=expand(term);
     for(var i=0;i<DATA.length;i++){
       var c=DATA[i];
       if(fe&&fe.value==='open'&&c[2]) continue;
@@ -302,7 +337,8 @@ document.addEventListener('DOMContentLoaded',initReports);
       if(fh&&fh.value==='hd'&&!c[3]) continue;
       if(fh&&fh.value==='sd'&&c[3]) continue;
       if(fs&&fs.value!=='all'&&c[4].indexOf(fs.value)<0) continue;
-      var sc=Math.max(fuzzy(term,c[0]+' '+c[1]), Math.round(fuzzy(term,c[4].join(' '))*0.6));
+      var sc=0, hay=c[0]+' '+c[1];
+      for(var a=0;a<alts.length;a++){ sc=Math.max(sc, fuzzy(alts[a],hay), Math.round(fuzzy(alts[a],c[4].join(' '))*0.6)); }
       if(sc<55) continue;
       hits.push([sc,c]);
     }
@@ -320,7 +356,9 @@ document.addEventListener('DOMContentLoaded',initReports);
           '<td class="dt">'+esc(o[7])+'</td><td class="pos">'+esc(o[0])+'</td></tr>');
       }
     }
-    body.innerHTML = rows.join('') || '<tr><td colspan="9" class="nomatch">مفيش نتيجة. جرّب جزء من الاسم أو شيل التشكيل.</td></tr>';
+    body.innerHTML = rows.join('');
+    var eh=document.getElementById('empty-help'), tw=document.querySelector('.rtable-wrap');
+    if(rows.length){ eh.hidden=true; tw.hidden=false; } else { eh.innerHTML=emptyHelp(term); eh.hidden=false; tw.hidden=true; }
   }
   q.addEventListener('input',render);
   [fe,fh,fs].forEach(function(el){ if(el) el.addEventListener('change',render); });
