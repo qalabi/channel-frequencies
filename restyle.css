@@ -1,19 +1,5 @@
-/* Flat design system: white / #f4f6f8 cards / 1px #dde2e8 borders / 10px radius / single green accent; dark via prefers-color-scheme */
-body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
-button,input,select,textarea{font-family:inherit}
-h1{font-size:clamp(1.3rem,2.6vw,1.6rem)!important;line-height:1.4!important;letter-spacing:0!important}
-h2{letter-spacing:0}
-.card,.kpi,.callout,.note,.panel,.sidecard,.alert-card,.elig,.rail,.sheet{border-radius:10px!important;box-shadow:none!important}
-.card:hover,.card:focus-within{transform:none!important;box-shadow:none!important}
-input,select,textarea{border:1px solid var(--line,#dde2e8);border-radius:8px;min-height:42px;padding:8px 12px}
-.chip,.tab,#tabs button,.btn.chip,.t button{border-radius:999px}
+/* Old layout, current palette (7 Dec 2026): palette variables only.
+   The Dec 4 flat-design overrides (fonts, radii, shadows, hero image, widths) are removed
+   so the pre-redesign layout is back, with the current colours kept. */
+:root{--bg:#fff;--card:#f4f6f8;--ink:#1a1d21;--line:#dde2e8;--muted:#5b6470;--accent:#0b6b4d;--accent-2:#0b6b4d;--soft:#e7f3ee;--warn:#8a5a12}
 [hidden]{display:none!important}
-.hero-img{display:block;height:clamp(150px,22vw,260px);border-radius:10px;border:1px solid var(--line,#dde2e8);background:url("restyle-hero.jpg") center/cover no-repeat;box-shadow:none;margin:0 0 22px}
-@media(max-width:600px){.hero-img{height:150px}}
-:root{--bg:#fff;--card:#f4f6f8;--ink:#1a1d21;--line:#dde2e8;--muted:#5b6470;--accent:#0b6b4d;--accent-2:#0b6b4d;--soft:#e7f3ee;--warn:#8a5a12}.hero h1{text-align:center}.wrap{max-width:1000px}
-@media(prefers-color-scheme:dark){html{background:#fff;filter:invert(.92) hue-rotate(180deg)}html img,html video,html canvas,html picture,html iframe{filter:invert(1) hue-rotate(180deg)}}
-
-.emptyhelp{background:#f4f6f8;border:1px solid #dde2e8;border-radius:10px;padding:14px 16px;line-height:1.8}
-.emptyhelp p{margin:.3em 0}
-.suggs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
-a.sugg{background:#fff;border:1px solid #dde2e8;border-radius:999px;padding:3px 12px;color:#0b6b4d}
