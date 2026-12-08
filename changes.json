@@ -1,0 +1,507 @@
+{
+ "generated": "2026-12-08",
+ "source": "KingOfSat",
+ "source_url": "https://en.kingofsat.net/",
+ "telegram": {
+  "enabled": false,
+  "bot": null
+ },
+ "count": 55,
+ "changes": [
+  {
+   "ch": "The Food Network EMEA HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12129.9 V",
+   "to": "11508.4 V",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV8 HD (Italy)",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12072.6 H",
+   "to": "10775 H",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Sky News International",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12034 H",
+   "to": "10775 H",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Sky Cinema Uno",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12417.6 V",
+   "to": "11842.2 V",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Rudaw HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12519.7 H",
+   "to": "11372.6 H",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Radio Monte Carlo",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11919.2 V",
+   "to": "11431.7 V",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Provence",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11137.3 V",
+   "to": "11033.6 V",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Natali",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11137.3 V",
+   "to": "11033.6 V",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Milady Television",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11137.3 V",
+   "to": "11033.6 V",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Karavan TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11137.3 V",
+   "to": "11033.6 V",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Epic Drama HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11938.4 V",
+   "to": "10757.4 V",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Eko-TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11137.3 V",
+   "to": "11033.6 V",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Cartoon Network",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 V",
+   "to": "12465.8 V",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Canale 5 HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 H",
+   "to": "10775 H",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Canal+ Extra 2",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11410.9 V",
+   "to": "10719 V",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "BNT 4",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12635 H",
+   "to": "11823 H",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Algérie 5",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12321.7 V",
+   "to": "11033.6 V",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "Algérie 4",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12321.7 V",
+   "to": "11033.6 V",
+   "date": "2026-12-08",
+   "date_src": "source"
+  },
+  {
+   "ch": "iFilm",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11881.8 V",
+   "to": "11747.6 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN Sports 2 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11390 H",
+   "to": "10810 H",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tivi5Monde HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12072.7 H",
+   "to": "12073.6 H",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV5 Monde Orient HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12072.7 H",
+   "to": "12073.6 H",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "TRT World HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12072.7 H",
+   "to": "12073.6 H",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Syria News",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "12302.8 V",
+   "to": "11938.3 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Sporsmart 2 HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12245.6 V",
+   "to": "12188 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Red TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11976.8 V",
+   "to": "11977.7 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "One HD Channel",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11976.8 V",
+   "to": "11977.7 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "OTV Lebanon",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11976.8 V",
+   "to": "11977.7 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Logos TV",
+   "key": "eutelsat-8w",
+   "pos": "يوتلسات 8° غرب",
+   "from": "11636.75 H",
+   "to": "11095.7 H",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "LBCI International HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11976.8 V",
+   "to": "11977.7 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Kablo Info",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12422 V",
+   "to": "11425.1 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Investigation Discovery HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12188 H",
+   "to": "11789.3 H",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Freedom",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12685.2 V",
+   "to": "11996.3 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "France 24 HD (in English)",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12072.7 H",
+   "to": "12073.6 H",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "France 24 HD (en Francais)",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12072.7 H",
+   "to": "12073.6 H",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Eurosport 2 HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12245.6 V",
+   "to": "11265 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Eurosport 1 HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12245.6 V",
+   "to": "11385 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "EI Jumhuria TV",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "12398.6 H",
+   "to": "11449.41 H",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "CNN Türk HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12245.6 V",
+   "to": "12034.5 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "CNN International HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12245.6 V",
+   "to": "11385 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "BBC News",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12072.7 H",
+   "to": "12073.6 H",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "BBC Earth HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12245.6 V",
+   "to": "11265 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Arabica TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11976.8 V",
+   "to": "11977.7 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alsouriya TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11524.5 H",
+   "to": "11430 H",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alikhbariya.sy",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11430 V",
+   "to": "11310 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alhayat We Alnas",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "12206.9 V",
+   "to": "12092.6 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Aghani TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11976.8 V",
+   "to": "11977.7 V",
+   "date": "2026-12-07",
+   "date_src": "source"
+  },
+  {
+   "ch": "Zad TV",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "11449.41 V",
+   "to": "11276.8 V",
+   "date": "2026-12-06",
+   "date_src": "source"
+  },
+  {
+   "ch": "Fatafeat",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "12168.4 H",
+   "to": "12072.6 H",
+   "date": "2026-12-01",
+   "date_src": "source"
+  },
+  {
+   "ch": "CNN International HD",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "12168.4 H",
+   "to": "12072.6 H",
+   "date": "2026-12-01",
+   "date_src": "source"
+  },
+  {
+   "ch": "Animal Planet HD",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "12168.4 H",
+   "to": "12072.6 H",
+   "date": "2026-12-01",
+   "date_src": "source"
+  },
+  {
+   "ch": "TRT Müzik",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12092.3 V",
+   "to": "11957.7 V",
+   "date": "2026-10-11",
+   "date_src": "source"
+  },
+  {
+   "ch": "TRT Avaz HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12422 V",
+   "to": "11957.7 V",
+   "date": "2026-10-11",
+   "date_src": "source"
+  },
+  {
+   "ch": "TRT 1",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12092.3 V",
+   "to": "11957.7 V",
+   "date": "2026-10-11",
+   "date_src": "source"
+  },
+  {
+   "ch": "Mekameleen TV",
+   "key": "eutelsat-8w",
+   "pos": "يوتلسات 8° غرب",
+   "from": "12687.5 V",
+   "to": "11636.75 V",
+   "date": "2020-12-25",
+   "date_src": "source"
+  }
+ ]
+}
