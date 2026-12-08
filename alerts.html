@@ -197,7 +197,8 @@ details.tps[open]>summary{border-radius:12px 12px 0 0}
 </style>
 
 <link rel="stylesheet" href="restyle.css">
-<meta property="og:url" content="https://qalabi.github.io/channel-frequencies/alerts.html"><meta property="og:site_name" content="نطاق"></head>
+<meta property="og:url" content="https://qalabi.github.io/channel-frequencies/alerts.html"><meta property="og:site_name" content="نطاق"><style id="cloud-hide">[data-cloud-show]{display:none}html.nitaq-cloud-in [data-cloud-show]{display:inline}html.nitaq-cloud-in [data-cloud-hide]{display:none!important}</style>
+</head>
 <body>
 <header class="topbar"><div class="wrap">
     <a class="brand" href="index.html"><img class="logo" src="brand/mark-96.png" alt="" width="26" height="26"> نطاق</a>
@@ -207,7 +208,7 @@ details.tps[open]>summary{border-radius:12px 12px 0 0}
       <a href="changes.html">آخر التغييرات</a><a href="guide.html">الدليل</a><a href="alerts.html">التنبيهات</a>
     </nav></div></header><main class="wrap">
   <h1>تنبيهات تغيّر التردد</h1>
-  <p class="lede">تابع قنوات معيّنة، والصفحة تقولك لما ترددها يتغيّر في التحديث الجاي. كل حاجة بتتخزّن على جهازك، مفيش حساب ولا إيميل ولا رقم بيتجمّع.</p>
+  <p class="lede">تابع قنوات معيّنة، والصفحة تقولك لما ترددها يتغيّر في التحديث الجاي. <span data-cloud-hide="1">كل حاجة بتتخزّن على جهازك، مفيش حساب ولا إيميل ولا رقم بيتجمّع.</span><span data-cloud-show="1">قنواتك بتتحفظ في حسابك بعد تسجيل الدخول وتفتح على أي جهاز.</span></p>
   <p class="note">الصفحة ثابتة ومفيش سيرفر، فالتنبيه بيظهر لما تفتح الصفحة بعد تحديث البيانات، مش برسالة على الموبايل.</p>
   <section class="block">
     <h2>القنوات اللي بتتابعها</h2>
@@ -305,4 +306,5 @@ document.addEventListener('DOMContentLoaded',initReports);
 </script>
 <script>
 if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
-</script></body></html>
+</script><script src="nitaq-cloud.js"></script>
+</body></html>
