@@ -15,3 +15,12 @@
 .why-links a,.why-links button{background:var(--soft,#e7f3ee);border:1px solid var(--accent,#0b6b4d);color:var(--accent-2,#0b6b4d);border-radius:10px;padding:8px 13px;font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
 .why-links span{font-size:13px;color:var(--muted,#5b6470);align-self:center}
 @media(max-width:600px){.why{padding:14px}.why li{font-size:14px}}
+
+/* الأرقام الخمسة على الموبايل: صف 3 كروت + صف 2، بترتيب واضح، مش آخر كارت لوحده. */
+@media(max-width:600px){
+  .kpis{grid-template-columns:repeat(6,1fr);gap:8px}
+  .kpis .kpi{grid-column:span 2;padding:10px 6px}
+  .kpis .kpi:nth-child(4),.kpis .kpi:nth-child(5){grid-column:span 3}
+  .kpis .kpi b{font-size:19px}
+  .kpis .kpi span{font-size:11px;line-height:1.3}
+}
