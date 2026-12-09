@@ -31,20 +31,19 @@
   function paintSats(data) {
     var per = {};
     (data.positions || []).forEach(function (p) {
-      var ch = 0, open = 0;
+      var ch = 0, open = 0, hd = 0;
       (p.transponders || []).forEach(function (t) {
-        (t.ch || []).forEach(function (c) { ch++; if (!c.enc) open++; });
+        (t.ch || []).forEach(function (c) { ch++; if (!c.enc) open++; if (/HD/i.test(c.n || '')) hd++; });
       });
-      per[p.key] = { ch: ch, tp: (p.transponders || []).length, open: open };
+      per[p.key] = { ch: ch, tp: (p.transponders || []).length, open: open, hd: hd };
     });
     document.querySelectorAll('a.satcard').forEach(function (a) {
       var key = (a.getAttribute('href') || '').replace(/\.html?$/i, '');
       var v = per[key];
       if (!v) return;
-      var c = a.querySelector('.satcount');
-      if (c) c.textContent = num(v.ch) + ' قناة · ' + num(v.tp) + ' تردد';
-      var f = a.querySelector('.satfta');
-      if (f) f.textContent = num(v.open) + ' مفتوحة';
+      var span = a.querySelector('span'), em = a.querySelector('em');
+      if (span) span.textContent = num(v.ch) + ' قناة · ' + num(v.tp) + ' تردد';
+      if (em) em.textContent = num(v.open) + ' مفتوحة · ' + num(v.hd) + ' HD';
     });
   }
 
