@@ -1,6 +1,7 @@
 /* تردد — زر «تابع تغيّر التردد» على صفحات الأقمار.
    بيكتب في نفس المكان اللي صفحة التنبيهات بتقرا منه: localStorage["watchlist"]،
-   والشكل: { "اسم القناة": { f: "التردد الاستقطاب", at: وقت } } */
+   والشكل: { "اسم القناة": { f: "التردد الاستقطاب", at: وقت } }
+   والتردد بيتقرا من الكارت وقت الضغط نفسه. */
 (function () {
   'use strict';
   var KEY = 'watchlist';
@@ -51,14 +52,15 @@
       if (!nm) continue;
       var name = nm.textContent.trim();
       if (!name) continue;
-      var f = freqOf(card);
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'nq-watch';
       b.setAttribute('aria-pressed', w[name] ? 'true' : 'false');
       label(b, !!w[name]);
-      (function (name, f, b) {
+      (function (name, card, b) {
         b.addEventListener('click', function () {
+          /* التردد بيتقرا وقت الضغط، عشان الأرقام الحيّة اللي بتتحدّث من data.json */
+          var f = freqOf(card);
           var cur = read();
           if (cur[name]) { delete cur[name]; }
           else { cur[name] = { f: f, at: Date.now() }; }
@@ -68,7 +70,7 @@
           var note = document.getElementById('nq-watch-note');
           if (note) note.textContent = cur[name] ? 'اتحفظت في قنواتك على الجهاز. هتلاقيها في صفحة التنبيهات.' : 'اتشالت من قنواتك.';
         });
-      })(name, f, b);
+      })(name, card, b);
       var host = card.querySelector('.pills') || card.querySelector('.body') || card;
       host.appendChild(b);
     }
