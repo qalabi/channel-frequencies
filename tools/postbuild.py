@@ -54,9 +54,49 @@ WHY = f"""
 """
 
 
+def stats_from_data():
+    """الأرقام الحقيقية من data.json: أقمار، ترددات، قنوات، مفتوحة، HD."""
+    import json
+    with open(os.path.join(HERE, "data.json"), encoding="utf-8") as f:
+        data = json.load(f)
+    tp = ch = opn = hd = 0
+    for p in data.get("positions", []):
+        for t in p.get("transponders", []):
+            tp += 1
+            for c in t.get("ch", []):
+                ch += 1
+                if not c.get("enc"):
+                    opn += 1
+                if "HD" in str(c.get("n", "")).upper():
+                    hd += 1
+    return {"sats": len(data.get("positions", [])), "tp": tp, "ch": ch, "open": opn, "hd": hd}
+
+
+def fix_numbers(html, stats):
+    """الصفحة المولّدة بتحمل أرقاماً من وقت التوليد؛ بنكتب أرقام data.json الحالية
+    عشان الصفحة تبقى صح حتى قبل ما السكربت يشتغل، أو لو السكربت فشل."""
+    import re
+    vals = [stats["sats"], stats["tp"], stats["ch"], stats["open"], stats["hd"]]
+    m = re.search(r'<div class="kpis">.*?</div>\s*</div>', html, re.S)
+    if not m:
+        return html
+    block = m.group(0)
+    it = iter(vals)
+    new_block = re.sub(r"<b>\d[\d,]*</b>", lambda _m: f"<b>{next(it, '').__str__()}</b>", block)
+    html = html.replace(block, new_block, 1)
+    lede = f'{stats["tp"]} تردد و{stats["ch"]} قناة على {stats["sats"]} أقمار: نايل سات، بدر، هوت بيرد، تركسات ويوتلسات 8.'
+    html = re.sub(r'(<p class="lede">)[^<]*(</p>)', lambda _m: _m.group(1) + lede + _m.group(2), html, count=1)
+    return html
+
+
 def patch_index(path):
     src = open(path, encoding="utf-8").read()
     out = src
+
+    try:
+        out = fix_numbers(out, stats_from_data())
+    except Exception as exc:  # noqa: BLE001 - الأرقام تفضل زي ما هي لو الملف مش مقروء
+        print(f"تعذّر تحديث الأرقام: {exc}", file=sys.stderr)
 
     if "fresh.js" not in out:
         out = out.replace("</head>", HEAD_ADD + "</head>", 1)

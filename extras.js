@@ -27,6 +27,27 @@
     if (note && stats.inlineStale) note.hidden = false;
   }
 
+  /* كروت الأقمار فوق: أعداد كل قمر من نفس البيانات، مش من وقت التوليد */
+  function paintSats(data) {
+    var per = {};
+    (data.positions || []).forEach(function (p) {
+      var ch = 0, open = 0;
+      (p.transponders || []).forEach(function (t) {
+        (t.ch || []).forEach(function (c) { ch++; if (!c.enc) open++; });
+      });
+      per[p.key] = { ch: ch, tp: (p.transponders || []).length, open: open };
+    });
+    document.querySelectorAll('a.satcard').forEach(function (a) {
+      var key = (a.getAttribute('href') || '').replace(/\.html?$/i, '');
+      var v = per[key];
+      if (!v) return;
+      var c = a.querySelector('.satcount');
+      if (c) c.textContent = num(v.ch) + ' قناة · ' + num(v.tp) + ' تردد';
+      var f = a.querySelector('.satfta');
+      if (f) f.textContent = num(v.open) + ' مفتوحة';
+    });
+  }
+
   function computeStats(data) {
     var tp = 0, ch = 0, open = 0, hd = 0;
     (data.positions || []).forEach(function (p) {
@@ -120,6 +141,7 @@
       }
       if (fresh) stats.inlineStale = false;
       paintStats(stats);
+      paintSats(data);
     })
     .catch(function () { /* البيانات مش متاحة: الأرقام المكتوبة في الصفحة بتفضل زي ما هي */ });
 })();
