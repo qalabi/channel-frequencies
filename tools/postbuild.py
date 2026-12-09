@@ -132,6 +132,9 @@ def patch_index(path):
     except Exception as exc:  # noqa: BLE001 - الأرقام تفضل زي ما هي لو الملف مش مقروء
         print(f"تعذّر تحديث الأرقام: {exc}", file=sys.stderr)
 
+    if "counter.js" not in out:
+        out = out.replace("</body>", '<script src="counter.js?v=1" defer></script>\n</body>', 1)
+
     if "fresh.js" not in out:
         out = out.replace("</head>", HEAD_ADD + "</head>", 1)
 
