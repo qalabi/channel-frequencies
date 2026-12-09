@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة توجيه الطبق — زاوية واتجاه القمر من مكانك | نطاق</title>
+<meta name="description" content="احسب اتجاه الطبق وزاويته لأقمار نايل سات وبدر وهوت بيرد وتركسات ويوتلسات 8 من موقعك: الميل الأفقي، زاوية الارتفاع، ودوران الـLNB. حساب مباشر في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://qalabi.github.io/channel-frequencies/dish.html">
+<meta property="og:title" content="حاسبة توجيه الطبق — اتجاه وزاوية القمر من مكانك">
+<meta property="og:description" content="الميل الأفقي وزاوية الارتفاع ودوران الـLNB لأقمار نايل سات وبدر وهوت بيرد وتركسات ويوتلسات 8، من إحداثياتك.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://qalabi.github.io/channel-frequencies/dish.html">
+<meta name="theme-color" content="#0e7c6b">
+<link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#101828;--muted:#667085;--line:#e6e8ec;--accent:#0e7c6b;--accent2:#0b6a5b;--soft:#e8f5f2;--warn:#8a5a12;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.brand img{width:24px;height:24px}
+nav.n{display:flex;gap:14px;font-size:14px;margin-inline-start:auto;flex-wrap:wrap}
+nav.n a{color:var(--muted)}
+main{padding:22px 0 44px}
+h1{font-size:clamp(22px,4vw,30px);margin:6px 0 6px;line-height:1.3}
+.lede{color:var(--muted);margin:0 0 18px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px}
+input,select{width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{margin:0 0 12px}
+.btn{border:1px solid var(--accent);background:var(--soft);color:var(--accent2);border-radius:10px;padding:10px 14px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.kpi{background:var(--soft);border:1px solid #cfe8e2;border-radius:12px;padding:12px}
+.kpi span{display:block;font-size:12.5px;color:var(--accent2);font-weight:600}
+.kpi b{font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.compass{display:flex;align-items:center;gap:16px}
+.dial{width:132px;height:132px;flex:0 0 132px}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.warn{background:#fdf7ea;border:1px solid #f0dfb8;color:var(--warn);border-radius:12px;padding:12px 14px;font-size:13.5px;margin:14px 0 0}
+.steps{margin:10px 0 0;padding-inline-start:20px;font-size:14.5px}
+.steps li{margin:6px 0}
+footer{color:var(--muted);font-size:13px;padding:20px 0 40px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.res{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="brand/mark-96.png" alt="" width="24" height="24"> <span data-t="brand">نطاق</span></a>
+  <nav class="n">
+    <a href="index.html" data-t="nav_home">الترددات</a>
+    <a href="en.html" data-t="nav_en">English</a>
+    <a href="guide.html" data-t="nav_guide">الدليل</a>
+    <a href="#" id="lang-sw">EN</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-t="h1">حاسبة توجيه الطبق</h1>
+  <p class="lede" data-t="lede">اكتب مكانك (أو اختار مدينة) واختار القمر، وتعرف على أي اتجاه تلف الطبق، وبأي زاوية، وإزاي تلف الـLNB. الحساب في المتصفح، وبيشتغل بدون نت بعد أول زيارة.</p>
+
+  <div class="grid">
+    <section class="card">
+      <div class="field">
+        <label for="city" data-t="l_city">مدينة جاهزة (اختياري)</label>
+        <select id="city"></select>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="lat" data-t="l_lat">خط العرض (شمال +)</label>
+          <input id="lat" type="number" step="0.0001" inputmode="decimal" value="30.0444">
+        </div>
+        <div class="field">
+          <label for="lon" data-t="l_lon">خط الطول (شرق +)</label>
+          <input id="lon" type="number" step="0.0001" inputmode="decimal" value="31.2357">
+        </div>
+      </div>
+      <div class="field">
+        <button class="btn ghost" id="geo" type="button" data-t="geo">استخدم موقعي الحالي</button>
+      </div>
+      <div class="field">
+        <label for="sat" data-t="l_sat">القمر</label>
+        <select id="sat"></select>
+      </div>
+      <p class="note" data-t="note_calc">الحساب رياضي على شكل الأرض الكروي: ممكن يفرق عن الواقع درجة أو اتنين بسبب التضاريس وارتفاع المكان. الزاوية من الشمال الحقيقي، والكباس المغناطيسي بيقرا الشمال المغناطيسي.</p>
+    </section>
+
+    <section class="card">
+      <div class="res">
+        <div class="kpi"><span data-t="k_az">الاتجاه (من الشمال)</span><b id="az">—</b></div>
+        <div class="kpi"><span data-t="k_el">زاوية الارتفاع</span><b id="el">—</b></div>
+        <div class="kpi"><span data-t="k_skew">دوران الـLNB</span><b id="skew">—</b></div>
+        <div class="kpi"><span data-t="k_dist">المسافة للقمر</span><b id="dist">—</b></div>
+      </div>
+      <div class="compass">
+        <svg class="dial" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="#fff" stroke="#dde2e8" stroke-width="2"/>
+          <text x="50" y="12" text-anchor="middle" font-size="9" fill="#667085">N</text>
+          <text x="90" y="53" text-anchor="middle" font-size="9" fill="#667085">E</text>
+          <text x="50" y="95" text-anchor="middle" font-size="9" fill="#667085">S</text>
+          <text x="10" y="53" text-anchor="middle" font-size="9" fill="#667085">W</text>
+          <g id="needle" transform="rotate(0 50 50)">
+            <line x1="50" y1="50" x2="50" y2="16" stroke="#0e7c6b" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="4" fill="#0e7c6b"/>
+          </g>
+        </svg>
+        <p class="note" id="hint" data-t="hint">الاتجاه بيتقاس من الشمال مع عقارب الساعة: 90° = الشرق، 180° = الجنوب، 270° = الغرب.</p>
+      </div>
+      <p class="warn" id="south" hidden></p>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:14px">
+    <h2 style="font-size:17px;margin:0 0 6px" data-t="how">إزاي تستخدم الأرقام</h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p data-t="foot">الحاسبة جزء من نطاق — ترددات القنوات. الأرقام محسوبة من إحداثياتك في المتصفح، ومفيش أي بيانات بتترفع.</p>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var LANG = 'ar';
+  var TXT = {
+    ar: { brand:'نطاق', nav_home:'الترددات', nav_en:'English', nav_guide:'الدليل',
+      h1:'حاسبة توجيه الطبق', lede:'اكتب مكانك (أو اختار مدينة) واختار القمر، وتعرف على أي اتجاه تلف الطبق، وبأي زاوية، وإزاي تلف الـLNB. الحساب في المتصفح، وبيشتغل بدون نت بعد أول زيارة.',
+      l_city:'مدينة جاهزة (اختياري)', l_lat:'خط العرض (شمال +)', l_lon:'خط الطول (شرق +)', geo:'استخدم موقعي الحالي', l_sat:'القمر',
+      note_calc:'الحساب رياضي على شكل الأرض الكروي: ممكن يفرق عن الواقع درجة أو اتنين بسبب التضاريس وارتفاع المكان. الزاوية من الشمال الحقيقي، والكباس المغناطيسي بيقرا الشمال المغناطيسي.',
+      k_az:'الاتجاه (من الشمال)', k_el:'زاوية الارتفاع', k_skew:'دوران الـLNB', k_dist:'المسافة للقمر',
+      hint:'الاتجاه بيتقاس من الشمال مع عقارب الساعة: 90° = الشرق، 180° = الجنوب، 270° = الغرب.',
+      how:'إزاي تستخدم الأرقام',
+      s1:'حط الطبق على الاتجاه المكتوب (من الشمال، مع عقارب الساعة)، وابدأ بزاوية الارتفاع دي.',
+      s2:'حرّك الطبق ببطء حوالين الزاويتين لحد ما تلاقي إشارة على جهاز القياس أو على شاشة الرسيفر.',
+      s3:'لف الـLNB بالزاوية المكتوبة: الموجب مع عقارب الساعة وإنت واقف ورا الطبق، والسالب عكسها.',
+      s4:'اختار تردد من صفحة القمر واضبط عليه الإشارة، وبعدها اعمل بحث أعمى على القمر.',
+      south:'موقعك جنوب خط الاستواء، فالطبق بيبص شمال. الأرقام دي محسوبة بالمعادلات العامة وبتشتغل في النص الشمالي والجنوبي.',
+      foot:'الحاسبة جزء من نطاق — ترددات القنوات. الأرقام محسوبة من إحداثياتك في المتصفح، ومفيش أي بيانات بتترفع.',
+      copy:'انسخ الأرقام', copied:'اتنسخت' },
+    en: { brand:'Nitaq', nav_home:'Frequencies', nav_en:'العربية', nav_guide:'Guide',
+      h1:'Dish aiming calculator', lede:'Enter your location (or pick a city), pick a satellite, and get the direction to point the dish, the elevation angle, and how far to twist the LNB. The maths runs in your browser and keeps working offline after the first visit.',
+      l_city:'City preset (optional)', l_lat:'Latitude (north +)', l_lon:'Longitude (east +)', geo:'Use my current location', l_sat:'Satellite',
+      note_calc:'A spherical-Earth calculation: terrain and height can shift the real angle by a degree or two. The azimuth is from true north; a magnetic compass reads magnetic north.',
+      k_az:'Azimuth (from north)', k_el:'Elevation', k_skew:'LNB skew', k_dist:'Range to satellite',
+      hint:'Azimuth is measured clockwise from north: 90° east, 180° south, 270° west.',
+      how:'How to use these numbers',
+      s1:'Aim the dish at the azimuth shown (clockwise from north) and set the elevation angle first.',
+      s2:'Swing the dish slowly around both angles until the meter or the receiver screen shows signal.',
+      s3:'Twist the LNB by the skew shown: positive clockwise as you stand behind the dish, negative the other way.',
+      s4:'Pick a transponder from the satellite page, peak the signal on it, then run a blind scan.',
+      south:'You are south of the equator, so the dish looks north. These numbers come from the general equations and hold in both hemispheres.',
+      foot:'Part of Nitaq — satellite frequencies. Everything is computed from your coordinates in the browser; nothing is uploaded.',
+      copy:'Copy the numbers', copied:'Copied' }
+  };
+  var CITIES = [
+    ['القاهرة · Cairo', 30.0444, 31.2357], ['الإسكندرية · Alexandria', 31.2001, 29.9187],
+    ['الرياض · Riyadh', 24.7136, 46.6753], ['جدة · Jeddah', 21.4858, 39.1925],
+    ['دبي · Dubai', 25.2048, 55.2708], ['الدوحة · Doha', 25.2854, 51.5310],
+    ['الكويت · Kuwait City', 29.3759, 47.9774], ['عمّان · Amman', 31.9539, 35.9106],
+    ['بغداد · Baghdad', 33.3152, 44.3661], ['الخرطوم · Khartoum', 15.5007, 32.5599],
+    ['الدار البيضاء · Casablanca', 33.5731, -7.5898], ['الجزائر · Algiers', 36.7538, 3.0588],
+    ['إستانبول · Istanbul', 41.0082, 28.9784], ['لندن · London', 51.5074, -0.1278],
+    ['برلين · Berlin', 52.5200, 13.4050], ['باريس · Paris', 48.8566, 2.3522],
+    ['نيويورك · New York', 40.7128, -74.0060], ['تورونتو · Toronto', 43.6532, -79.3832],
+    ['سيدني · Sydney', -33.8688, 151.2093]
+  ];
+  var SATS = [
+    ['نايل سات 7° غرب · Nilesat 7°W', -7.0], ['يوتلسات 8° غرب · Eutelsat 8°W', -8.0],
+    ['هوت بيرد 13° شرق · Hotbird 13°E', 13.0], ['بدر 26° شرق · Badr 26°E', 26.0],
+    ['تركسات 42° شرق · Turksat 42°E', 42.0]
+  ];
+  var R = 6378.137, RS = 42164.17, D2R = Math.PI / 180, R2D = 180 / Math.PI;
+
+  var cityEl = document.getElementById('city'), latEl = document.getElementById('lat'), lonEl = document.getElementById('lon'), satEl = document.getElementById('sat');
+  var azEl = document.getElementById('az'), elEl = document.getElementById('el'), skewEl = document.getElementById('skew'), distEl = document.getElementById('dist');
+  var needle = document.getElementById('needle'), southEl = document.getElementById('south');
+
+  CITIES.forEach(function(c, i){ var o = document.createElement('option'); o.value = i; o.textContent = c[0]; cityEl.appendChild(o); });
+  var none = document.createElement('option'); none.value = ''; none.textContent = '—'; cityEl.insertBefore(none, cityEl.firstChild);
+  SATS.forEach(function(s, i){ var o = document.createElement('option'); o.value = i; o.textContent = s[0]; satEl.appendChild(o); });
+
+  function compute(lat, lon, satLon){
+    var p = lat * D2R, l = lon * D2R, d = (satLon - lon) * D2R;
+    var px = R * Math.cos(p) * Math.cos(l), py = R * Math.cos(p) * Math.sin(l), pz = R * Math.sin(p);
+    /* موضع القمر في نفس المحاور: خط طوله satLon، وارتفاعه صفر */
+    var sl = satLon * D2R;
+    var vx = RS * Math.cos(sl) - px, vy = RS * Math.sin(sl) - py, vz = 0 - pz;
+    var e = -Math.sin(l) * vx + Math.cos(l) * vy;
+    var n = -Math.sin(p) * Math.cos(l) * vx - Math.sin(p) * Math.sin(l) * vy + Math.cos(p) * vz;
+    var u = Math.cos(p) * Math.cos(l) * vx + Math.cos(p) * Math.sin(l) * vy + Math.sin(p) * vz;
+    var az = Math.atan2(e, n) * R2D; if (az < 0) az += 360;
+    var el = Math.atan2(u, Math.sqrt(e * e + n * n)) * R2D;
+    var skew = Math.atan2(Math.sin(d), Math.tan(p)) * R2D;
+    var dist = Math.sqrt(vx * vx + vy * vy + vz * vz);
+    return { az: az, el: el, skew: skew, dist: dist };
+  }
+
+  function draw(){
+    var lat = parseFloat(latEl.value), lon = parseFloat(lonEl.value), sat = SATS[parseInt(satEl.value, 10)] || SATS[0];
+    if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 89.9) { azEl.textContent = '—'; elEl.textContent = '—'; skewEl.textContent = '—'; distEl.textContent = '—'; return; }
+    var r = compute(lat, lon, sat[1]);
+    azEl.textContent = r.az.toFixed(1) + '°';
+    elEl.textContent = r.el.toFixed(1) + '°';
+    skewEl.textContent = (r.skew > 0 ? '+' : '') + r.skew.toFixed(1) + '°';
+    distEl.textContent = Math.round(r.dist).toLocaleString(LANG === 'en' ? 'en-GB' : 'ar-EG') + ' km';
+    needle.setAttribute('transform', 'rotate(' + r.az.toFixed(1) + ' 50 50)');
+    southEl.hidden = lat >= 0;
+    if (lat < 0) southEl.textContent = TXT[LANG].south;
+  }
+
+  function apply(lang){
+    LANG = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+    document.querySelectorAll('[data-t]').forEach(function(el){ var k = el.getAttribute('data-t'); if (TXT[lang][k]) el.textContent = TXT[lang][k]; });
+    document.getElementById('lang-sw').textContent = lang === 'en' ? 'العربية' : 'EN';
+    var steps = TXT[lang];
+    document.getElementById('steps').innerHTML = ['s1','s2','s3','s4'].map(function(k){ return '<li>' + steps[k] + '</li>'; }).join('');
+    var hint = document.getElementById('hint'); if (hint) hint.textContent = TXT[lang].hint;
+    try { localStorage.setItem('nitaq:dishlang', lang); } catch (e) {}
+    draw();
+  }
+
+  cityEl.addEventListener('change', function(){
+    var c = CITIES[parseInt(cityEl.value, 10)];
+    if (!c) return;
+    latEl.value = c[1]; lonEl.value = c[2];
+    draw();
+  });
+  latEl.addEventListener('input', draw);
+  lonEl.addEventListener('input', draw);
+  satEl.addEventListener('change', draw);
+  document.getElementById('geo').addEventListener('click', function(){
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(function(pos){
+      latEl.value = pos.coords.latitude.toFixed(4);
+      lonEl.value = pos.coords.longitude.toFixed(4);
+      draw();
+    }, function(){ /* رفض الموقع: الأرقام المكتوبة بتفضل زي ما هي */ }, { timeout: 8000 });
+  });
+  document.getElementById('lang-sw').addEventListener('click', function(e){ e.preventDefault(); apply(LANG === 'en' ? 'ar' : 'en'); });
+
+  var saved = null;
+  try { saved = localStorage.getItem('nitaq:dishlang'); } catch (e) {}
+  apply(saved === 'en' ? 'en' : 'ar');
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+})();
+</script>
+</body>
+</html>

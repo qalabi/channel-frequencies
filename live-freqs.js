@@ -6,6 +6,22 @@
 (function () {
   'use strict';
 
+  /* لينكات النسخة الإنجليزية وحاسبة توجيه الطبق في قائمة كل صفحة قمر.
+     بتتحط هنا عشان الصفحات دي بتتولّد من build.py، والتعديل المباشر عليها بيتمسح. */
+  try {
+    var nav = document.querySelector('.topbar .nav');
+    if (nav && !nav.querySelector('a[href="en.html"]')) {
+      var en = document.createElement('a');
+      en.href = 'en.html';
+      en.textContent = 'English';
+      nav.appendChild(en);
+      var dish = document.createElement('a');
+      dish.href = 'dish.html';
+      dish.textContent = 'حاسبة الطبق';
+      nav.appendChild(dish);
+    }
+  } catch (e) { /* القائمة مش موجودة: مفيش مشكلة */ }
+
   var POS = (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '');
   if (!/^(nilesat-7w|eutelsat-8w|badr-26e|hotbird-13e|turksat-42e)$/.test(POS)) return;
 
