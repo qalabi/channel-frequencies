@@ -98,8 +98,8 @@
       var fresh = window.__CH_FRESH__ || null;
       stats.inlineStale = false;
 
-      /* البيانات المدمجة أقدم من data.json؟ بنحفظ الأحدث ونعيد تحميل الصفحة مرة واحدة
-         في أول ثانيتين، وبعد كده البحث بيفضل على أحدث نسخة من غير أي إعادة تحميل. */
+      /* البيانات المدمجة أقدم من data.json؟ بنحفظ الأحدث، وبنعيد تحميل الصفحة مرة واحدة
+         لو الزائر لسه ما بدأش يكتب. بعد كده البحث بيفضل على أحدث نسخة من غير إعادة تحميل. */
       var currentPairs = 0;
       for (var i = 0; i < inline.length; i++) currentPairs += (inline[i][5] || []).length;
       var stale = !fresh && Math.abs(currentPairs - stats.ch) > 0;
@@ -107,7 +107,9 @@
         try {
           var arr = toChArray(data);
           localStorage.setItem('nitaq:ch:v1', JSON.stringify({ date: stats.date, arr: arr }));
-          if (stale && !sessionStorage.getItem('nitaq:reloaded') && performance.now() < 2500) {
+          var q = document.getElementById('q');
+          var untouched = !q || (!q.value && document.activeElement !== q);
+          if (stale && untouched && !sessionStorage.getItem('nitaq:reloaded')) {
             sessionStorage.setItem('nitaq:reloaded', '1');
             stats.inlineStale = true;
             paintStats(stats);
