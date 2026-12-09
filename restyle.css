@@ -18,9 +18,9 @@
 
 /* الأرقام الخمسة على الموبايل: صف 3 كروت + صف 2، بترتيب واضح، مش آخر كارت لوحده. */
 @media(max-width:600px){
-  .kpis{grid-template-columns:repeat(6,1fr);gap:8px}
-  .kpis .kpi{grid-column:span 2;padding:10px 6px}
-  .kpis .kpi:nth-child(4),.kpis .kpi:nth-child(5){grid-column:span 3}
+  .kpis{grid-template-columns:repeat(6,1fr)!important;gap:8px!important}
+  .kpis .kpi{grid-column:span 2!important;padding:10px 6px}
+  .kpis .kpi:nth-child(4),.kpis .kpi:nth-child(5){grid-column:span 3!important}
   .kpis .kpi b{font-size:19px}
   .kpis .kpi span{font-size:11px;line-height:1.3}
 }
