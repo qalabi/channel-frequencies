@@ -89,12 +89,43 @@ def fix_numbers(html, stats):
     return html
 
 
+def fix_satcards(html):
+    """كروت الأقمار: الأعداد بتتحسب من data.json الحالي بدل أعداد وقت التوليد."""
+    import json, re
+    with open(os.path.join(HERE, "data.json"), encoding="utf-8") as f:
+        data = json.load(f)
+    per = {}
+    for pos in data.get("positions", []):
+        ch = open_n = hd = 0
+        for t in pos.get("transponders", []):
+            for c in t.get("ch", []):
+                ch += 1
+                if not c.get("enc"):
+                    open_n += 1
+                if "HD" in str(c.get("n", "")).upper():
+                    hd += 1
+        per[pos.get("key")] = (ch, len(pos.get("transponders", [])), open_n, hd)
+
+    def repl(m):
+        href, mid = m.group(1), m.group(2)
+        key = href[:-5] if href.endswith(".html") else href
+        v = per.get(key)
+        if not v:
+            return m.group(0)
+        ch, tp, open_n, hd = v
+        return (f'<a class="satcard" href="{href}">{mid}<span>{ch} قناة · {tp} تردد</span>'
+                f'<em>{open_n} مفتوحة · {hd} HD</em></a>')
+
+    return re.sub(r'<a class="satcard" href="([^"]+)">(.*?)<span>[^<]*</span><em>[^<]*</em></a>', repl, html, flags=re.S)
+
+
 def patch_index(path):
     src = open(path, encoding="utf-8").read()
     out = src
 
     try:
         out = fix_numbers(out, stats_from_data())
+        out = fix_satcards(out)
     except Exception as exc:  # noqa: BLE001 - الأرقام تفضل زي ما هي لو الملف مش مقروء
         print(f"تعذّر تحديث الأرقام: {exc}", file=sys.stderr)
 
