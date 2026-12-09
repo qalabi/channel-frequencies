@@ -4,7 +4,8 @@
 (function () {
   'use strict';
 
-  var num = function (n) { return Number(n).toLocaleString('ar-EG'); };
+  /* أرقام لاتينية: الرقم العربي ٥ بيبان زي دايرة وبيتقرا غلط كصفر على الشاشات الصغيرة */
+  var num = function (n) { return Number(n).toLocaleString('en-US'); };
 
   function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
 
