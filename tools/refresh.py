@@ -97,7 +97,7 @@ def parse_pos(html):
         seg = html[start:end]
         head = seg.split("</tr></table>")[0]
 
-        m = re.search(r'<td class="(?:bld|nbld)">\s*([\d.]+)\s+([HV])\s*</td>', head)
+        m = re.search(r'<td class="(?:bld|nbld)">\s*([\d.]+)\s+([HVLR])\s*</td>', head)
         if not m:
             continue
         freq, pol = float(m.group(1)), m.group(2)
