@@ -60,12 +60,13 @@ td.freq{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 footer{color:var(--muted);font-size:13px;padding:26px 0 40px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
 .tools a{background:var(--soft);border:1px solid var(--accent);color:var(--accent2);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600}
+#out{max-width:100%;overflow-x:auto}
 @media(max-width:620px){th:nth-child(4),td:nth-child(4){display:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="index.html"><img src="brand/mark-96.png" alt="" width="24" height="24"> Nitaq</a>
+  <a class="brand" href="index.html"><img src="brand/mark-96.png" alt="" width="24" height="24"> تردد | Taraddod</a>
   <nav class="n">
     <a href="index.html">العربية</a>
     <a href="dish.html">Dish setup</a>
@@ -84,10 +85,11 @@ footer{color:var(--muted);font-size:13px;padding:26px 0 40px}
   <div class="meta">
     <span id="count"></span>
     <span id="state"></span>
+    <a href="changes.html" hreflang="ar">Latest frequency changes (Arabic)</a>
   </div>
 
   <div class="tabs" id="tabs"></div>
-  <div id="out"></div>
+  <div id="out" role="region" aria-label="Frequency search results" tabindex="0"></div>
 
   <div class="cards" id="sats"></div>
 

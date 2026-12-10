@@ -24,6 +24,11 @@
     setText('why-ch', num(stats.ch));
     setText('why-tp', num(stats.tp));
     setText('why-date', stats.date || '—');
+    var footDate = document.getElementById('foot-data-date');
+    if (footDate && /^\d{4}-\d{2}-\d{2}$/.test(stats.date)) {
+      var time = footDate.querySelector('time');
+      if (time) { time.dateTime = stats.date; time.textContent = stats.date; footDate.hidden = false; }
+    }
     var note = document.getElementById('why-stale');
     if (note && stats.inlineStale) note.hidden = false;
   }
