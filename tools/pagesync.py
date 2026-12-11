@@ -11,6 +11,7 @@ extras.js بيبنيها (toChArray):
   - window.__CH__ (بيانات البحث المدمجة)
   - وصف الميتا و og:description (أعداد القنوات/الترددات)
   - أعداد كروت الأقمار الثابتة (قناة · تردد · مفتوحة · HD)
+  - عدّادات المقدمة (سطر lede وصندوق kpis)
 
 مش بيلمس التصميم ولا السكربتات ولا الترتيب: استبدال نصي محدود بس.
 
@@ -60,6 +61,13 @@ def ar_date(iso):
     return "%d %s %d" % (d, AR_MONTHS[mo - 1], y)
 
 
+def hd_of(c):
+    """علم HD من المصدر لو موجود في data.json، وإلا استنتاج من الاسم."""
+    if "hd" in c:
+        return bool(c["hd"])
+    return bool(re.search(r"hd", c.get("n", ""), re.I))
+
+
 def stats(data):
     tp = ch = open_ch = hd = 0
     for p in data.get("positions", []):
@@ -69,7 +77,7 @@ def stats(data):
                 ch += 1
                 if not c.get("enc"):
                     open_ch += 1
-                if re.search(r"hd", c.get("n", ""), re.I):
+                if hd_of(c):
                     hd += 1
     return {"sats": len(data.get("positions", [])), "tp": tp, "ch": ch,
             "open": open_ch, "hd": hd, "date": data.get("generated", "")}
@@ -149,8 +157,7 @@ def main(argv=None):
         tps = p.get("transponders", [])
         ch = sum(len(t.get("ch", [])) for t in tps)
         oc = sum(1 for t in tps for c in t.get("ch", []) if not c.get("enc"))
-        hd = sum(1 for t in tps for c in t.get("ch", [])
-                 if re.search(r"hd", c.get("n", ""), re.I))
+        hd = sum(1 for t in tps for c in t.get("ch", []) if hd_of(c))
         out = m.group(0)
         out = out.replace(m.group("ch"), "%d قناة" % ch)
         out = out.replace(m.group("tp"), "%d تردد" % len(tps))
@@ -164,11 +171,24 @@ def main(argv=None):
         r'<em>(?P<oc>[\d,]+ مفتوحة) · (?P<hd>[\d,]+ HD)</em>',
         card_fix, html)
 
-    print("data.json: %s · %d قناة · %d تردد · %d مفتوحة"
-          % (st["date"], st["ch"], st["tp"], st["open"]))
+    # 4) عدّادات المقدمة: سطر lede وصندوق kpis
+    lede = "%d تردد و%d قناة على %d أقمار" % (st["tp"], st["ch"], st["sats"])
+    html, n5 = re.subn(r'<p class="lede">[\d,]+ تردد و[\d,]+ قناة على \d+ أقمار',
+                       '<p class="lede">' + lede, html, count=1)
+    kpis = ('<div class="kpis"><div class="kpi"><b>%d</b><span>أقمار</span></div>'
+            '<div class="kpi"><b>%d</b><span>تردد</span></div>'
+            '<div class="kpi"><b>%d</b><span>قناة</span></div>'
+            '<div class="kpi"><b>%d</b><span>قناة مفتوحة</span></div>'
+            '<div class="kpi"><b>%d</b><span>قناة HD</span></div></div>'
+            % (st["sats"], st["tp"], st["ch"], st["open"], st["hd"]))
+    html, n6 = re.subn(r'<div class="kpis">[^\n]*?</div></div>', kpis, html, count=1)
+
+    print("data.json: %s · %d قناة · %d تردد · %d مفتوحة · %d HD"
+          % (st["date"], st["ch"], st["tp"], st["open"], st["hd"]))
     print("مصفوفة البحث: %d قناة / %d صف تردد" % (len(arr), pairs))
-    print("ميتا: %s · og: %s · كروت: %d"
-          % ("اتحدّثت" if n2 else "مفيش", "اتحدّث" if n3 else "مفيش", n4))
+    print("ميتا: %s · og: %s · كروت: %d · lede: %d · kpis: %d"
+          % ("اتحدّثت" if n2 else "مفيش", "اتحدّث" if n3 else "مفيش",
+             n4, n5, n6))
 
     if args.dry:
         print("--dry: مفيش كتابة")
