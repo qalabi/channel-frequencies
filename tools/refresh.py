@@ -141,6 +141,8 @@ def parse_pos(html):
                 "cat": txt(cm3.group(1)) if cm3 else "",
                 "pkg": txt(cm4.group(1)) if cm4 else "",
                 "enc": bool(cm6) and txt(cm6.group(1)).lower() not in ("clear", ""),
+                # علم HD من المصدر نفسه: أيقونة «High Definition» جنب الـ vpid
+                "hd": bool(re.search(r'title="High Definition"', row)),
                 "sid": txt(cm5.group(1)) if cm5 else "",
                 "upd": cm7.group(1) if cm7 else "",
             })

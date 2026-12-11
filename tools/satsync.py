@@ -104,6 +104,13 @@ def is_hd(name):
     return bool(re.search(r"(?<![A-Za-z])HD(?![A-Za-z])", str(name), re.I))
 
 
+def hd_of(c):
+    """علم HD من المصدر لو موجود، وإلا استنتاج من الاسم (بيانات قديمة)."""
+    if "hd" in c:
+        return bool(c["hd"])
+    return is_hd(c["n"])
+
+
 def pos_code(pos):
     return str(pos).replace(".", "").replace("°", "")
 
@@ -340,7 +347,8 @@ def parse_page(page, key):
         tps.append({
             "f": float(re.search(r'class="fnum">([^<]*)<', t).group(1)),
             "pol": re.search(r'class="pol">([^<]*)<', t).group(1),
-            "sr": int(float(copy[2])) if copy[2].isdigit() else copy[2],
+            "sr": (int(float(copy[2])) if len(copy) > 2 and copy[2].isdigit()
+                   else (copy[2] if len(copy) > 2 else "")),
             "fec": specs[2] if len(specs) > 2 else "",
             "std": (specs[3].rsplit(" ", 1)[0] if len(specs) > 3 else ""),
             "mod": (specs[3].rsplit(" ", 1)[-1] if len(specs) > 3 else ""),
@@ -376,7 +384,7 @@ def model_from_data(data, key, gen):
         cards.append({"name": c["n"], "cat": (c.get("cat") or "").strip(),
                       "pkg": (c.get("pkg") or "").strip(),
                       "freq": fmt_f(t["f"]), "pol": t["pol"],
-                      "enc": bool(c.get("enc")), "hd": is_hd(c["n"])})
+                      "enc": bool(c.get("enc")), "hd": hd_of(c)})
 
     cat_n, cat_order = {}, []
     for _t, c in entries:
@@ -397,7 +405,7 @@ def model_from_data(data, key, gen):
     return {"key": key, "ar": pos["ar"], "sat": sat, "pos": pos["pos"],
             "tp": len(tps), "ch": len(entries),
             "open": sum(1 for _t, c in entries if not c.get("enc")),
-            "hd": sum(1 for _t, c in entries if is_hd(c["n"])),
+            "hd": sum(1 for _t, c in entries if hd_of(c)),
             "fresh": sum(1 for t in tps if badge_for(t.get("date"), gen) == "fresh"),
             "cats": cats, "cards": cards, "tps": tps, "year": gen.year, "gen": gen}
 
