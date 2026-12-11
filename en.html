@@ -124,6 +124,7 @@ footer{color:var(--muted);font-size:13px;padding:26px 0 40px}
   var tabsEl = document.getElementById('tabs');
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmtDate(s){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||'')); if(!m) return ''; var mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][(+m[2])-1]||''; return (+m[3]) + ' ' + mo + ' ' + m[1]; }
   function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
   function lev(a,b){
     if (Math.abs(a.length-b.length) > 2) return 9;
@@ -158,9 +159,9 @@ footer{color:var(--muted);font-size:13px;padding:26px 0 40px}
     list = list.slice(0, 60);
     countEl.textContent = list.length + (list.length === 60 ? '+' : '') + ' result' + (list.length === 1 ? '' : 's');
     if (!list.length) { out.innerHTML = '<p class="empty">No channel matches that name. Try a shorter word, or browse the satellites below.</p>'; return; }
-    var html = ['<table><thead><tr><th>Channel</th><th>Frequency</th><th>Polarity</th><th>Symbol rate</th><th>Satellite</th><th></th></tr></thead><tbody>'];
+    var html = ['<table><thead><tr><th>Channel</th><th>Frequency</th><th>Polarity</th><th>Symbol rate</th><th></th><th>FEC</th><th>System</th><th>Encryption</th><th>Updated</th><th>Satellite</th></tr></thead><tbody>'];
     list.forEach(function(r){
-      html.push('<tr><td>'+esc(r.name)+'</td><td class="freq">'+esc(r.freq)+'</td><td>'+esc(r.pol)+'</td><td>'+esc(r.sr)+'</td><td>'+esc(SATS[r.pos] ? SATS[r.pos].name : r.pos)+'</td><td><button class="copy" data-f="'+esc(r.freq+' '+r.pol+' '+r.sr)+'">Copy</button></td></tr>');
+      html.push('<tr><td>'+esc(r.name)+'</td><td class="freq">'+esc(r.freq)+'</td><td>'+esc(r.pol)+'</td><td>'+esc(r.sr)+'</td><td><button class="copy" data-f="'+esc(r.freq+' '+r.pol+' '+r.sr+(r.fec?' FEC '+r.fec:'')+(r.sys?' '+r.sys:''))+'">Copy</button></td><td>'+esc(r.fec)+'</td><td>'+esc(r.sys)+'</td><td>'+(r.enc?'Encrypted':'Free')+'</td><td>'+esc(fmtDate(r.upd))+'</td><td>'+esc(SATS[r.pos] ? SATS[r.pos].name : r.pos)+'</td></tr>');
     });
     html.push('</tbody></table>');
     out.innerHTML = html.join('');
@@ -179,7 +180,7 @@ footer{color:var(--muted);font-size:13px;padding:26px 0 40px}
           var f = (Math.round(t.f * 10) / 10).toString();
           (t.ch || []).forEach(function(c){
             perPos[p.key]++;
-            rows.push({ name: c.n || '', key: norm(c.n), freq: f, pol: t.pol || '', sr: String(t.sr || ''), pos: p.key });
+            rows.push({ name: c.n || '', key: norm(c.n), freq: f, pol: t.pol || '', sr: String(t.sr || ''), pos: p.key, fec: t.fec || '', sys: (t.std || '') + (t.mod ? ' ' + t.mod : ''), enc: c.enc === true, upd: c.upd || t.date || '' });
           });
         });
       });
@@ -203,7 +204,7 @@ footer{color:var(--muted);font-size:13px;padding:26px 0 40px}
       });
 
       document.getElementById('sats').innerHTML = Object.keys(SATS).filter(function(k){ return perPos[k]; }).map(function(k){
-        return '<a class="card" href="'+k+'.html"><b>'+SATS[k].name+'</b><span>'+perPos[k]+' channels · full transponder list</span></a>';
+        return '<a class="card" href="'+k+'.html"><b>'+SATS[k].name+'</b><span>'+perPos[k]+' channels · full transponder list (Arabic)</span></a>';
       }).join('');
 
       document.getElementById('why-list').innerHTML = [
