@@ -246,6 +246,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--only", default="")
+    ap.add_argument("--no-pages", action="store_true",
+                    help="ما بيحدّثش النسخة الثابتة من index.html بعد التحديث")
     args = ap.parse_args()
 
     only = [p for p in POSITIONS if p[0] == args.only] if args.only else POSITIONS
@@ -304,6 +306,16 @@ def main():
     print("اتكتب: data.json · changes.json · tools/last-seen.json")
     if not fresh:
         print("مفيش تغيير في الترددات — الخلاصة زي ما هي، وتاريخ البيانات اتحدّث بس")
+
+    # النسخة الثابتة من index.html (بيانات البحث المدمجة والميتا وكروت الأقمار)
+    # لازم تتحدّث مع كل تشغيل، وإلا اللي من غير JS وجوجل يقروا نسخة قديمة.
+    if not args.no_pages:
+        import subprocess
+        print("بنحدّث النسخة الثابتة من index.html…")
+        rc = subprocess.call([sys.executable, os.path.join(HERE, "pagesync.py")])
+        if rc != 0:
+            print("تحذير: pagesync.py رجع بكود %d — data.json اتكتب عادي" % rc,
+                  file=sys.stderr)
     return 0
 
 
