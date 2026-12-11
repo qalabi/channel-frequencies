@@ -210,7 +210,7 @@ details.tps[open]>summary{border-radius:12px 12px 0 0}
   <section class="hero">
     <h1>ترددات القنوات الفضائية</h1>
     <div class="searchbox first">
-      <input id="q" type="search" placeholder="اكتب اسم القناة… مثال: MBC مصر، الجزيرة، beIN" autocomplete="off" aria-label="ابحث عن قناة">
+      <input id="q" type="search" placeholder="اكتب اسم القناة… مثال: MBC، الجزيرة، beIN" autocomplete="off" aria-label="ابحث عن قناة">
     </div>
     <div class="filters">
       <label>القنوات <select id="s-enc"><option value="all">الكل</option><option value="open">مفتوحة</option><option value="enc">مشفّرة</option></select></label>
@@ -390,4 +390,31 @@ if('serviceWorker' in navigator){ window.addEventListener('load',function(){ nav
 if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 </script><script src="counter.js?v=1" defer></script>
 <div class="legal-notice" dir="auto" style="max-width:1100px;margin:26px auto 18px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7">© 2026 تردد · Tardad — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.</div>
+<script>
+/* typing a channel name left the visitor looking at the same screen: the results
+   section sits under the "why" block. On phones put the results right after the
+   search, and bring them into view once, when they first appear. */
+(function(){
+  try{
+    var q=document.getElementById('q'), why=document.getElementById('why'), res=document.getElementById('results');
+    if(!q||!res) return;
+    if(window.matchMedia && window.matchMedia('(max-width:820px)').matches && why && res.parentNode===why.parentNode){
+      res.parentNode.insertBefore(why, res.nextSibling);
+    }
+    var scrolled=false, t;
+    q.addEventListener('input', function(){
+      clearTimeout(t);
+      if(!q.value.trim()){ scrolled=false; return; }
+      t=setTimeout(function(){
+        if(res.hidden || scrolled) return;
+        var r=res.getBoundingClientRect();
+        if(r.top > window.innerHeight*0.55){
+          scrolled=true;
+          window.scrollTo({top: r.top+window.scrollY-88, behavior:'smooth'});
+        }
+      },350);
+    });
+  }catch(e){}
+})();
+</script>
 </body></html>
