@@ -575,20 +575,34 @@ SEARCH_JS = r"""
 """
 
 
+def write_atomic(path, text):
+    """يكتب في ملف مؤقت وينقله مكانه بعد ما الكتابة تخلص.
+
+    لو حصل أي خطأ قبل كده، الملف الأصلي بيفضل زي ما هو — مفيش صفحة بتتفضى
+    أو بتتقص لأن الكتابة بدأت قبل ما المحتوى يبقى جاهز.
+    """
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+
 def main():
     data = json.load(open(os.path.join(HERE, "data.json"), encoding="utf-8"))
     global gen
     gen = "3 ديسمبر 2026" if data.get("generated") == "2026-12-03" else data.get("generated", "")
-    open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(index_page(data))
 
+    # كل المحتوى بيتجهّز في الذاكرة الأول. لو أي صفحة وقعت، مفيش ملف بيتلمس.
+    pages = [("index.html", index_page(data))]
     urls = ["index.html"]
     for p in data["positions"]:
         meta = POS_META[p["key"]]
-        open(os.path.join(HERE, meta["file"]), "w", encoding="utf-8").write(satellite_page(p["key"], p, meta))
+        pages.append((meta["file"], satellite_page(p["key"], p, meta)))
         urls.append(meta["file"])
 
-    open(os.path.join(HERE, "robots.txt"), "w", encoding="utf-8").write(
-        "User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE_URL)
+    robots = "User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE_URL
 
     today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -596,7 +610,12 @@ def main():
     for u in urls:
         sm.append("<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, today))
     sm.append("</urlset>")
-    open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm))
+    sitemap = "\n".join(sm)
+
+    for name, text in pages:
+        write_atomic(os.path.join(HERE, name), text)
+    write_atomic(os.path.join(HERE, "robots.txt"), robots)
+    write_atomic(os.path.join(HERE, "sitemap.xml"), sitemap)
 
     print("built:", len(urls), "pages")
 
