@@ -88,7 +88,7 @@ def fix_numbers(html, stats):
     html = re.sub(r'(<p class="lede">)[^<]*(</p>)', lambda _m: _m.group(1) + lede + _m.group(2), html, count=1)
     # ملصقات الأرقام: تبقى مفهومة لوحدها من غير ما تقرا الباقي
     html = html.replace('<span>مفتوحة</span>', '<span>قناة مفتوحة</span>')
-    html = html.replace('<span>HD</span>', '<span>قناة HD</span>')
+    html = html.replace('<span>HD</span>', '<span>قناة HD حسب KingOfSat</span>')
     return html
 
 

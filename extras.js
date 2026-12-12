@@ -9,6 +9,9 @@
 
   function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
 
+  /* HD من علم البيانات الأول، ومن اسم القناة لو العلم مش موجود */
+  function hdOf(c) { return ('hd' in c) ? !!c.hd : /HD/i.test(c.n || ''); }
+
   /* الأرقام اللي فوق: أقمار، ترددات، قنوات، مفتوحة، HD */
   function paintStats(stats) {
     var b = document.querySelectorAll('.kpis .kpi b');
@@ -39,7 +42,7 @@
     (data.positions || []).forEach(function (p) {
       var ch = 0, open = 0, hd = 0;
       (p.transponders || []).forEach(function (t) {
-        (t.ch || []).forEach(function (c) { ch++; if (!c.enc) open++; if (/HD/i.test(c.n || '')) hd++; });
+        (t.ch || []).forEach(function (c) { ch++; if (!c.enc) open++; if (hdOf(c)) hd++; });
       });
       per[p.key] = { ch: ch, tp: (p.transponders || []).length, open: open, hd: hd };
     });
@@ -61,7 +64,7 @@
         (t.ch || []).forEach(function (c) {
           ch++;
           if (!c.enc) open++;
-          if (/HD/i.test(c.n || '')) hd++;
+          if (hdOf(c)) hd++;
         });
       });
     });

@@ -216,6 +216,8 @@ def sync_index(data, dry):
                        '<meta name="description" content="%s"' % desc, html, count=1)
     html, n3 = re.subn(r'<meta property="og:description" content="[^"]*"',
                        '<meta property="og:description" content="%s"' % desc, html, count=1)
+    # ملصق رقم HD: يقول مصدره، عشان الرقم ما يتقريش كأنه تقدير مننا
+    html = html.replace('<span>قناة HD</span>', '<span>قناة HD حسب KingOfSat</span>')
 
     def card_fix(m):
         p = next((x for x in data["positions"] if x["key"] == m.group("key")), None)
