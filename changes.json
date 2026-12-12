@@ -1,13 +1,481 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "source": "KingOfSat",
  "source_url": "https://en.kingofsat.net/",
  "telegram": {
   "enabled": false,
   "bot": null
  },
- "count": 176,
+ "count": 228,
  "changes": [
+  {
+   "ch": "beIN Sports 6 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11386.5 V",
+   "to": "11390 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN Sports 4 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11386.5 V",
+   "to": "11390 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN Series 2 Turkey",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11386.5 V",
+   "to": "11390 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN Movies 3 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11343.5 V",
+   "to": "11350 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN Gourmet HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11426.5 V",
+   "to": "11430 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN Drama",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11305 H",
+   "to": "11310 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN Box Office HD 2",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11386.5 V",
+   "to": "11390 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN Box Office 1",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11305 H",
+   "to": "11310 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN 4K",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11305 H",
+   "to": "11310 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tayba TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11306.5 V",
+   "to": "11310 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Syria TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11306.5 V",
+   "to": "11310 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Star World HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11343.5 V",
+   "to": "11350 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Star Movies HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11343.5 V",
+   "to": "11350 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Star Action HD Arabic",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11343.5 V",
+   "to": "11350 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Salam TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11306.5 V",
+   "to": "11310 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Majan TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11306.5 V",
+   "to": "11310 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Libya Sport 2 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12363.9 V",
+   "to": "12361.4 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Libya Sport 1 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12363.9 V",
+   "to": "12361.4 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Libya Educational",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12363.9 V",
+   "to": "12361.4 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Libya ALrasmia TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12363.9 V",
+   "to": "12361.4 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Gametoon HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12383.4 H",
+   "to": "12380.5 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "FunBox HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12383.4 H",
+   "to": "12380.5 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Filmbox Family",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12383.4 H",
+   "to": "12380.5 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Filmbox Action HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12383.4 H",
+   "to": "12380.5 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "FilmBox Basic",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12383.4 H",
+   "to": "12380.5 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "FilmBox Arthouse HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12383.4 H",
+   "to": "12380.5 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "FightBOX HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12383.4 H",
+   "to": "12380.5 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Fastnfunbox HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12383.4 H",
+   "to": "12380.5 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "FashionBOX HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12383.4 H",
+   "to": "12380.5 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "DocuBOX HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12383.4 H",
+   "to": "12380.5 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Dizi TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12383.4 H",
+   "to": "12380.5 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Disney Junior Middle-East & Africa",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11343.5 V",
+   "to": "11350 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Disney Channel HD Middle-East & Africa",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11343.5 V",
+   "to": "11350 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Discovery Channel HD Middle-East & Africa",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11426.5 V",
+   "to": "11430 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Channel 999",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11426.5 V",
+   "to": "11430 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Cartoonito HD EMEA",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11426.5 V",
+   "to": "11430 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Cartoon Network Arabic HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11426.5 V",
+   "to": "11430 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "CNN International HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11426.5 V",
+   "to": "11430 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "BeIN Sport 1 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11386.5 V",
+   "to": "11390 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Baby TV HD Europe",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11343.5 V",
+   "to": "11350 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Altaghier TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11306.5 V",
+   "to": "11310 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alkass Six HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "10773.2 H",
+   "to": "10770 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alkass Seven HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "10773.2 H",
+   "to": "10770 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alkass Five HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "10773.2 H",
+   "to": "10770 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alkass Eight HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "10773.2 H",
+   "to": "10770 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Algerie 3",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11306.5 V",
+   "to": "11310 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alaraby 2 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11306.5 V",
+   "to": "11310 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Tanasuh TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11306.5 V",
+   "to": "11310 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Rahma TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11306.5 V",
+   "to": "11310 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Araby TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11306.5 V",
+   "to": "11310 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "A News",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11306.5 V",
+   "to": "11310 V",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
+  {
+   "ch": "360 TuneBox HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12383.4 H",
+   "to": "12380.5 H",
+   "date": "2026-12-12",
+   "date_src": "source"
+  },
   {
    "ch": "beIN Sports 6 HD",
    "key": "badr-26e",
