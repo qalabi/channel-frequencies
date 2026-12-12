@@ -25,6 +25,13 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://qalabi.github.io/channel-frequencies/"
 MARK = "data-nitaq-extras"
 
+
+def hd_of(c):
+    """HD من علم data.json الأول، ومن اسم القناة لو العلم مش موجود."""
+    if "hd" in c:
+        return bool(c["hd"])
+    return "HD" in str(c.get("n", "")).upper()
+
 HEAD_ADD = (
     f'<link rel="alternate" hreflang="en" href="{BASE}en.html">'
     f'<link rel="alternate" hreflang="ar" href="{BASE}">'
@@ -68,7 +75,7 @@ def stats_from_data():
                 ch += 1
                 if not c.get("enc"):
                     opn += 1
-                if "HD" in str(c.get("n", "")).upper():
+                if hd_of(c):
                     hd += 1
     return {"sats": len(data.get("positions", [])), "tp": tp, "ch": ch, "open": opn, "hd": hd}
 
@@ -106,7 +113,7 @@ def fix_satcards(html):
                 ch += 1
                 if not c.get("enc"):
                     open_n += 1
-                if "HD" in str(c.get("n", "")).upper():
+                if hd_of(c):
                     hd += 1
         per[pos.get("key")] = (ch, len(pos.get("transponders", [])), open_n, hd)
 
