@@ -16,6 +16,7 @@ build.py بيولّد index.html وصفحات الأقمار من data.json، و
 ولو السكربت اتشغّل أكتر من مرة، مش بيضيف حاجة مرتين.
 """
 
+import hashlib
 import os
 import re
 import sys
@@ -122,6 +123,15 @@ def fix_satcards(html):
     return re.sub(r'<a class="satcard" href="([^"]+)">(.*?)<span>[^<]*</span><em>[^<]*</em></a>', repl, html, flags=re.S)
 
 
+def asset_version(name):
+    """بصمة قصيرة من محتوى الملف، تتغيّر أول ما الملف يتغيّر."""
+    try:
+        with open(os.path.join(HERE, name), "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()[:8]
+    except OSError:
+        return ""
+
+
 def patch_index(path):
     src = open(path, encoding="utf-8").read()
     out = src
@@ -137,6 +147,11 @@ def patch_index(path):
 
     if "fresh.js" not in out:
         out = out.replace("</head>", HEAD_ADD + "</head>", 1)
+
+    # رقم نسخة على extras.js: زائر بياخد HTML جديد لازم ياخد الجافاسكريبت الجديد معاه
+    v = asset_version("extras.js")
+    if v:
+        out = re.sub(r'src="extras\.js(\?v=[^"]*)?"', 'src="extras.js?v=%s"' % v, out)
 
     if 'href="en.html"' not in out:
         out = out.replace("</nav>", NAV_ADD + "</nav>", 1)
