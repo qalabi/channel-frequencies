@@ -342,7 +342,7 @@ document.addEventListener('DOMContentLoaded',initReports);
   function emptyHelp(term){
     var sg=suggest(term), h='<p><b>مفيش نتيجة لـ «'+esc(term)+'».</b></p>';
     if(sg.length){ h+='<p>يمكن تقصد:</p><div class="suggs">'; for(var i=0;i<sg.length;i++){ h+='<a href="#" class="sugg" data-s="'+esc(sg[i])+'">'+esc(sg[i])+'</a>'; } h+='</div>'; }
-    h+='<p>مش عارف القمر؟ شيل فلتر القمر أو الجودة، واكتب جزء من الاسم بالعربي أو بالإنجليزي (مثال: «مصر» أو «masr»).</p><p>لو القناة جديدة، تابعها من صفحة <a href="alerts.html">التنبيهات</a> أو شوف <a href="changes.html">آخر التغييرات</a>. ولو لسه مش لاقيها، جرّب <a href="guide.html">الدليل</a>.</p>';
+    h+='<p>مش عارف القمر؟ شيل فلتر القمر أو الجودة، واكتب جزء من الاسم بالعربي أو بالإنجليزي (مثال: «الجزيرة» أو «al jazeera»).</p><p>لو القناة جديدة، تابعها من صفحة <a href="alerts.html">التنبيهات</a> أو شوف <a href="changes.html">آخر التغييرات</a>. ولو لسه مش لاقيها، جرّب <a href="guide.html">الدليل</a>.</p>';
     return h;
   }
   document.addEventListener('click',function(e){ var a=e.target&&e.target.closest&&e.target.closest('a.sugg'); if(a){ e.preventDefault(); q.value=a.dataset.s; render(); } });

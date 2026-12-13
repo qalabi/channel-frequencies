@@ -361,7 +361,7 @@ def index_page(data):
     <h1>ترددات القنوات الفضائية</h1>
     <p class="lede">اكتب اسم القناة وهتلاقي التردد والاستقطاب ومعدل الترميز، محدّثين من قاعدة بيانات KingOfSat.</p>
     <div class="searchbox">
-      <input id="q" type="search" placeholder="اسم القناة… مثال: MBC مصر، الجزيرة، النهار" autocomplete="off" aria-label="ابحث عن قناة">
+      <input id="q" type="search" placeholder="اسم القناة… مثال: الجزيرة، beIN، BBC" autocomplete="off" aria-label="ابحث عن قناة">
     </div>
     <p class="stamp">{total_ch} قناة · {total_txp} تردد · آخر تحديث للبيانات: {gen}</p>
   </section>
