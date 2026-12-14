@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "source": "KingOfSat",
  "source_url": "https://en.kingofsat.net/",
  "telegram": {
   "enabled": false,
   "bot": null
  },
- "count": 366,
+ "count": 626,
  "changes": [
   {
    "ch": "İkra",
@@ -14,6 +14,24 @@
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "İkra",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "wedo Movies",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -27,11 +45,29 @@
    "date_src": "source"
   },
   {
+   "ch": "beIN Sports Max 1 HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12072.7 V",
+   "to": "12073.1 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "beIN Sports 3 HD Turkey",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12073 V",
    "to": "12072.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN Sports 3 HD Turkey",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12072.7 V",
+   "to": "12073.1 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -45,11 +81,29 @@
    "date_src": "source"
   },
   {
+   "ch": "beIN Series 2 Turkey",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12072.7 V",
+   "to": "12073.1 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "beIN Series 1 Turkey",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12073 V",
    "to": "12072.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN Series 1 Turkey",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12072.7 V",
+   "to": "12073.1 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -63,11 +117,29 @@
    "date_src": "source"
   },
   {
+   "ch": "beIN Movies Türk HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12072.7 V",
+   "to": "12073.1 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "beIN Movies Stars HD",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12073 V",
    "to": "12072.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN Movies Stars HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12072.7 V",
+   "to": "12073.1 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -81,7 +153,34 @@
    "date_src": "source"
   },
   {
+   "ch": "beIN Movies Premiere HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12072.7 V",
+   "to": "12073.1 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "beIN Iz HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12073 V",
+   "to": "12072.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN Iz HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12072.7 V",
+   "to": "12073.1 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "beIN Gurme HD",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12073 V",
@@ -93,8 +192,26 @@
    "ch": "beIN Gurme HD",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
-   "from": "12073 V",
-   "to": "12072.7 V",
+   "from": "12072.7 V",
+   "to": "12073.1 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Zeta TV HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11372.6 H",
+   "to": "11372.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Zed TV Arabic",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10727 H",
+   "to": "10726.9 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -117,11 +234,65 @@
    "date_src": "source"
   },
   {
+   "ch": "Wedo Sports",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Wedo BigStor",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "W9",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Vivid TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Virgin Radio",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Van TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12344.8 V",
    "to": "12344.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Van TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12344.5 V",
+   "to": "12344.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -135,11 +306,29 @@
    "date_src": "source"
   },
   {
+   "ch": "VTV (Malatya)",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "VAN65",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "VAN65",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -153,11 +342,38 @@
    "date_src": "source"
   },
   {
+   "ch": "Ulusal Kanal",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12422.5 V",
+   "to": "12422.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Turksat HD Promo",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12457.8 V",
    "to": "12457.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Turksat HD Promo",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TravelXP 4K",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10727 H",
+   "to": "10726.9 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -171,11 +387,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Tivi6",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Tivi5Monde HD",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
    "from": "12072.7 H",
    "to": "12073.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tivi5Monde HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -189,11 +423,56 @@
    "date_src": "source"
   },
   {
+   "ch": "Ticari beIN Sports 3 HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12072.7 V",
+   "to": "12073.1 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Ticari beIN Sports 1 HD",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12073 V",
    "to": "12072.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Ticari beIN Sports 1 HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12072.7 V",
+   "to": "12073.1 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tiankov Folk",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "The Voice Bulgaria",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TgCom24",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -207,11 +486,56 @@
    "date_src": "source"
   },
   {
+   "ch": "Tele1",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tele M1",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tele Basel",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tele Baern",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Tek Rumeli",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12344.8 V",
    "to": "12344.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tek Rumeli",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12344.5 V",
+   "to": "12344.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -234,11 +558,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Taraftar HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12072.7 V",
+   "to": "12073.1 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Taraftar 3",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12073 V",
    "to": "12072.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Taraftar 3",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12072.7 V",
+   "to": "12073.1 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -252,11 +594,47 @@
    "date_src": "source"
   },
   {
+   "ch": "TVP Kultura HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11278.3 V",
+   "to": "11278.2 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TVO (Switzerland)",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "TV5 Monde Orient HD",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
    "from": "12072.7 H",
    "to": "12073.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV5 Monde Orient HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV Suedost",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -279,11 +657,29 @@
    "date_src": "source"
   },
   {
+   "ch": "TV Kayseri",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "TV Den",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "11996.3 V",
    "to": "11996 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV Den",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -315,6 +711,15 @@
    "date_src": "source"
   },
   {
+   "ch": "TV 52 (Ordu)",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "TV 5 Turkey",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
@@ -333,11 +738,29 @@
    "date_src": "source"
   },
   {
+   "ch": "TV 42",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "TV 41",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV 41",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -351,6 +774,15 @@
    "date_src": "source"
   },
   {
+   "ch": "TV 3 (Turkey)",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "TV 264",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
@@ -360,11 +792,38 @@
    "date_src": "source"
   },
   {
+   "ch": "TV 264",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "TV 2020",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12457.8 V",
    "to": "12457.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV 2020",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV 1000 Russkoe Kino",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -387,11 +846,29 @@
    "date_src": "source"
   },
   {
+   "ch": "TV 1",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "TRT World HD",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
    "from": "12072.7 H",
    "to": "12073.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TRT World HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -405,11 +882,29 @@
    "date_src": "source"
   },
   {
+   "ch": "TRT Eba TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12149.4 V",
+   "to": "12149.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "TRT Diyanet HD",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12379.8 V",
    "to": "12379.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TRT Diyanet HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12379.5 V",
+   "to": "12379.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -423,11 +918,56 @@
    "date_src": "source"
   },
   {
+   "ch": "TRT Arabi HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TOPcrime",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TMC HD Suisse",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TMC (Télé Monte Carlo)",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "TMB",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "11996.3 V",
    "to": "11996 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TMB",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -441,11 +981,38 @@
    "date_src": "source"
   },
   {
+   "ch": "TLC Turkey",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12015.1 H",
+   "to": "12015.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TLC Bulgaria",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "TH Türk Haber",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12422.8 V",
    "to": "12422.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TH Türk Haber",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12422.5 V",
+   "to": "12422.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -459,11 +1026,29 @@
    "date_src": "source"
   },
   {
+   "ch": "TGRT Haber HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12379.5 V",
+   "to": "12379.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "TGRT Haber",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12149.7 V",
    "to": "12149.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TGRT Haber",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12149.4 V",
+   "to": "12149.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -477,11 +1062,74 @@
    "date_src": "source"
   },
   {
+   "ch": "TGRT",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12149.4 V",
+   "to": "12149.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TFX",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TF1 Séries Films",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "TF 1",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "T18",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Swiss 1",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Sun RTV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Sun RTV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -495,7 +1143,52 @@
    "date_src": "source"
   },
   {
+   "ch": "Star TV HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12015.1 H",
+   "to": "12015.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Skat TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Simaye Azadi HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10727 H",
+   "to": "10726.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Showmax HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11845 V",
+   "to": "11844.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Showmax HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11844.7 V",
+   "to": "11845.1 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Show Türk HD",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "11845 V",
@@ -507,8 +1200,8 @@
    "ch": "Show Türk HD",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
-   "from": "11845 V",
-   "to": "11844.7 V",
+   "from": "11844.7 V",
+   "to": "11845.1 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -540,11 +1233,47 @@
    "date_src": "source"
   },
   {
+   "ch": "Sat7 Türk",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "SToon TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12379.8 V",
    "to": "12379.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "SToon TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12379.5 V",
+   "to": "12379.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Russian Travel Guide",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Rete 4 HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -567,11 +1296,146 @@
    "date_src": "source"
   },
   {
+   "ch": "Red TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Real Time HD Italia",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11257.5 H",
+   "to": "11257.4 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Radio Monte Carlo",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Radio Freccia HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11372.6 H",
+   "to": "11372.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "RTL 9 HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "RTL 102.5 TV HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11372.6 H",
+   "to": "11372.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "RTL 102.5 Caliente",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11372.6 H",
+   "to": "11372.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "RMC Story",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "RMC Life",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "RMC Découverte",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Planeta Folk",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Pickbox TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "People TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11372.6 H",
+   "to": "11372.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Pati TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12457.8 V",
    "to": "12457.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Pati TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Parole di Vita",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11372.6 H",
+   "to": "11372.5 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -585,11 +1449,38 @@
    "date_src": "source"
   },
   {
+   "ch": "One HD Channel",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "On4 TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "On4 TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Ohota & Rybalka",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -603,11 +1494,74 @@
    "date_src": "source"
   },
   {
+   "ch": "OTV Lebanon",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Novo 19",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Nova Sport Bulgaria",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Nostalgia Bulgaria",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Nicktoons Bulgaria",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "National Geographic HD Polska",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11278.3 V",
+   "to": "11278.2 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "NTV HD",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12015.4 H",
    "to": "12015.1 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "NTV HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12015.1 H",
+   "to": "12015.5 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -621,11 +1575,74 @@
    "date_src": "source"
   },
   {
+   "ch": "NR1 Turk TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "NHK World HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11372.6 H",
+   "to": "11372.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "NBN",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
    "from": "11976.8 V",
    "to": "11977.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "NBN",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "MyZen 4K",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10727 H",
+   "to": "10726.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Museum 4K",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10727 H",
+   "to": "10726.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Movie Star",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "MiniMini+ HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11278.3 V",
+   "to": "11278.2 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -639,11 +1656,47 @@
    "date_src": "source"
   },
   {
+   "ch": "Mercan TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Meltem TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "11225.1 V",
    "to": "11225 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Mediaset Italia Due",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Mediaset Extra",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Magic TV (Bulgaria)",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -657,11 +1710,74 @@
    "date_src": "source"
   },
   {
+   "ch": "MTV Lebanon HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "MTV Europe",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "MK TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "MK TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "MC EU",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11372.6 H",
+   "to": "11372.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "M6 Music",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "M6",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "L´Equipe TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -675,11 +1791,38 @@
    "date_src": "source"
   },
   {
+   "ch": "Luys TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Line TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12422.8 V",
    "to": "12422.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Line TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12422.5 V",
+   "to": "12422.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Leman Bleu",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -693,11 +1836,56 @@
    "date_src": "source"
   },
   {
+   "ch": "Lalegul TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12422.5 V",
+   "to": "12422.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "La5",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "LCP - La Chaîne Parlementaire",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "LCI - La Chaîne Info",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "LBCI International HD",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
    "from": "11976.8 V",
    "to": "11977.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "LBCI International HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -711,11 +1899,38 @@
    "date_src": "source"
   },
   {
+   "ch": "Köy TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Kurdistan 24 HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11372.6 H",
+   "to": "11372.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Kudus TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12457.8 V",
    "to": "12457.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Kudus TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -729,11 +1944,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Kon TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Kardelen TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12422.8 V",
    "to": "12422.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Kardelen TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12422.5 V",
+   "to": "12422.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -747,11 +1980,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Karadeniz TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Kanal V",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Kanal V",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -765,11 +2016,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Kanal Urfa",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12422.5 V",
+   "to": "12422.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Kanal T",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12457.8 V",
    "to": "12457.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Kanal T",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -783,11 +2052,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Kanal Firat",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Kanal B",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12149.7 V",
    "to": "12149.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Kanal B",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12149.4 V",
+   "to": "12149.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -801,11 +2088,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Kanal Avrupa",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Kanal 58",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Kanal 58",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -819,11 +2124,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Kanal 33",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Kanal 32",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "11996.3 V",
    "to": "11996 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Kanal 32",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -837,11 +2160,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Kanal 3 (Afyon)",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Kanal 26",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Kanal 26",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -855,11 +2196,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Kanal 23",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Kanal 15",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Kanal 15",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -873,11 +2232,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Kanal 12",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Kanal 1",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "11845 V",
    "to": "11844.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Kanal 1",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11844.7 V",
+   "to": "11845.1 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -891,11 +2268,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Kadirga TV (Trabzon)",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12422.5 V",
+   "to": "12422.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "KTV (Kibris)",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12457.8 V",
    "to": "12457.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "KTV (Kibris)",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -909,11 +2304,110 @@
    "date_src": "source"
   },
   {
+   "ch": "KRT TV HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Italia 1 HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Iris",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Iran International HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11372.6 H",
+   "to": "11372.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Investigation Discovery Poland HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11257.5 H",
+   "to": "11257.4 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Ilke TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12457.8 V",
    "to": "12457.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Ilke TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "ITV 4 HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "ITV 3 HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "ITV 2 HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "ITV 1 London HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "History HD Europe",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -936,11 +2430,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Habertürk HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11844.7 V",
+   "to": "11845.1 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "HT Spor HD",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "11845 V",
    "to": "11844.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "HT Spor HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11844.7 V",
+   "to": "11845.1 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -954,11 +2466,47 @@
    "date_src": "source"
   },
   {
+   "ch": "HRT TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12422.5 V",
+   "to": "12422.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "HBO 3 Bulgaria",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Greater Love",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10727 H",
+   "to": "10726.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Genc TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12457.8 V",
    "to": "12457.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Genc TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -981,11 +2529,56 @@
    "date_src": "source"
   },
   {
+   "ch": "GRT TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "France 5",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "France 4",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "France 3 Sat",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "France 24 HD (in English)",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
    "from": "12072.7 H",
    "to": "12073.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "France 24 HD (in English)",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -999,11 +2592,92 @@
    "date_src": "source"
   },
   {
+   "ch": "France 24 HD (in Arabic)",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "France 24 HD (en Francais)",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
    "from": "12072.7 H",
    "to": "12073.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "France 24 HD (en Francais)",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "France 2",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Food Network HD Italy",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11257.5 H",
+   "to": "11257.4 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Food Network",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Folklor TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Focus",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Filmbox Stars",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Film4 HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1017,11 +2691,92 @@
    "date_src": "source"
   },
   {
+   "ch": "Fashion TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Fan TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "FM TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12422.8 V",
    "to": "12422.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "FM TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12422.5 V",
+   "to": "12422.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Evrokom",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Eurosport 2 Poland HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11257.5 H",
+   "to": "11257.4 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Eurosport 2",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Eurosport 1 Poland HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11257.5 H",
+   "to": "11257.4 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Eurosport 1",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Euronews Bulgaria",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1044,11 +2799,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Ekol TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12344.5 V",
+   "to": "12344.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Ekin Turk",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "11996.3 V",
    "to": "11996 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Ekin Turk",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1062,11 +2835,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Egemax TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "ES TV (Turkey)",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "ES TV (Turkey)",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1080,11 +2871,83 @@
    "date_src": "source"
   },
   {
+   "ch": "ER TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "EKids",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Dost TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "11996.3 V",
    "to": "11996 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Dost TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Discovery Turbo Xtra Poland HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11257.5 H",
+   "to": "11257.4 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Discovery Science Poland HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11257.5 H",
+   "to": "11257.4 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Discovery Channel HD Italy",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11257.5 H",
+   "to": "11257.4 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Daystar HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10727 H",
+   "to": "10726.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "DSTV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1098,11 +2961,92 @@
    "date_src": "source"
   },
   {
+   "ch": "DMAX Turkey",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12015.1 H",
+   "to": "12015.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "DMAX HD Turkey",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12015.4 H",
    "to": "12015.1 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "DMAX HD Turkey",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12015.1 H",
+   "to": "12015.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "DMAX HD Italia",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11257.5 H",
+   "to": "11257.4 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "DM Sat",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Crime & Investigation Network",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Cinemax 2 Europe",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Cine34",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Channel 5 HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Channel 4 HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1125,11 +3069,146 @@
    "date_src": "source"
   },
   {
+   "ch": "Cartoonito Italy",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Cartoonito Balkans",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Carac 1",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Canale 5 HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Canal+ Sport HD Polska",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11278.3 V",
+   "to": "11278.2 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Canal+ Seriale HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11278.3 V",
+   "to": "11278.2 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Canal+ Now",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11278.3 V",
+   "to": "11278.2 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Canal+ HD Polska",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11278.3 V",
+   "to": "11278.2 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Canal+ Film HD Polska",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11278.3 V",
+   "to": "11278.2 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Canal+ Extra 4",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11278.3 V",
+   "to": "11278.2 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Canal+ Dokument HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11278.3 V",
+   "to": "11278.2 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Canal+ 4K Ultra HD Poland",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11278.3 V",
+   "to": "11278.2 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Can TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Can TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "CNews",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "CNN International HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11257.5 H",
+   "to": "11257.4 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1143,11 +3222,65 @@
    "date_src": "source"
   },
   {
+   "ch": "CIFTCI TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Bulgaria 24",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Box TV Bulgaria",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Boing",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Blue Zoom Deutsch",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Bloomberg HT HD",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "11845 V",
    "to": "11844.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Bloomberg HT HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11844.7 V",
+   "to": "11845.1 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1161,11 +3294,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Bir TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Beyaz TV HD",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "11996.3 V",
    "to": "11996 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Beyaz TV HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1179,11 +3330,47 @@
    "date_src": "source"
   },
   {
+   "ch": "Bengü Türk TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Baby TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "BVN - Beste van Vlaanderen en Nederland",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "BRTV Anadolu",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "BRTV Anadolu",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1197,11 +3384,29 @@
    "date_src": "source"
   },
   {
+   "ch": "BRT HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "BRT 3",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12149.7 V",
    "to": "12149.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "BRT 3",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12149.4 V",
+   "to": "12149.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1215,11 +3420,47 @@
    "date_src": "source"
   },
   {
+   "ch": "BRT 2 HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "BI Kanal",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "11425.1 V",
    "to": "11425 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "BBC Two HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "BBC Three HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "BBC One HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1233,11 +3474,74 @@
    "date_src": "source"
   },
   {
+   "ch": "BBC News",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "BBC Four HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Auftanken.tv",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10775 H",
+   "to": "10774.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Arte (France)",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Arabica TV",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
    "from": "11976.8 V",
    "to": "11977.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Arabica TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Animal Planet Poland HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11257.5 H",
+   "to": "11257.4 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Animal Planet Eastern Europe",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1251,11 +3555,47 @@
    "date_src": "source"
   },
   {
+   "ch": "Altaş TV Ordu",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alfa TV Bulgaria",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Ale Kino+ HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11278.3 V",
+   "to": "11278.2 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Al Zahra",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12149.7 V",
    "to": "12149.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Zahra",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12149.4 V",
+   "to": "12149.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1278,11 +3618,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Al Mayadeen HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11372.6 H",
+   "to": "11372.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Al Jadeed HD",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
    "from": "11976.8 V",
    "to": "11977.7 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Jadeed HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1296,11 +3654,38 @@
    "date_src": "source"
   },
   {
+   "ch": "Al Hadath",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12149.4 V",
+   "to": "12149.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Bayyinah TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11372.6 H",
+   "to": "11372.5 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Aksu TV K.Mara&#351;",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12264.8 V",
    "to": "12264.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Aksu TV K.Mara&#351;",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12264.5 V",
+   "to": "12264.9 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1314,11 +3699,38 @@
    "date_src": "source"
   },
   {
+   "ch": "Akit TV HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11996 V",
+   "to": "11996.4 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Agro TV turkey",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12344.8 V",
    "to": "12344.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Agro TV turkey",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12344.5 V",
+   "to": "12344.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Agro TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1332,11 +3744,29 @@
    "date_src": "source"
   },
   {
+   "ch": "Aghani TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "Ada TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "12457.8 V",
    "to": "12457.5 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "Ada TV",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "12457.5 V",
+   "to": "12457.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1350,11 +3780,74 @@
    "date_src": "source"
   },
   {
+   "ch": "APEX",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10727 H",
+   "to": "10726.9 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "AMS",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "AMC Eastern Europe",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "7/8 TV",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12654 H",
+   "to": "12655 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "6ter",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10891.7 H",
+   "to": "10891.6 H",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "27 Twentyseven HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
    "ch": "24KZ TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
    "from": "11425.1 V",
    "to": "11425 V",
+   "date": "2026-12-13",
+   "date_src": "source"
+  },
+  {
+   "ch": "20 Mediaset HD",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11431.7 V",
+   "to": "11431.6 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1980,15 +4473,6 @@
    "date_src": "source"
   },
   {
-   "ch": "Tivi5Monde HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
    "ch": "Tevah TV",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
@@ -2003,33 +4487,6 @@
    "pos": "بدر 26° شرق",
    "from": "11310 V",
    "to": "11306.5 V",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
-   "ch": "TV5 Monde Orient HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
-   "ch": "TRT World HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
-   "ch": "TRT Arabi HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
    "date": "2026-12-10",
    "date_src": "source"
   },
@@ -2115,15 +4572,6 @@
    "date_src": "source"
   },
   {
-   "ch": "Red TV HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
    "ch": "Rahma TV",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
@@ -2142,29 +4590,11 @@
    "date_src": "source"
   },
   {
-   "ch": "One HD Channel",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
    "ch": "Off TV",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
    "from": "12303 H",
    "to": "12305.4 H",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
-   "ch": "OTV Lebanon",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
    "date": "2026-12-10",
    "date_src": "source"
   },
@@ -2214,15 +4644,6 @@
    "date_src": "source"
   },
   {
-   "ch": "NBN",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
    "ch": "NAB TV",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
@@ -2246,15 +4667,6 @@
    "pos": "بدر 26° شرق",
    "from": "11310 V",
    "to": "11306.5 V",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
-   "ch": "MTV Lebanon HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
    "date": "2026-12-10",
    "date_src": "source"
   },
@@ -2300,15 +4712,6 @@
    "pos": "بدر 26° شرق",
    "from": "12361.3 V",
    "to": "12363.9 V",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
-   "ch": "LBCI International HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
    "date": "2026-12-10",
    "date_src": "source"
   },
@@ -2426,33 +4829,6 @@
    "pos": "بدر 26° شرق",
    "from": "12380.5 H",
    "to": "12383.4 H",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
-   "ch": "France 24 HD (in English)",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
-   "ch": "France 24 HD (in Arabic)",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
-   "ch": "France 24 HD (en Francais)",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
    "date": "2026-12-10",
    "date_src": "source"
   },
@@ -2682,29 +5058,11 @@
    "date_src": "source"
   },
   {
-   "ch": "BBC News",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
    "ch": "Atenpong Dorcy TV",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
    "from": "12303 H",
    "to": "12305.4 H",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
-   "ch": "Arabica TV",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
    "date": "2026-12-10",
    "date_src": "source"
   },
@@ -2835,29 +5193,11 @@
    "date_src": "source"
   },
   {
-   "ch": "Al Jadeed HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
    "ch": "Al Araby TV HD",
    "key": "badr-26e",
    "pos": "بدر 26° شرق",
    "from": "11310 V",
    "to": "11306.5 V",
-   "date": "2026-12-10",
-   "date_src": "source"
-  },
-  {
-   "ch": "Aghani TV",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
    "date": "2026-12-10",
    "date_src": "source"
   },
