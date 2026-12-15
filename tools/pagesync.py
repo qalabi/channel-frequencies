@@ -216,6 +216,25 @@ def sync_index(data, dry):
                        '<meta name="description" content="%s"' % desc, html, count=1)
     html, n3 = re.subn(r'<meta property="og:description" content="[^"]*"',
                        '<meta property="og:description" content="%s"' % desc, html, count=1)
+
+    jsonld_desc = ("ترددات القنوات على نايل سات وبدر وهوت بيرد وتركسات ويوتلسات 8: "
+                   "%d تردد و%d قناة، بحث بالاسم العربي، وتاريخ آخر تحديث لكل تردد."
+                   % (st["tp"], st["ch"]))
+    jsonld = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', html, flags=re.S)
+    if not jsonld:
+        print("مفيش JSON-LD في index.html — وقفت", file=sys.stderr)
+        return 1
+    try:
+        ld_obj = json.loads(jsonld.group(2))
+    except (TypeError, ValueError) as exc:
+        print("JSON-LD مش مفهوم — وقفت: %s" % exc, file=sys.stderr)
+        return 1
+    if not isinstance(ld_obj, dict) or ld_obj.get("@type") != "WebApplication":
+        print("JSON-LD مش WebApplication — وقفت", file=sys.stderr)
+        return 1
+    ld_obj["description"] = jsonld_desc
+    html = html[:jsonld.start(2)] + json.dumps(ld_obj, ensure_ascii=False) + html[jsonld.end(2):]
+
     # ملصق رقم HD: يقول مصدره، عشان الرقم ما يتقريش كأنه تقدير مننا
     html = html.replace('<span>قناة HD</span>', '<span>قناة HD حسب KingOfSat</span>')
 
