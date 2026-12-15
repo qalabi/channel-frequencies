@@ -127,15 +127,37 @@
       var fresh = window.__CH_FRESH__ || null;
       stats.inlineStale = false;
 
+      var cachedDate = '';
+      if (fresh) {
+        try {
+          var cached = JSON.parse(localStorage.getItem('nitaq:ch:v1') || 'null');
+          cachedDate = cached && cached.date || '';
+        } catch (e) {}
+      }
+      var cacheUpdated = false;
+      if (fresh && /^\d{4}-\d{2}-\d{2}$/.test(stats.date) &&
+          (!/^\d{4}-\d{2}-\d{2}$/.test(cachedDate) || stats.date > cachedDate)) {
+        try {
+          var updated = toChArray(data);
+          localStorage.setItem('nitaq:ch:v1', JSON.stringify({ date: stats.date, arr: updated }));
+          window.__CH_FRESH__ = updated;
+          window.__CH__ = updated;
+          fresh = updated;
+          cacheUpdated = true;
+        } catch (e) {}
+      }
+
       /* البيانات المدمجة أقدم من data.json؟ بنحفظ الأحدث، وبنعيد تحميل الصفحة مرة واحدة
          لو الزائر لسه ما بدأش يكتب. بعد كده البحث بيفضل على أحدث نسخة من غير إعادة تحميل. */
       var currentPairs = 0;
       for (var i = 0; i < inline.length; i++) currentPairs += (inline[i][5] || []).length;
-      var stale = !fresh && Math.abs(currentPairs - stats.ch) > 0;
-      if (!fresh) {
+      var stale = (!fresh && Math.abs(currentPairs - stats.ch) > 0) || cacheUpdated;
+      if (!fresh || cacheUpdated) {
         try {
-          var arr = toChArray(data);
-          localStorage.setItem('nitaq:ch:v1', JSON.stringify({ date: stats.date, arr: arr }));
+          if (!fresh) {
+            var arr = toChArray(data);
+            localStorage.setItem('nitaq:ch:v1', JSON.stringify({ date: stats.date, arr: arr }));
+          }
           var q = document.getElementById('q');
           var untouched = !q || (!q.value && document.activeElement !== q);
           if (stale && untouched && !sessionStorage.getItem('nitaq:reloaded')) {
