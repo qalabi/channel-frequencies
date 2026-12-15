@@ -201,6 +201,7 @@ details.tps[open]>summary{border-radius:12px 12px 0 0}
 <link rel="icon" href="brand/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="icon" href="brand/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="stylesheet" href="nitaq-ui.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap">
@@ -374,9 +375,9 @@ document.addEventListener('DOMContentLoaded',initReports);
       for(var j=0;j<c[5].length;j++){
         var o=c[5][j];
         rows.push('<tr><td class="nm"><a href="'+o[8]+'">'+(c[1]? '<b>'+esc(c[1])+'</b> <span class="lat">'+esc(c[0])+'</span>' : '<b>'+esc(c[0])+'</b>')+'</a></td>'+
-          '<td class="f">'+o[1]+'</td><td>'+esc(o[2])+'</td><td>'+o[3]+'</td><td>'+esc(o[4])+'</td>'+
-          '<td class="std">'+esc(o[5])+'</td><td>'+(o[6]?'<span class="pill lock">مشفّرة</span>':'<span class="pill open">مفتوحة</span>')+'</td>'+
-          '<td class="dt">'+esc(o[7])+'</td><td class="pos">'+esc(o[0])+'</td></tr>');
+          '<td class="f" data-l="التردد">'+o[1]+'</td><td data-l="الاستقطاب">'+esc(o[2])+'</td><td data-l="معدل الترميز">'+o[3]+'</td><td data-l="FEC">'+esc(o[4])+'</td>'+
+          '<td class="std" data-l="النظام">'+esc(o[5])+'</td><td data-l="التشفير">'+(o[6]?'<span class="pill lock">مشفّرة</span>':'<span class="pill open">مفتوحة</span>')+'</td>'+
+          '<td class="dt" data-l="آخر تحديث">'+esc(o[7])+'</td><td class="pos" data-l="القمر">'+esc(o[0])+'</td></tr>');
       }
     }
     body.innerHTML = rows.join('');
@@ -420,4 +421,5 @@ if('serviceWorker' in navigator){ window.addEventListener('load',function(){ nav
   }catch(e){}
 })();
 </script>
+<script src="favorites.js" defer></script>
 </body></html>
