@@ -70,3 +70,25 @@ html,body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,li,td,th,a,span,div{
   font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
 }
 code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* --- ١٦ ديسمبر ٢٠٢٦: تصميم أوضح (مفيش أي تغيير في المحتوى أو الأرقام أو اللينكات)
+   عناوين أكبر، مسافات أوسع، وكروت واضحة. محمّل آخر ملف فبيغلب الطبقات القديمة. --- */
+body{--pass-sh:0 1px 2px rgba(15,26,24,.06),0 18px 40px -30px rgba(15,26,24,.6)}
+body .topbar{padding-block:12px;box-shadow:0 1px 0 var(--line,#e5e7eb),0 12px 26px -24px rgba(15,26,24,.7)}
+body h2,body .block>h2{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.5px;line-height:1.25}
+body .block{background:#fff;border:1px solid var(--line,#e5e7eb);border-radius:20px;box-shadow:var(--pass-sh);padding:22px 24px;margin:18px 0}
+body .kpi{background:#fff;border:1px solid var(--line,#e5e7eb);border-radius:16px;box-shadow:var(--pass-sh);padding:14px 16px}
+body .kpi b{font-size:26px;letter-spacing:-.6px;color:var(--accent,#0E7C6B)}
+body .satcard{border-radius:18px;box-shadow:var(--pass-sh);padding:18px;transition:transform .15s ease,box-shadow .15s ease}
+body .satcard:hover{transform:translateY(-2px)}
+body .satgrid{gap:14px}
+@media(min-width:1000px){body .satgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body .why{padding:20px 22px;border-radius:18px}
+body .why li{font-size:15px;line-height:1.8}
+body .why h2{font-size:13px;letter-spacing:.1em}
+body .why-links a,body .why-links button{padding:10px 18px;font-size:14px}
+body .rtable tr{border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(15,26,24,.05)}
+body .rtable tr:hover{border-color:rgba(14,124,107,.45)}
+body .rtable td.nm{font-size:16.5px;padding-bottom:10px !important;margin-bottom:8px}
+body .rtable td{padding:5px 0 !important}
+body .note,body .why-note{border-radius:14px;padding:12px 14px}
