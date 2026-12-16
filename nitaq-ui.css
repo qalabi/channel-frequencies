@@ -55,3 +55,18 @@
 #fav-panel .fav-meta{color:#6b7280;font-size:12.5px;flex:1 1 140px}
 #fav-panel .fav-del{appearance:none;border:0;background:#f2f4f7;border-radius:8px;width:26px;height:26px;cursor:pointer;font-size:15px;line-height:1;color:#8a8f99}
 #fav-panel .fav-empty{color:#6b7280;font-size:14px;line-height:1.8;margin:6px 0}
+
+/* ===== خط واحد لكل المواقع: IBM Plex Sans Arabic ===== */
+:root,html[dir],body{
+  --sf:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --font:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --sans:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --serif:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --display:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --ff-d:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --ff-t:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+}
+html,body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,li,td,th,a,span,div{
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+}
+code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
