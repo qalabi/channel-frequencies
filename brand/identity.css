@@ -1,3 +1,9 @@
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/plex-ar-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/plex-ar-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/plex-ar-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('fonts/plex-lat-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('fonts/plex-lat-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('fonts/plex-lat-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:'Figtree';src:url('fonts/figtree-latin-ext-eb617765.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
 @font-face{font-family:'Figtree';src:url('fonts/figtree-latin-4acab5cd.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 @font-face{font-family:'Figtree';src:url('fonts/figtree-latin-ext-7b7f62ca.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
@@ -26,7 +32,19 @@
 /* ------------------------------------------------------------------ identity
    حزمة الهوية ١ — الصفحة ٧ (١٥ ديسمبر ٢٠٢٦). اللون من الحزمة، والخطوط
    مستضافة مع الموقع نفسه، والأيقونات كلها من brand/. */
-body{font-family:'Figtree','Noto Kufi Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
-h1,h2,h3,.brand,.wordmark,.site-name{font-family:'Figtree','Noto Kufi Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
+body{font-family:'IBM Plex Sans Arabic','IBM Plex Sans','Figtree','Noto Kufi Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
+h1,h2,h3,.brand,.wordmark,.site-name{font-family:'IBM Plex Sans Arabic','IBM Plex Sans','Figtree','Noto Kufi Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
 header img[src$="brand/mark.svg"],.topbar img[src$="mark.svg"]{height:34px;width:34px}
 
+/* ---- component layer: header, search, cards, chips, buttons, footer ---- */
+body .kpi{border-radius:14px;box-shadow:0 1px 2px rgba(15,26,24,.05)}
+body .kpi b{font-weight:700;letter-spacing:-.3px;color:var(--id-ink)}
+body .kpi span{color:#5b6a66}
+body input,body select,body textarea{border-radius:12px}
+body input:focus,body select:focus,body textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft);outline:0}
+body .why{border-radius:14px;box-shadow:0 1px 2px rgba(15,26,24,.05)}
+body .why h2{color:var(--accent-2)}
+body .why-links a,body .why-links button{border-radius:999px;background:var(--soft);border-color:rgba(14,124,107,.35);color:var(--accent-2)}
+body .why-links a:hover,body .why-links button:hover{background:#d5ece6;border-color:var(--accent)}
+body .why-note{border-radius:12px}
+body a{color:var(--accent-2)}
