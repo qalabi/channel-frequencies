@@ -143,16 +143,16 @@
       if (b2) b2.textContent = fresh;
     }
 
-    /* 4) الملاحظة اللي فوق: من «لقطة» لـ «بيتحدّث لوحده» */
+    /* 4) الملاحظة اللي فوق: تعرض مصدر البيانات وتحديثها اليومي */
     var note = document.querySelector('p.note');
     if (note && data.generated) {
-      note.innerHTML = 'الترددات هنا بتتحدّث لوحدها من المصدر وقت فتح الصفحة'
-        + ' (آخر تحديث للمصدر: <b>' + arDate(data.generated) + '</b>)، واللي اتغيّر بتلاقيه في '
+      note.innerHTML = 'بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث: <b>'
+        + arDate(data.generated) + '</b>)، واللي اتغيّر بتلاقيه في '
         + '<a href="alerts.html">تنبيهات الترددات</a>.'
         + ' قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.';
     }
 
-    /* 5) الفوتر: مكانش بيقول إن الصفحة بتتحدّث لوحدها */
+    /* 5) الفوتر: يعرض تاريخ التحديث اليومي */
     var d = arDate(data.generated);
     var fn = document.querySelector('footer .foot-note');
     if (fn) {
@@ -162,7 +162,7 @@
     }
     var fm = document.querySelector('footer .foot-meta');
     if (fm) {
-      fm.innerHTML = 'الترددات هنا بتتحدّث لوحدها من المصدر كل مرة تفتح الصفحة (آخر تحديث: <b>' + d + '</b>)،'
+      fm.innerHTML = 'بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث: <b>' + d + '</b>)،'
         + ' وقايمة القنوات وعددها من لقطة الصفحة الأصلية.'
         + ' التغييرات اللي حصلت بعد كده في <a href="alerts.html">تنبيهات الترددات</a>'
         + ' · <a href="index.html">كل الأقمار</a> · <a href="guide.html">دليل الرسيفر</a>';
