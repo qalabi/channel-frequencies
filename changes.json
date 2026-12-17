@@ -1,19 +1,1927 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "source": "KingOfSat",
  "source_url": "https://en.kingofsat.net/",
  "telegram": {
   "enabled": false,
   "bot": null
  },
- "count": 635,
+ "count": 839,
  "changes": [
+  {
+   "ch": "iEN TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 23",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 22",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 21",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 20",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 19",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 18",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 17",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 16",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 15",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 14",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 13",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 12",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 11",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 10",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 09",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 08",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 07",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 06",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 05",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 04",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 03",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 02",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "iEN Doros 01",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "el-Morabitoune TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Yemen TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12054.5 V",
+   "to": "12053.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "YAS Sports HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11805.1 H",
+   "to": "11804.2 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Wataniah TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Voice of Palestine HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11958.6 H",
+   "to": "11957.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Télé Liban",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tunisna",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12643.9 H",
+   "to": "12643 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tunisia Sport",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12643.9 H",
+   "to": "12643 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tunisia Nat 2",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12643.9 H",
+   "to": "12643 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tunisia Nat 1",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12643.9 H",
+   "to": "12643 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tunisia 2 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12643.9 H",
+   "to": "12643 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tunisia 1 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12643.9 H",
+   "to": "12643 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Tivi5Monde HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Thmanayh.3",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11920.2 H",
+   "to": "11919.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Thmanayh.2",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11920.2 H",
+   "to": "11919.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Thmanayh.1",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11920.2 H",
+   "to": "11919.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Thikrayat HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12150.4 H",
+   "to": "12149.4 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Telvza TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12643.9 H",
+   "to": "12643 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Taabeaa Channel",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV8 Edhakira HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12523.9 V",
+   "to": "12523 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV7 Elmaarifa",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12523.9 V",
+   "to": "12523 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV5 Monde Orient HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV 6 HD Algérie",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12523.9 V",
+   "to": "12523 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "TRT World HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "TRT Arabi HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "TRT Arabi",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12092.8 V",
+   "to": "12091.9 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "StarzPlay-Movies",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12035.3 H",
+   "to": "12034.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "StarzPlay Sports 3",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12035.3 H",
+   "to": "12034.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "StarzPlay Sports 2",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12035.3 H",
+   "to": "12034.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "StarzPlay Sports 1",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12035.3 H",
+   "to": "12034.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "StarzPlay Series",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12035.3 H",
+   "to": "12034.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "StarzPlay Cricket",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12035.3 H",
+   "to": "12034.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "StarzPlay Comedy",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12035.3 H",
+   "to": "12034.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "StarzPlay Action",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12035.3 H",
+   "to": "12034.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Sharqiya from Kalba HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11823.9 V",
+   "to": "11823 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Sharjah Sport HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11823.9 V",
+   "to": "11823 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Sharjah Sport 2 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11823.9 V",
+   "to": "11823 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Sharjah Quran TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11823.9 V",
+   "to": "11823 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Sharjah HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11823.9 V",
+   "to": "11823 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Saudia Alaan TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12150.4 H",
+   "to": "12149.4 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Saudi TV 1 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12150.4 H",
+   "to": "12149.4 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Saudi Sunnah HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12150.4 H",
+   "to": "12149.4 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Saudi Sport 3 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12150.4 H",
+   "to": "12149.4 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Saudi Sport 2 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12150.4 H",
+   "to": "12149.4 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Saudi Sport 1 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12150.4 H",
+   "to": "12149.4 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Saudi Quran HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12150.4 H",
+   "to": "12149.4 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Sama Dubai HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12131.2 V",
+   "to": "12130.3 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Sahel TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Sahara 24",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Saba TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12054.5 V",
+   "to": "12053.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "SSad TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11939.4 V",
+   "to": "11938.4 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "SBC HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12150.4 H",
+   "to": "12149.4 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Russia Today",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12054.5 V",
+   "to": "12053.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Roda Channel",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Red TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "RTD Djibouti",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12054.5 V",
+   "to": "12053.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "RT Arabic",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12054.5 V",
+   "to": "12053.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Peace TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12111.9 H",
+   "to": "12111 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Palestine Sport",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11958.6 H",
+   "to": "11957.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Palestine News HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11958.6 H",
+   "to": "11957.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Palestine News",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11958.6 H",
+   "to": "11957.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Palestine LIVE",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11958.6 H",
+   "to": "11957.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Palestine HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11958.6 H",
+   "to": "11957.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "PSC - Palestinian Satellite Channel",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11958.6 H",
+   "to": "11957.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "PBC Exchange",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11958.6 H",
+   "to": "11957.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "One HD Channel",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Oman TV Sport HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12457.2 H",
+   "to": "12456.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Oman TV Live HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12457.2 H",
+   "to": "12456.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Oman TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12457.2 H",
+   "to": "12456.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Oman TV Culture HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12457.2 H",
+   "to": "12456.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Oman TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12457.2 H",
+   "to": "12456.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "OTV Lebanon",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Nessma Ejdida",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12643.9 H",
+   "to": "12643 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "NBN",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Musawa TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11958.6 H",
+   "to": "11957.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Musawa HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11958.6 H",
+   "to": "11957.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Medina TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Masat Al Majd",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Makkah TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11939.4 V",
+   "to": "11938.4 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Majid Kids HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11805.1 H",
+   "to": "11804.2 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Majd Zaman HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "MTV Lebanon HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "MBC+ Drama HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12399.7 V",
+   "to": "12398.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "MBC Variety HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12399.7 V",
+   "to": "12398.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "MBC Max HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12399.7 V",
+   "to": "12398.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "MBC Drama HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12399.7 V",
+   "to": "12398.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "MBC Bollywood HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12399.7 V",
+   "to": "12398.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "MBC Action HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12399.7 V",
+   "to": "12398.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "MBC 4 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12399.7 V",
+   "to": "12398.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "MBC 3 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12399.7 V",
+   "to": "12398.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "MBC 2 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12399.7 V",
+   "to": "12398.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "MBC 1 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12399.7 V",
+   "to": "12398.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "LBCI International HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Kuwait Sports Plus",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12523.9 H",
+   "to": "12523 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "KTV 2",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12523.9 H",
+   "to": "12523 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "KTV 1 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12523.9 H",
+   "to": "12523 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "KSA Sports 4",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12150.4 H",
+   "to": "12149.4 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Jordan TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12054.5 V",
+   "to": "12053.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Jordan Sport HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12054.5 V",
+   "to": "12053.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "IEN Rawdati HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12438.1 V",
+   "to": "12437.1 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Holy Quran",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Hadramout Channel",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12054.5 V",
+   "to": "12053.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "HD-KTV Sports",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12523.9 H",
+   "to": "12523 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Gobx Marhaba",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12399.7 V",
+   "to": "12398.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Ghimem TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Gametoon HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12380.5 H",
+   "to": "12379.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "FunBox HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12380.5 H",
+   "to": "12379.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "France 24 HD (in English)",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "France 24 HD (in Arabic)",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "France 24 HD (en Francais)",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Filmbox Family",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12380.5 H",
+   "to": "12379.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Filmbox Action HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12380.5 H",
+   "to": "12379.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "FilmBox Basic",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12380.5 H",
+   "to": "12379.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "FilmBox Arthouse HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12380.5 H",
+   "to": "12379.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "FightBOX HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12380.5 H",
+   "to": "12379.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Fastnfunbox HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12380.5 H",
+   "to": "12379.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "FashionBOX HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12380.5 H",
+   "to": "12379.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Falestinona TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11958.6 H",
+   "to": "11957.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Fakir wa Ela´ab",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Elmia Channel",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "El Ousra HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "El Mouritaniya HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "El Mouritania 2",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "El Mahadra",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "El Barlamaniya",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12523.9 V",
+   "to": "12523 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "ERI TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11939.4 V",
+   "to": "11938.4 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "ENTV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12523.9 V",
+   "to": "12523 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Dubai TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12131.2 V",
+   "to": "12130.3 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Dubai Sports 2 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12131.2 V",
+   "to": "12130.3 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Dubai Sports 1 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12131.2 V",
+   "to": "12130.3 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Dubai Racing HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12131.2 V",
+   "to": "12130.3 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Dubai Racing 2 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12131.2 V",
+   "to": "12130.3 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Dubai One HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12131.2 V",
+   "to": "12130.3 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "DocuBOX HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12380.5 H",
+   "to": "12379.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Dizi TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12380.5 H",
+   "to": "12379.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Dava TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Chinguit TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Carthage+",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12643.9 H",
+   "to": "12643 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Canal Algérie HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12523.9 V",
+   "to": "12523 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "CNBC Arabiyah",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12111.9 H",
+   "to": "12111 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Basmah",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Bahrain Sport 2 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12227.1 H",
+   "to": "12226.2 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Bahrain Sport 1 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12227.1 H",
+   "to": "12226.2 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Bahrain Quran",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12227.1 H",
+   "to": "12226.2 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Bahrain International HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12227.1 H",
+   "to": "12226.2 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Bahrain HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12227.1 H",
+   "to": "12226.2 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "BBC News",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12073.6 H",
+   "to": "12072.7 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Awdeh",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11958.6 H",
+   "to": "11957.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Attessia TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12643.9 H",
+   "to": "12643 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Athagaviya",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Asharq Radio Bloomberg",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11920.2 H",
+   "to": "11919.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Asharq News Channel HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11920.2 H",
+   "to": "11919.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Asharq Documentary",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11920.2 H",
+   "to": "11919.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Asharq Discovery",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11920.2 H",
+   "to": "11919.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Arriadia Mauritania",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Arabica TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Almajd Zaman HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Almajd News",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Almajd Kids",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alkass Two",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12246.3 V",
+   "to": "12245.3 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alkass Three",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12246.3 V",
+   "to": "12245.3 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alkass One",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12246.3 V",
+   "to": "12245.3 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alkass Four HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12246.3 V",
+   "to": "12245.3 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Algérie 5",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12523.9 V",
+   "to": "12523 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Algérie 4",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12523.9 V",
+   "to": "12523 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Alarabiya Alhadath",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12092.8 V",
+   "to": "12091.9 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al-Akhbar",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12523.9 H",
+   "to": "12523 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Wousta from Al Dhaid HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11823.9 V",
+   "to": "11823 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Wathaeqya",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Thaqafiah HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11920.2 H",
+   "to": "11919.3 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Mashad",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11939.4 V",
+   "to": "11938.4 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Majd Space Channel",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Majd Prophetic Hadeeth",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Jawhara TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12643.9 H",
+   "to": "12643 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Jadeed HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Arabiya Business",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11939.4 V",
+   "to": "11938.4 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Arabiya",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11939.4 V",
+   "to": "11938.4 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Al Ajaweed",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12476.4 V",
+   "to": "12475.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Aghani TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11977.7 V",
+   "to": "11976.8 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Adan TV",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12054.5 V",
+   "to": "12053.5 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Abu Dhabi TV HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11805.1 H",
+   "to": "11804.2 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Abu Dhabi Sports HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11805.1 H",
+   "to": "11804.2 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "Abu Dhabi Sports 2 HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11805.1 H",
+   "to": "11804.2 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "AL EKhbaria HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12150.4 H",
+   "to": "12149.4 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "AL Barlemania",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12563.9 V",
+   "to": "12563 V",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "AD Nat Geo HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "11805.1 H",
+   "to": "11804.2 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
+  {
+   "ch": "360 TuneBox HD",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "12380.5 H",
+   "to": "12379.6 H",
+   "date": "2026-12-17",
+   "date_src": "source"
+  },
   {
    "ch": "eClutch Live 2",
    "key": "nilesat-7w",
    "pos": "نايل سات 7° غرب",
    "from": "11526.1 H",
    "to": "11512.4 H",
+   "date": "2026-12-16",
+   "date_src": "source"
+  },
+  {
+   "ch": "eClutch Live 2",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "11512.4 H",
+   "to": "11526 H",
    "date": "2026-12-16",
    "date_src": "source"
   },
@@ -27,11 +1935,29 @@
    "date_src": "source"
   },
   {
+   "ch": "eClutch Live",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "11512.4 H",
+   "to": "11526 H",
+   "date": "2026-12-16",
+   "date_src": "source"
+  },
+  {
    "ch": "eClutch Arabic",
    "key": "nilesat-7w",
    "pos": "نايل سات 7° غرب",
    "from": "11526.1 H",
    "to": "11512.4 H",
+   "date": "2026-12-16",
+   "date_src": "source"
+  },
+  {
+   "ch": "eClutch Arabic",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "11512.4 H",
+   "to": "11526 H",
    "date": "2026-12-16",
    "date_src": "source"
   },
@@ -45,11 +1971,47 @@
    "date_src": "source"
   },
   {
+   "ch": "eClutch Access",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "11512.4 H",
+   "to": "11526 H",
+   "date": "2026-12-16",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV 8.5 HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11901 V",
+   "to": "11901.3 V",
+   "date": "2026-12-16",
+   "date_src": "source"
+  },
+  {
+   "ch": "TV 8 Turkey HD",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11901 V",
+   "to": "11901.3 V",
+   "date": "2026-12-16",
+   "date_src": "source"
+  },
+  {
    "ch": "Padel TV",
    "key": "nilesat-7w",
    "pos": "نايل سات 7° غرب",
    "from": "11526.1 H",
    "to": "11512.4 H",
+   "date": "2026-12-16",
+   "date_src": "source"
+  },
+  {
+   "ch": "Padel TV",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "11512.4 H",
+   "to": "11526 H",
    "date": "2026-12-16",
    "date_src": "source"
   },
@@ -63,7 +2025,34 @@
    "date_src": "source"
   },
   {
+   "ch": "Ginx",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "11512.4 H",
+   "to": "11526 H",
+   "date": "2026-12-16",
+   "date_src": "source"
+  },
+  {
    "ch": "Gametoon",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "11526.1 H",
+   "to": "11512.4 H",
+   "date": "2026-12-16",
+   "date_src": "source"
+  },
+  {
+   "ch": "Gametoon",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "11512.4 H",
+   "to": "11526 H",
+   "date": "2026-12-16",
+   "date_src": "source"
+  },
+  {
+   "ch": "ESport 24",
    "key": "nilesat-7w",
    "pos": "نايل سات 7° غرب",
    "from": "11526.1 H",
@@ -75,8 +2064,8 @@
    "ch": "ESport 24",
    "key": "nilesat-7w",
    "pos": "نايل سات 7° غرب",
-   "from": "11526.1 H",
-   "to": "11512.4 H",
+   "from": "11512.4 H",
+   "to": "11526 H",
    "date": "2026-12-16",
    "date_src": "source"
   },
@@ -630,15 +2619,6 @@
    "date_src": "source"
   },
   {
-   "ch": "Tivi5Monde HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
    "ch": "Ticari beIN Sports 3 HD",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
@@ -833,15 +2813,6 @@
    "pos": "هوت بيرد 13° شرق",
    "from": "10775 H",
    "to": "10774.9 H",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
-   "ch": "TV5 Monde Orient HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1071,15 +3042,6 @@
    "date_src": "source"
   },
   {
-   "ch": "TRT World HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
    "ch": "TRT Eba TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
@@ -1112,15 +3074,6 @@
    "pos": "تركسات 42° شرق",
    "from": "12379.5 V",
    "to": "12379.8 V",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
-   "ch": "TRT Arabi HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1485,15 +3438,6 @@
    "date_src": "source"
   },
   {
-   "ch": "Red TV HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
    "ch": "Real Time HD Italia",
    "key": "hotbird-13e",
    "pos": "هوت بيرد 13° شرق",
@@ -1629,15 +3573,6 @@
    "date_src": "source"
   },
   {
-   "ch": "One HD Channel",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
    "ch": "On4 TV",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
@@ -1661,15 +3596,6 @@
    "pos": "هوت بيرد 13° شرق",
    "from": "12654 H",
    "to": "12655 H",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
-   "ch": "OTV Lebanon",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -1764,15 +3690,6 @@
    "date_src": "source"
   },
   {
-   "ch": "NBN",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
    "ch": "MyZen 4K",
    "key": "hotbird-13e",
    "pos": "هوت بيرد 13° شرق",
@@ -1859,15 +3776,6 @@
    "pos": "هوت بيرد 13° شرق",
    "from": "12654 H",
    "to": "12655 H",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
-   "ch": "MTV Lebanon HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -2021,15 +3929,6 @@
    "pos": "هوت بيرد 13° شرق",
    "from": "10891.7 H",
    "to": "10891.6 H",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
-   "ch": "LBCI International HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -2705,33 +4604,6 @@
    "pos": "هوت بيرد 13° شرق",
    "from": "10891.7 H",
    "to": "10891.6 H",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
-   "ch": "France 24 HD (in English)",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
-   "ch": "France 24 HD (in Arabic)",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
-   "ch": "France 24 HD (en Francais)",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -3582,15 +5454,6 @@
    "date_src": "source"
   },
   {
-   "ch": "BBC News",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "12073.6 H",
-   "to": "12072.7 H",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
    "ch": "BBC Four HD",
    "key": "hotbird-13e",
    "pos": "هوت بيرد 13° شرق",
@@ -3614,15 +5477,6 @@
    "pos": "هوت بيرد 13° شرق",
    "from": "10891.7 H",
    "to": "10891.6 H",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
-   "ch": "Arabica TV",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
@@ -3726,15 +5580,6 @@
    "date_src": "source"
   },
   {
-   "ch": "Al Jadeed HD",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
    "ch": "Al Hadath",
    "key": "turksat-42e",
    "pos": "تركسات 42° شرق",
@@ -3821,15 +5666,6 @@
    "pos": "هوت بيرد 13° شرق",
    "from": "12654 H",
    "to": "12655 H",
-   "date": "2026-12-13",
-   "date_src": "source"
-  },
-  {
-   "ch": "Aghani TV",
-   "key": "badr-26e",
-   "pos": "بدر 26° شرق",
-   "from": "11977.7 V",
-   "to": "11976.8 V",
    "date": "2026-12-13",
    "date_src": "source"
   },
