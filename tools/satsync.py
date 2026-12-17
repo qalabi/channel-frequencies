@@ -162,7 +162,7 @@ def render_card(c, key, links):
             + '</span></span>' + tail)
 
 
-def render_tp(t, key, code, gen, links):
+def render_tp(t, key, code, gen, links, anchor_suffix=""):
     chans = []
     for c in sorted(t["ch"], key=lambda x: str(x["n"]).lower()):
         lock = '<span class="lock" title="قناة مشفّرة">🔒</span>' if c.get("enc") else ""
@@ -182,6 +182,9 @@ def render_tp(t, key, code, gen, links):
     badge = badge_for(iso, gen)
     freq = fmt_f(t["f"])
     pol = t["pol"]
+    # Match pagesync.py's one-decimal fragment format; changes.html links to it.
+    anchor_freq = ("%.1f" % float(t["f"])).rstrip("0").rstrip(".")
+    anchor = "tp-%s-%s-%s%s" % (code, anchor_freq, pol, anchor_suffix)
     sr = t.get("sr")
     if sr in (None, ""):
         sr = ""
@@ -189,7 +192,7 @@ def render_tp(t, key, code, gen, links):
         sr = int(sr)
     date_txt = ar_date(iso) if iso else "غير مسجّل"
     return (
-        '<article class="tp" data-enc="%s" data-hd="%s" data-q="%s">\n'
+        '<article class="tp" id="%s" data-enc="%s" data-hd="%s" data-q="%s">\n'
         '  <div class="tp-head">\n'
         '    <div class="tp-freq"><span class="fnum">%s</span> <span class="pol">%s</span></div>\n'
         '    <button class="copy" data-copy="%s" aria-label="انسخ التردد">نسخ</button>\n'
@@ -208,7 +211,7 @@ def render_tp(t, key, code, gen, links):
         '  </ul>\n'
         '  <ul class="chans">%s</ul>\n'
         '</article>'
-        % (enc, hd, esc(q), esc(freq), esc(pol),
+        % (esc(anchor), enc, hd, esc(q), esc(freq), esc(pol),
            esc(" · ".join(str(x) for x in [freq, pol, sr] if x != "")),
            esc(date_txt), badge, BADGE[badge], esc(code), esc(freq), esc(pol),
            POL_AR.get(pol, pol), esc(sr or "—"), esc(t.get("fec") or "—"),
@@ -274,7 +277,28 @@ def rebuild(page, m, links):
                  lambda _m: _m.group(1) + cards + _m.group(2), out, count=1, flags=re.S)
 
     code = m.get("code") or pos_code(m["pos"])
-    arts = "".join(render_tp(t, m["key"], code, m["gen"], links) for t in m["tps"])
+    def anchor_for(t):
+        f = ("%.1f" % float(t["f"])).rstrip("0").rstrip(".")
+        return "tp-%s-%s-%s" % (code, f, t["pol"])
+
+    anchor_counts = {}
+    for t in m["tps"]:
+        base = anchor_for(t)
+        anchor_counts[base] = anchor_counts.get(base, 0) + 1
+    ambiguous = [base for base, count in anchor_counts.items()
+                 if count > 1 and any(t["ch"] for t in m["tps"] if anchor_for(t) == base)]
+    if ambiguous:
+        raise SystemExit("duplicate detail anchors have channels; pagesync links need disambiguation: %s"
+                         % ", ".join(ambiguous))
+
+    seen = {}
+    rendered = []
+    for t in m["tps"]:
+        base = anchor_for(t)
+        seen[base] = seen.get(base, 0) + 1
+        suffix = "" if seen[base] == 1 else "-%d" % seen[base]
+        rendered.append(render_tp(t, m["key"], code, m["gen"], links, suffix))
+    arts = "".join(rendered)
     out = re.sub(r'(<details class="tps"><summary>)[^<]*(</summary>\s*<div class="tpwrap">).*?(</div>\s*</details>)',
                  lambda _m: (_m.group(1) + "تفاصيل الترددات (%d تردد) — معدل الترميز و FEC والنظام" % m["tp"]
                              + _m.group(2) + arts + _m.group(3)), out, count=1, flags=re.S)
@@ -434,7 +458,7 @@ def main():
                 s = re.sub(r"<title>.*?</title>", "<title/>", s, flags=re.S)
                 s = re.sub(r'(og:title" content=")[^"]*(")', r"\1\2", s)
                 # data-q على كروت الترددات ترتيب أسماء داخلي مش جزء من الشكل
-                s = re.sub(r'(<article class="tp" data-enc="\d" data-hd="\d" data-q=")[^"]*(")',
+                s = re.sub(r'(<article class="tp"(?: id="[^"]*")? data-enc="\d" data-hd="\d" data-q=")[^"]*(")',
                            r"\1\2", s)
                 return s
 
