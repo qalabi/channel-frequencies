@@ -96,6 +96,17 @@ def esc(s):
             .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 
 
+def update_changes_footer_date(html, generated):
+    """Set changes.html's visible data date from data.json.generated."""
+    date = ar_date(generated)
+    if date == "غير مسجّل":
+        return html, 0
+    return re.subn(
+        r'(<p class="foot-meta">آخر تحديث للبيانات: )[^<·]*( ·)',
+        lambda m: m.group(1) + esc(date) + m.group(2),
+        html, count=1)
+
+
 def dash(v):
     """قيمة آمنة للجدول: None أو فاضي → شرطة."""
     s = "" if v is None else str(v).strip()
@@ -324,6 +335,11 @@ def sync_changes(data, dry):
     html, n = re.subn(r"<tbody>.*?</tbody>", lambda m: new_body, html, count=1, flags=re.S)
     if not n:
         print("مفيش tbody في changes.html — وقفت", file=sys.stderr)
+        return 1
+
+    html, n_date = update_changes_footer_date(html, data.get("generated", ""))
+    if not n_date:
+        print("مفيش تاريخ صالح في تذييل changes.html — وقفت", file=sys.stderr)
         return 1
 
     # ستايل الموبايل (idempotent: بيتحدّث لو موجود، وبيتضاف لو مش موجود)
