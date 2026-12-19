@@ -130,7 +130,7 @@ small,.note,.muted{font-size:13px}
 </main>
 
 <footer class="wrap">
-  <p>Data source: <a href="https://en.kingofsat.tv/" target="_blank" rel="nofollow noopener">KingOfSat</a>. The counts above are what the catalogue holds today, not proof that every channel is broadcasting.</p>
+  <p>Data source: <a href="https://en.kingofsat.tv/" target="_blank" rel="nofollow noopener">KingOfSat</a>. The "Site data updated" date above is when this site's catalogue was refreshed. The date beside each frequency is the last change recorded by the source, not a reception test. The counts above describe catalogue entries, not confirmed reception.</p>
 </footer>
 
 <script>
@@ -211,7 +211,7 @@ small,.note,.muted{font-size:13px}
       rows.sort(function(a,b){ return a.name.localeCompare(b.name); });
       var total = rows.length;
       document.getElementById('lede').textContent = total.toLocaleString('en-GB') + ' channels across ' + Object.keys(perPos).length + ' satellites: Nilesat 7°W, Eutelsat 8°W, Badr 26°E, Hotbird 13°E and Turksat 42°E. Type a name and copy the frequency.';
-      stateEl.textContent = 'Data updated ' + (d.generated || '');
+      stateEl.textContent = 'Site data updated: ' + (d.generated || 'date unavailable');
 
       var tabs = ['<button class="on" data-f="all">All satellites</button>'];
       Object.keys(SATS).forEach(function(k){

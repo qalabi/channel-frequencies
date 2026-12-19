@@ -102,7 +102,7 @@ def update_changes_footer_date(html, generated):
     if date == "غير مسجّل":
         return html, 0
     return re.subn(
-        r'(<p class="foot-meta">آخر تحديث للبيانات: )[^<·]*( ·)',
+        r'(<p class="foot-meta">تاريخ تحديث بيانات الموقع: )[^<·]*( ·)',
         lambda m: m.group(1) + esc(date) + m.group(2),
         html, count=1)
 
