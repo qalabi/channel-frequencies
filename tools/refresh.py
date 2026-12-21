@@ -199,49 +199,108 @@ def snapshot_dates(snap):
 
 
 def diff(old_freqs, new_freqs, dates, ar_names, today):
-    """التغيير = القناة كانت على تردد، ومبقتش عليه في المصدر."""
-    out = []
-    for key, chans in old_freqs.items():
-        now = new_freqs.get(key, {})
-        for name, before in chans.items():
-            after = now.get(name)
-            if not after:
+    """Compare channel transmissions by channel, satellite, frequency and polarization."""
+    def appearances(freq_map):
+        out = {}
+        for key, channels in (freq_map or {}).items():
+            if not isinstance(channels, dict):
                 continue
-            old_set = set(x for x in before.split("|") if x)
-            new_set = set(x for x in after.split("|") if x)
-            if old_set & new_set:
-                continue          # لسه على نفس التردد (حتى لو على تردد تاني كمان)
-            before, after = sorted(old_set)[0], sorted(new_set)[0]
-            upd, tpdate = dates.get((key, name), ("", ""))
-            date, src = (tpdate or upd), "source"
-            if not date:
-                date, src = today, "run"
-            out.append({
-                "ch": name, "key": key, "pos": ar_names.get(key, key),
-                "from": before, "to": after,
-                "date": date, "date_src": src,
-            })
+            for name, labels in channels.items():
+                name = (name or "").strip()
+                if not name:
+                    continue
+                for label in str(labels or "").split("|"):
+                    label = " ".join(label.split())
+                    if label:
+                        out.setdefault(name, set()).add((key, label))
+        return out
+
+    old = appearances(old_freqs)
+    new = appearances(new_freqs)
+
+    def change_date(name, key):
+        upd, tpdate = dates.get((key, name), ("", ""))
+        value = tpdate or upd
+        return (value, "source") if value else (today, "run")
+
+    def base(name, kind, old_item, new_item):
+        old_key, old_label = old_item if old_item else ("", "")
+        new_key, new_label = new_item if new_item else ("", "")
+        # Prefer the new transmission's source date; a removal with no current
+        # entry is dated to this comparison run instead of inventing a source date.
+        if kind == "removed":
+            date, date_src = today, "run"
+        else:
+            date, date_src = change_date(name, new_key or old_key)
+        old_pos = ar_names.get(old_key, old_key) if old_key else ""
+        new_pos = ar_names.get(new_key, new_key) if new_key else ""
+        return {
+            "ch": name,
+            "type": kind,
+            "key": new_key or old_key,
+            "pos": new_pos or old_pos,
+            "from": old_label,
+            "to": new_label,
+            "from_key": old_key,
+            "to_key": new_key,
+            "from_pos": old_pos,
+            "to_pos": new_pos,
+            "date": date,
+            "date_src": date_src,
+            "source": "KingOfSat",
+        }
+
+    out = []
+    for name in sorted(set(old) | set(new)):
+        removed = sorted(old.get(name, set()) - new.get(name, set()))
+        added = sorted(new.get(name, set()) - old.get(name, set()))
+        if len(removed) == 1 and len(added) == 1:
+            out.append(base(name, "changed", removed[0], added[0]))
+        else:
+            for item in removed:
+                out.append(base(name, "removed", item, None))
+            for item in added:
+                out.append(base(name, "added", None, item))
     out.sort(key=lambda c: (c["date"], c["ch"]), reverse=True)
     return out
 
 
 def merge_feed(existing, fresh, generated):
     by_key = {}
+
+    def identity(c):
+        return (
+            c.get("type") or "changed",
+            c.get("ch", ""),
+            c.get("from_key") or c.get("key", ""),
+            c.get("from", ""),
+            c.get("to_key") or c.get("key", ""),
+            c.get("to", ""),
+            c.get("date", ""),
+        )
+
     for c in (existing or []):
-        by_key[(c["key"], c["ch"], c["to"])] = c
+        by_key[identity(c)] = c
     for c in fresh:
-        by_key[(c["key"], c["ch"], c["to"])] = c
-    merged = sorted(by_key.values(), key=lambda c: (c["date"], c["ch"]), reverse=True)
+        by_key[identity(c)] = c
+    merged = sorted(by_key.values(), key=lambda c: (c.get("date", ""), c.get("ch", "")), reverse=True)
     return merged[:2000]
 
 
 def telegram_block():
+    """Optional legacy UI metadata. A disabled or malformed file never blocks refresh."""
+    disabled = {"enabled": False, "bot": None}
     try:
         with open(TG, encoding="utf-8") as f:
             t = json.load(f)
-        return {"enabled": bool(t.get("enabled")), "bot": t.get("bot") or None}
+        if not isinstance(t, dict) or t.get("enabled") is not True:
+            return disabled
+        bot = t.get("bot")
+        if not isinstance(bot, str) or not bot.strip():
+            return disabled
+        return {"enabled": True, "bot": bot.strip()}
     except Exception:  # noqa: BLE001
-        return {"enabled": False, "bot": None}
+        return disabled
 
 
 def main():

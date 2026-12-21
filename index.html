@@ -228,7 +228,7 @@ small,.note,.muted{font-size:13px}
     <nav class="nav">
       <a href="index.html">الرئيسية</a><a href="nilesat-7w.html">نايل سات</a><a href="badr-26e.html">بدر</a>
       <a href="hotbird-13e.html">هوت بيرد</a><a href="turksat-42e.html">تركسات</a><a href="eutelsat-8w.html">يوتلسات 8</a>
-      <a href="changes.html">آخر التغييرات</a><a href="guide.html">الدليل</a><a href="alerts.html">التنبيهات</a>
+      <a href="changes.html">آخر التغييرات</a><a href="guide.html">الدليل</a><a href="alerts.html">قنواتي</a>
     <a href="en.html">English</a><a href="dish.html">حاسبة الطبق</a></nav></div></header><main class="wrap">
   <section class="hero">
     <h1>ترددات القنوات الفضائية</h1>
@@ -365,7 +365,7 @@ document.addEventListener('DOMContentLoaded',initReports);
   function emptyHelp(term){
     var sg=suggest(term), h='<p><b>مفيش نتيجة لـ «'+esc(term)+'».</b></p>';
     if(sg.length){ h+='<p>يمكن تقصد:</p><div class="suggs">'; for(var i=0;i<sg.length;i++){ h+='<a href="#" class="sugg" data-s="'+esc(sg[i])+'">'+esc(sg[i])+'</a>'; } h+='</div>'; }
-    h+='<p>مش عارف القمر؟ شيل فلتر القمر أو الجودة، واكتب جزء من الاسم بالعربي أو بالإنجليزي (مثال: «الجزيرة» أو «al jazeera»).</p><p>لو القناة جديدة، تابعها من صفحة <a href="alerts.html">التنبيهات</a> أو شوف <a href="changes.html">آخر التغييرات</a>. ولو لسه مش لاقيها، جرّب <a href="guide.html">الدليل</a>.</p>';
+    h+='<p>مش عارف القمر؟ شيل فلتر القمر أو الجودة، واكتب جزء من الاسم بالعربي أو بالإنجليزي (مثال: «الجزيرة» أو «al jazeera»).</p><p>لو القناة جديدة، تابعها من صفحة <a href="alerts.html">قنواتي</a> أو شوف <a href="changes.html">آخر التغييرات</a>. ولو لسه مش لاقيها، جرّب <a href="guide.html">الدليل</a>.</p>';
     return h;
   }
   document.addEventListener('click',function(e){ var a=e.target&&e.target.closest&&e.target.closest('a.sugg'); if(a){ e.preventDefault(); q.value=a.dataset.s; render(); } });

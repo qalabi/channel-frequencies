@@ -38,7 +38,7 @@
   }
   function label(btn, on) {
     btn.setAttribute('data-on', on ? '1' : '0');
-    btn.textContent = on ? 'متابع · شيل' : 'تابع تغيّر التردد';
+    btn.textContent = on ? 'محفوظ · شيل' : 'أضف لقنواتي';
   }
   function build() {
     var cards = document.querySelectorAll('.chcard');
@@ -68,7 +68,7 @@
           label(b, !!cur[name]);
           b.setAttribute('aria-pressed', cur[name] ? 'true' : 'false');
           var note = document.getElementById('nq-watch-note');
-          if (note) note.textContent = cur[name] ? 'اتحفظت في قنواتك على الجهاز. هتلاقيها في صفحة التنبيهات.' : 'اتشالت من قنواتك.';
+          if (note) note.textContent = cur[name] ? 'اتحفظت في قنواتك على الجهاز. هتلاقيها هنا للمراجعة.' : 'اتشالت من قنواتك.';
         });
       })(name, card, b);
       var host = card.querySelector('.pills') || card.querySelector('.body') || card;
@@ -80,7 +80,7 @@
       p.className = 'note';
       p.setAttribute('role', 'status');
       p.style.margin = '10px 0 0';
-      p.textContent = 'اللي بتتابعه بيتحفظ على جهازك، وبيبان في صفحة التنبيهات.';
+      p.textContent = 'قنواتك المحفوظة بتظهر هنا للمراجعة، من غير إشعار تلقائي.';
       var anchor = document.querySelector('main .wrap, main') || document.body;
       anchor.appendChild(p);
     }

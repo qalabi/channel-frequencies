@@ -120,16 +120,17 @@
     if (!document.getElementById('nq-btn')) {
       var b = document.createElement('button');
       b.id = 'nq-btn'; b.type = 'button';
-      b.innerHTML = '<i></i><span id="nq-label">مزامنة التنبيهات</span>';
+      b.innerHTML = '<i></i><span id="nq-label">مزامنة قنواتي</span>';
       b.addEventListener('click', openPanel);
-      document.body.appendChild(b);
+      var host = document.getElementById('channel-sync-slot') || document.body;
+      host.appendChild(b);
     }
   }
   function setBtn(state) {
     var b = document.getElementById('nq-btn'), l = document.getElementById('nq-label');
     if (!b || !l) return;
     b.setAttribute('data-st', dead ? 'err' : (state || (lastErr ? 'err' : 'ok')));
-    l.textContent = state === 'sync' ? 'بيزامن…' : (!s ? 'مزامنة التنبيهات' : dead ? 'سجّل دخولك تاني' : (lastErr ? 'المزامنة فيها مشكلة' : 'متزامن'));
+    l.textContent = state === 'sync' ? 'بيزامن…' : (!s ? 'مزامنة قنواتي' : dead ? 'سجّل دخولك تاني' : (lastErr ? 'المزامنة فيها مشكلة' : 'متزامن'));
   }
   function paint(state) {
     try { document.documentElement.classList.toggle('nitaq-cloud-in', !!s && !dead); } catch (e) {}
