@@ -1,12 +1,13 @@
 /* عمل أوفلاين لنطاق: الصفحات والبيانات بتتخزن بعد أول زيارة، فتشتغل قدام الطبق
    أو في مكان مقطوع فيه النت. البيانات (JSON) بتيجي من الشبكة الأول وترجع للكاش
    لو الشبكة وقعت، والصفحات بتيجي من الكاش فورًا وبتتحدث في الخلفية. */
-const CACHE = 'freq-v10';
+const CACHE = 'freq-v11';
 const CORE = [
   './', './index.html', './en.html', './dish.html',
   './nilesat-7w.html', './badr-26e.html', './hotbird-13e.html', './turksat-42e.html', './eutelsat-8w.html',
   './guide.html', './alerts.html', './changes.html', './manifest.webmanifest',
-  './freqs.json', './brand/mark-96.png', './brand/favicon-32.png', './brand/favicon-16.png',
+  './freqs.json', './watch.js', './nitaq-cloud.js',
+  './brand/mark-96.png', './brand/favicon-32.png', './brand/favicon-16.png',
 ];
 
 self.addEventListener('install', (e) => {
