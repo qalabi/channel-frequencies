@@ -317,9 +317,15 @@ function fuzzy(q, text){
 /* مطابقة عربية على مستوى الكلمة: كل كلمة في الاسم ليها هيكل حروف،
    والكلمة العربية تتطابق مع كلمة كاملة أو بادئة منها. الترتيب: أول الاسم قبل آخره، والكامل قبل الجزئي. */
 function arVar(w){
-  var a=arSkel(w);
-  var b=a.replace(/[wy]/g,'');
-  return (b && b!==a)? [a,b] : [a];
+  var base=arSkel(w), out=[];
+  function add(x){ if(x && x.length>=2 && out.indexOf(x)<0) out.push(x); }
+  add(base);
+  add(base.replace(/[wy]/g,''));
+  add(base.replace(/h$/,''));
+  add(base.replace(/[wy]/g,'').replace(/h$/,''));
+  add(base.replace(/^l/,''));
+  add(base.replace(/^l/,'').replace(/[wy]/g,'').replace(/h$/,''));
+  return out.length? out : [base];
 }
 function arMatch(q, text){
   var words = normAr(q).split(' ').map(function(w){return w.replace(/^\u0627\u0644/,'');}).filter(Boolean);
