@@ -311,7 +311,17 @@ function fuzzy(q, text){
     var words=nt.split(' ');
     for(var j=0;j<words.length;j++){ if(words[j].length>2 && lev(qt[i],words[j])<=1){hits+=0.7;break;} }
   }
+  if(/[\u0600-\u06FF]/.test(q)){ var sq=arSkel(q), st=arSkel(text); if(sq.length>=2 && st.indexOf(sq)>=0) return 75; }
   return hits? Math.round(60*hits/qt.length) : 0;
+}
+/* عربي -> لاتيني بدون حركات: «الجزيرة» تبقى jzr وتلاقي "Al Jazeera" */
+function arSkel(s){
+  var m={'ا':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ة':'h','ى':'a','ء':'','أ':'a','إ':'a','آ':'a','ؤ':'w','ئ':'y'};
+  var t=String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+  t=t.split(' ').map(function(w){return w.replace(/^ال/,'');}).join(' ');
+  var out='',i,ch;
+  for(i=0;i<t.length;i++){ ch=t[i]; out += (m[ch]!==undefined? m[ch] : (/[a-z0-9]/.test(ch)? ch : '')); }
+  return out.replace(/[aeiouy]/g,'');
 }
 function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||'null'); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
 function reportTp(id,btn){
