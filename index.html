@@ -316,28 +316,44 @@ function fuzzy(q, text){
 }
 /* مطابقة عربية على مستوى الكلمة: كل كلمة في الاسم ليها هيكل حروف،
    والكلمة العربية تتطابق مع كلمة كاملة أو بادئة منها. الترتيب: أول الاسم قبل آخره، والكامل قبل الجزئي. */
+function arVar(w){
+  var a=arSkel(w);
+  var b=a.replace(/[wy]/g,'');
+  return (b && b!==a)? [a,b] : [a];
+}
 function arMatch(q, text){
-  var qw = normAr(q).split(' ').map(function(w){return w.replace(/^\u0627\u0644/,'');}).map(arSkel).filter(function(w){return w && w.length>=2;});
+  var qw = [];
+  normAr(q).split(' ').forEach(function(w){
+    w=w.replace(/^\u0627\u0644/,'');
+    if(!w) return;
+    arVar(w).forEach(function(v){ if(v && v.length>=2) qw.push(v); });
+  });
   if(!qw.length) return 0;
-  var tw = String(text||'').toLowerCase().split(/[^a-z0-9]+/).map(arSkel);
+  var tw = [];
+  String(text||'').toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){
+    if(!w) return;
+    arVar(w).forEach(function(v){ if(v) tw.push({v:v, first:tw.length===0}); });
+  });
   if(!tw.length) return 0;
-  var total=0, matched=0;
+  var total=0, matched=0, seen={};
   for(var i=0;i<qw.length;i++){
-    var best=0, a=qw[i];
+    var a=qw[i]; if(seen[a]) continue; seen[a]=1;
+    var best=0;
     for(var j=0;j<tw.length;j++){
-      var b=tw[j]; if(!b) continue;
+      var b=tw[j].v; if(!b) continue;
       var sc=0;
-      if(b===a) sc = (j===0? 100: 90);
-      else if(b.indexOf(a)===0 && a.length>=3) sc = (j===0? 80: 70);
-      else if(a.indexOf(b)===0 && b.length>=3) sc = (j===0? 70: 60);
+      if(b===a) sc = (j<2? 100: 90);
+      else if(b.indexOf(a)===0 && a.length>=3) sc = (j<2? 80: 70);
+      else if(a.indexOf(b)===0 && b.length>=3) sc = (j<2? 70: 60);
       if(sc>best) best=sc;
     }
     if(best) matched++;
     total += best;
   }
-  if(matched < qw.length) return 0;
-  var score = Math.round(total/qw.length);
-  return score>=60? score : 0;
+  if(!matched) return 0;
+  var need = Math.max(1, Math.ceil(seen.__n||Object.keys(seen).length));
+  var score = Math.round(total/Math.max(1,Object.keys(seen).length));
+  return (matched>=need && score>=60)? score : 0;
 }
 /* عربي -> لاتيني بدون حركات: «الجزيرة» تبقى jzr وتلاقي "Al Jazeera" */
 function arSkel(s){

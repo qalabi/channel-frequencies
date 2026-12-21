@@ -1,7 +1,7 @@
 /* عمل أوفلاين لنطاق: الصفحات والبيانات بتتخزن بعد أول زيارة، فتشتغل قدام الطبق
    أو في مكان مقطوع فيه النت. البيانات (JSON) بتيجي من الشبكة الأول وترجع للكاش
    لو الشبكة وقعت، والصفحات بتيجي من الكاش فورًا وبتتحدث في الخلفية. */
-const CACHE = 'freq-v15';
+const CACHE = 'freq-v16';
 const CORE = [
   './', './index.html', './en.html', './dish.html',
   './nilesat-7w.html', './badr-26e.html', './hotbird-13e.html', './turksat-42e.html', './eutelsat-8w.html',
