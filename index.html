@@ -311,8 +311,33 @@ function fuzzy(q, text){
     var words=nt.split(' ');
     for(var j=0;j<words.length;j++){ if(words[j].length>2 && lev(qt[i],words[j])<=1){hits+=0.7;break;} }
   }
-  if(/[\u0600-\u06FF]/.test(q)){ var sq=arSkel(q), st=arSkel(text); if(sq.length>=2 && st.indexOf(sq)>=0) return 75; }
+  if(/[\u0600-\u06FF]/.test(q)){ var am=arMatch(q,text); if(am) return am; }
   return hits? Math.round(60*hits/qt.length) : 0;
+}
+/* مطابقة عربية على مستوى الكلمة: كل كلمة في الاسم ليها هيكل حروف،
+   والكلمة العربية تتطابق مع كلمة كاملة أو بادئة منها. الترتيب: أول الاسم قبل آخره، والكامل قبل الجزئي. */
+function arMatch(q, text){
+  var qw = normAr(q).split(' ').map(function(w){return w.replace(/^\u0627\u0644/,'');}).map(arSkel).filter(function(w){return w && w.length>=2;});
+  if(!qw.length) return 0;
+  var tw = String(text||'').toLowerCase().split(/[^a-z0-9]+/).map(arSkel);
+  if(!tw.length) return 0;
+  var total=0, matched=0;
+  for(var i=0;i<qw.length;i++){
+    var best=0, a=qw[i];
+    for(var j=0;j<tw.length;j++){
+      var b=tw[j]; if(!b) continue;
+      var sc=0;
+      if(b===a) sc = (j===0? 100: 90);
+      else if(b.indexOf(a)===0 && a.length>=3) sc = (j===0? 80: 70);
+      else if(a.indexOf(b)===0 && b.length>=3) sc = (j===0? 70: 60);
+      if(sc>best) best=sc;
+    }
+    if(best) matched++;
+    total += best;
+  }
+  if(matched < qw.length) return 0;
+  var score = Math.round(total/qw.length);
+  return score>=60? score : 0;
 }
 /* عربي -> لاتيني بدون حركات: «الجزيرة» تبقى jzr وتلاقي "Al Jazeera" */
 function arSkel(s){
