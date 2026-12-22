@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حاسبة توجيه الطبق — زاوية واتجاه القمر من مكانك | نطاق</title>
+<title>حاسبة توجيه الطبق — زاوية واتجاه القمر من مكانك | تردد</title>
 <meta name="description" content="احسب اتجاه الطبق وزاويته لأقمار نايل سات وبدر وهوت بيرد وتركسات ويوتلسات 8 من موقعك: الميل الأفقي، زاوية الارتفاع، ودوران الـLNB. حساب مباشر في المتصفح بدون تسجيل.">
 <link rel="canonical" href="https://qalabi.github.io/channel-frequencies/dish.html">
 <meta property="og:title" content="حاسبة توجيه الطبق — اتجاه وزاوية القمر من مكانك">
@@ -80,7 +80,7 @@ small,.note,.muted{font-size:13px}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="index.html"><img src="brand/mark.svg" alt="" width="24" height="24"> <span data-t="brand">نطاق</span></a>
+  <a class="brand" href="index.html"><img src="brand/mark.svg" alt="" width="24" height="24"> <span data-t="brand">تردد</span></a>
   <nav class="n">
     <a href="index.html" data-t="nav_home">الترددات</a>
     <a href="en.html" data-t="nav_en">English</a>
@@ -151,7 +151,7 @@ small,.note,.muted{font-size:13px}
 </main>
 
 <footer class="wrap">
-  <p data-t="foot">الحاسبة جزء من نطاق — ترددات القنوات. الأرقام محسوبة من إحداثياتك في المتصفح، ومفيش أي بيانات بتترفع.</p>
+  <p data-t="foot">الحاسبة جزء من تردد — ترددات القنوات. الأرقام محسوبة من إحداثياتك في المتصفح، ومفيش أي بيانات بتترفع.</p>
 </footer>
 
 <script>
@@ -159,7 +159,7 @@ small,.note,.muted{font-size:13px}
   'use strict';
   var LANG = 'ar';
   var TXT = {
-    ar: { brand:'نطاق', nav_home:'الترددات', nav_en:'English', nav_guide:'الدليل',
+    ar: { brand:'تردد', nav_home:'الترددات', nav_en:'English', nav_guide:'الدليل',
       h1:'حاسبة توجيه الطبق', lede:'اكتب مكانك (أو اختار مدينة) واختار القمر، وتعرف على أي اتجاه تلف الطبق، وبأي زاوية، وإزاي تلف الـLNB. الحساب في المتصفح، وبيشتغل بدون نت بعد أول زيارة.',
       l_city:'مدينة جاهزة (اختياري)', l_lat:'خط العرض (شمال +)', l_lon:'خط الطول (شرق +)', geo:'استخدم موقعي الحالي', l_sat:'القمر',
       note_calc:'الحساب رياضي على شكل الأرض الكروي: ممكن يفرق عن الواقع درجة أو اتنين بسبب التضاريس وارتفاع المكان. الزاوية من الشمال الحقيقي، والكباس المغناطيسي بيقرا الشمال المغناطيسي.',
@@ -171,9 +171,9 @@ small,.note,.muted{font-size:13px}
       s3:'لف الـLNB بالزاوية المكتوبة: الموجب مع عقارب الساعة وإنت واقف ورا الطبق، والسالب عكسها.',
       s4:'اختار تردد من صفحة القمر واضبط عليه الإشارة، وبعدها اعمل بحث أعمى على القمر.',
       south:'موقعك جنوب خط الاستواء، فالطبق بيبص شمال. الأرقام دي محسوبة بالمعادلات العامة وبتشتغل في النص الشمالي والجنوبي.',
-      foot:'الحاسبة جزء من نطاق — ترددات القنوات. الأرقام محسوبة من إحداثياتك في المتصفح، ومفيش أي بيانات بتترفع.',
+      foot:'الحاسبة جزء من تردد — ترددات القنوات. الأرقام محسوبة من إحداثياتك في المتصفح، ومفيش أي بيانات بتترفع.',
       copy:'انسخ الأرقام', copied:'اتنسخت' },
-    en: { brand:'Nitaq', nav_home:'Frequencies', nav_en:'العربية', nav_guide:'Guide',
+    en: { brand:'Tardad', nav_home:'Frequencies', nav_en:'العربية', nav_guide:'Guide',
       h1:'Dish aiming calculator', lede:'Enter your location (or pick a city), pick a satellite, and get the direction to point the dish, the elevation angle, and how far to twist the LNB. The maths runs in your browser and keeps working offline after the first visit.',
       l_city:'City preset (optional)', l_lat:'Latitude (north +)', l_lon:'Longitude (east +)', geo:'Use my current location', l_sat:'Satellite',
       note_calc:'A spherical-Earth calculation: terrain and height can shift the real angle by a degree or two. The azimuth is from true north; a magnetic compass reads magnetic north.',
@@ -185,7 +185,7 @@ small,.note,.muted{font-size:13px}
       s3:'Twist the LNB by the skew shown: positive clockwise as you stand behind the dish, negative the other way.',
       s4:'Pick a transponder from the satellite page, peak the signal on it, then run a blind scan.',
       south:'You are south of the equator, so the dish looks north. These numbers come from the general equations and hold in both hemispheres.',
-      foot:'Part of Nitaq — satellite frequencies. Everything is computed from your coordinates in the browser; nothing is uploaded.',
+      foot:'Part of Tardad — satellite frequencies. Everything is computed from your coordinates in the browser; nothing is uploaded.',
       copy:'Copy the numbers', copied:'Copied' }
   };
   var CITIES = [
@@ -284,7 +284,7 @@ small,.note,.muted{font-size:13px}
   }
 })();
 </script>
-<div class="legal-notice" dir="auto" style="max-width:1100px;margin:26px auto 18px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7">© 2026 نطاق · Nitaq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.</div>
+<div class="legal-notice" dir="auto" style="max-width:1100px;margin:26px auto 18px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7">© 2026 تردد · Tardad — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.</div>
 <script src="favorites.js" defer></script>
 </body>
 </html>

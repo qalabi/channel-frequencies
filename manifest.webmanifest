@@ -1,6 +1,6 @@
 {
- "name": "نطاق — ترددات القنوات الفضائية",
- "short_name": "نطاق",
+ "name": "ترددات القنوات الفضائية",
+ "short_name": "ترددات",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
