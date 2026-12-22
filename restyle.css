@@ -4,7 +4,7 @@
 :root{--bg:#fff;--card:#f4f6f8;--ink:#1a1d21;--line:#dde2e8;--muted:#5b6470;--accent:#0b6b4d;--accent-2:#0b6b4d;--soft:#e7f3ee;--warn:#8a5a12}
 [hidden]{display:none!important}
 
-/* قسم «إيه اللي بيميّز نطاق»: أرقام محسوبة من البيانات نفسها + لينكات للأدوات. */
+/* قسم «إيه اللي بيميّز تردد»: أرقام محسوبة من البيانات نفسها + لينكات للأدوات. */
 .why{background:var(--card,#fff);border:1px solid var(--line,#dde2e8);border-radius:16px;padding:16px 18px;margin:16px 0}
 .why h2{margin:0 0 10px;font-size:12.5px;letter-spacing:.08em;color:var(--accent,#0b6b4d);font-weight:700}
 .why ul{margin:0;padding-inline-start:20px}

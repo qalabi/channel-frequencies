@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-نطاق — إرسال تنبيهات تغيّر التردد على تلجرام.
+تردد — إرسال تنبيهات تغيّر التردد على تلجرام.
 
 بيشتغل بعد refresh.py في نفس الـ workflow:
 
@@ -70,7 +70,7 @@ def change_id(c):
 
 
 def message_for(items):
-    lines = ["نطاق — ترددات قنواتك اتغيّرت:"]
+    lines = ["تردد — ترددات قنواتك اتغيّرت:"]
     for c in items[:MAX_LINES]:
         lines.append("• %s: %s → %s (%s)" % (c["ch"], c["from"], c["to"], ar_date(c["date"])))
     if len(items) > MAX_LINES:
