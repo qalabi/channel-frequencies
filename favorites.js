@@ -105,7 +105,7 @@
       var a = document.createElement('a');
       a.id = 'fav-open';
       a.href = '#';
-      a.innerHTML = ON + ' مفضلاتي <b id="fav-count">0</b>';
+      a.innerHTML = ON + ' ' + T('مفضلاتي','Favorites') + ' <b id="fav-count">0</b>';
       a.addEventListener('click', function (e) { e.preventDefault(); openPanel(); });
       if (nav) { nav.appendChild(a); }
       else { a.style.cssText = 'position:fixed;inset-block-end:14px;inset-inline-end:14px;z-index:150;background:#0d7c6b;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.2)'; document.body.appendChild(a); }
@@ -114,8 +114,8 @@
       var p = document.createElement('div');
       p.id = 'fav-panel';
       p.hidden = true;
-      p.innerHTML = '<div class="fav-box" role="dialog" aria-modal="true" aria-label="مفضلاتي">' +
-        '<div class="fav-head"><b>مفضلاتي</b><button type="button" id="fav-close" aria-label="إغلاق">×</button></div>' +
+      p.innerHTML = '<div class="fav-box" role="dialog" aria-modal="true" aria-label="' + T('مفضلاتي','Favorites') + '">' +
+        '<div class="fav-head"><b>' + T('مفضلاتي','Favorites') + '</b><button type="button" id="fav-close" aria-label="' + T('إغلاق','Close') + '">×</button></div>' +
         '<div id="fav-list"></div></div>';
       document.body.appendChild(p);
       p.addEventListener('click', function (e) { if (e.target === p) closePanel(); });
