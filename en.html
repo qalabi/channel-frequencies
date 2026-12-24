@@ -87,6 +87,13 @@ h6{font-size:clamp(14.5px,0.3vw + 14px,17px) !important}
 .lead,.intro,.lede{font-size:clamp(15px,0.4vw + 14px,17px)}
 small,.note,.muted{font-size:13px}
 </style>
+<style>
+  .block{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}
+  .faq details{border-bottom:1px solid var(--line);padding:10px 0}
+  .faq details:last-child{border-bottom:0}
+  .faq summary{cursor:pointer;font-weight:600}
+  .faq p{color:var(--muted);margin:8px 0 0}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -96,6 +103,7 @@ small,.note,.muted{font-size:13px}
     <a href="dish.html">Dish setup</a>
     <a href="guide.html">Guide</a>
     <a href="changes.html">Changes</a>
+    <a href="alerts.html">Alerts</a>
   </nav>
 </div></header>
 
@@ -127,6 +135,24 @@ small,.note,.muted{font-size:13px}
     <a href="index.html">Arabic version</a>
     <a href="guide.html">Setup guide</a>
   </div>
+  <section class="block">
+    <h2>Can't find your channel?</h2>
+    <p>Type the channel name above and you get its satellite and frequency. If it is not there at all, it is not in the catalogue we update from, which happens with new or local channels.</p>
+    <p><a href="channels/index.html" hreflang="ar">Channel index by Arabic name</a> · <a href="changes.html">Latest frequency changes</a> · <a href="guide.html">Illustrated guide to adding a frequency on your receiver</a> · <a href="alerts.html">Frequency-change alerts on your device</a></p>
+  </section>
+
+  <section class="block">
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Why does the channel say "no signal" when the frequency is written correctly?</summary><p>Most often the frequency changed or the channel moved to another one, or your dish needs finer alignment. Try another frequency on the same satellite; if every frequency is down, the problem is the dish, the cable or the LNB.</p></details>
+      <details><summary>What is the difference between DVB-S and DVB-S2?</summary><p>Both are digital broadcast standards, but DVB-S2 is newer and carries HD channels and higher quality. If the frequency says DVB-S2 choose 8PSK; if it says DVB-S choose QPSK.</p></details>
+      <details><summary>What do H and V mean?</summary><p>H is horizontal polarisation and V is vertical. With the wrong polarisation the channels will not appear even when the frequency and symbol rate are correct.</p></details>
+      <details><summary>What is the symbol rate?</summary><p>A number describing how fast data travels on the frequency; most Arab satellite frequencies use 27500. It has to be entered exactly as given.</p></details>
+      <details><summary>What does the lock icon on a channel mean?</summary><p>It means the channel is encrypted and opens with a subscription from the package (such as beIN or OSN). The frequency itself is correct, but the broadcast needs a card or subscription.</p></details>
+      <details><summary>How often do frequencies change?</summary><p>There is no fixed schedule. Channels change frequencies when contracts renew or broadcasts move. This page is updated from the KingOfSat database, and the last update date is shown above.</p></details>
+    </div>
+  </section>
+
 </main>
 
 <footer class="wrap">
