@@ -6,7 +6,7 @@
   "enabled": false,
   "bot": null
  },
- "count": 1039,
+ "count": 1041,
  "changes": [
   {
    "ch": "Télé Liban",
@@ -41,6 +41,40 @@
    "source": "KingOfSat",
    "source_date": "2026-12-24",
    "detected_date": "2026-12-24"
+  },
+  {
+   "ch": "Thmanyah 3",
+   "type": "added",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "",
+   "to": "12016.2 V",
+   "from_key": "",
+   "to_key": "badr-26e",
+   "from_pos": "",
+   "to_pos": "بدر 26° شرق",
+   "date": "2026-12-24",
+   "date_src": "source",
+   "source_date": "2026-12-24",
+   "detected_date": "2026-12-24",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Thmanyah 2",
+   "type": "added",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "",
+   "to": "12016.2 V",
+   "from_key": "",
+   "to_key": "badr-26e",
+   "from_pos": "",
+   "to_pos": "بدر 26° شرق",
+   "date": "2026-12-24",
+   "date_src": "source",
+   "source_date": "2026-12-24",
+   "detected_date": "2026-12-24",
+   "source": "KingOfSat"
   },
   {
    "ch": "TV5 Monde Orient HD",
