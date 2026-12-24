@@ -220,18 +220,17 @@ def diff(old_freqs, new_freqs, dates, ar_names, today):
 
     def change_date(name, key):
         upd, tpdate = dates.get((key, name), ("", ""))
-        value = tpdate or upd
-        return (value, "source") if value else (today, "run")
+        return tpdate or upd or None
 
     def base(name, kind, old_item, new_item):
         old_key, old_label = old_item if old_item else ("", "")
         new_key, new_label = new_item if new_item else ("", "")
-        # Prefer the new transmission's source date; a removal with no current
-        # entry is dated to this comparison run instead of inventing a source date.
-        if kind == "removed":
-            date, date_src = today, "run"
-        else:
-            date, date_src = change_date(name, new_key or old_key)
+        # Keep the source's date separate from the comparison date. A removal
+        # cannot inherit a source date that is absent from the current snapshot.
+        source_date = None if kind == "removed" else change_date(name, new_key or old_key)
+        detected_date = today
+        date = source_date or detected_date
+        date_src = "source" if source_date else "run"
         old_pos = ar_names.get(old_key, old_key) if old_key else ""
         new_pos = ar_names.get(new_key, new_key) if new_key else ""
         return {
@@ -247,6 +246,8 @@ def diff(old_freqs, new_freqs, dates, ar_names, today):
             "to_pos": new_pos,
             "date": date,
             "date_src": date_src,
+            "source_date": source_date,
+            "detected_date": detected_date,
             "source": "KingOfSat",
         }
 
@@ -279,9 +280,21 @@ def merge_feed(existing, fresh, generated):
             c.get("date", ""),
         )
 
+    def with_dates(c):
+        c = dict(c)
+        if "source_date" not in c:
+            c["source_date"] = c.get("date") if c.get("date_src") == "source" else None
+        if "detected_date" not in c:
+            # Older runs used date_src=run when the source supplied no date;
+            # in that case their date field was the comparison date.
+            c["detected_date"] = c.get("date") if c.get("date_src") == "run" else None
+        return c
+
     for c in (existing or []):
+        c = with_dates(c)
         by_key[identity(c)] = c
     for c in fresh:
+        c = with_dates(c)
         by_key[identity(c)] = c
     merged = sorted(by_key.values(), key=lambda c: (c.get("date", ""), c.get("ch", "")), reverse=True)
     return merged[:2000]

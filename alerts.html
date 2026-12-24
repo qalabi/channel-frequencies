@@ -554,10 +554,13 @@ document.addEventListener('DOMContentLoaded',initReports);
       var sourceLabel = source.toLowerCase() === 'kingofsat'
         ? '<a href="https://en.kingofsat.net/" target="_blank" rel="nofollow noopener">' + esc(source) + '</a>'
         : esc(source);
+      var sourceDate = c.source_date || (c.date_src === 'source' ? c.date : '');
+      var dateLabel = sourceDate ? arDate(sourceDate) : 'تاريخ غير معلن';
+      var detectedLabel = c.detected_date ? ' · اكتُشف في ' + esc(arDate(c.detected_date)) : '';
       html += '<li><div class="latest-change-head"><span class="latest-change-name">' + esc(c.ch) + '</span>' +
         '<span class="latest-change-kind">' + kind + '</span></div>' +
         '<div class="latest-change-values"><span>قديم: ' + fq(oldValue) + '</span><span>جديد: ' + fq(newValue) + '</span></div>' +
-        '<div class="latest-change-meta">التاريخ: ' + esc(arDate(c.date)) + ' · المصدر: ' + sourceLabel + '</div></li>';
+        '<div class="latest-change-meta">تاريخ المصدر: ' + esc(dateLabel) + detectedLabel + ' · المصدر: ' + sourceLabel + '</div></li>';
     });
     html += '</ol>';
     if (items.length > limit) {
