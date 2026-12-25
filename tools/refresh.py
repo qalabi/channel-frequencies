@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data.json")
 CHANGES = os.path.join(ROOT, "changes.json")
-SEEN = os.path.join(HERE, "last-seen.json")
+SEEN = os.path.join(ROOT, "last-seen.json")
 FREQS = os.path.join(ROOT, "freqs.json")
 TG = os.path.join(ROOT, "tg.json")
 
@@ -198,6 +198,37 @@ def snapshot_dates(snap):
     return out
 
 
+def load_baseline():
+    if not os.path.exists(SEEN):
+        raise RuntimeError("missing root last-seen.json; refusing refresh without a verified baseline")
+    with open(SEEN, encoding="utf-8") as f:
+        state = json.load(f)
+    if not isinstance(state, dict) or not isinstance(state.get("channels"), dict) or not state["channels"]:
+        raise RuntimeError("root last-seen.json is empty or malformed; refusing refresh")
+    baseline_date = state.get("generated")
+    if not baseline_date:
+        raise RuntimeError("root last-seen.json has no generated date; refusing refresh")
+    if not os.path.exists(DATA):
+        raise RuntimeError("data.json is missing; cannot verify baseline freshness")
+    with open(DATA, encoding="utf-8") as f:
+        current = json.load(f)
+    refresh_date = current.get("generated")
+    if not refresh_date:
+        raise RuntimeError("data.json has no generated date; cannot verify baseline freshness")
+    try:
+        baseline_day = datetime.date.fromisoformat(baseline_date)
+        refresh_day = datetime.date.fromisoformat(refresh_date)
+    except ValueError as e:
+        raise RuntimeError("baseline/data generated dates must be ISO dates") from e
+    if baseline_day < refresh_day:
+        raise RuntimeError("root last-seen.json is older than data.json; refusing refresh")
+    missing = [key for key, _code, _ar in POSITIONS
+               if not isinstance(state["channels"].get(key), dict) or not state["channels"][key]]
+    if missing:
+        raise RuntimeError("root last-seen.json is missing satellite baselines: %s" % ", ".join(missing))
+    return state["channels"]
+
+
 def diff(old_freqs, new_freqs, dates, ar_names, today):
     """Compare channel transmissions by channel, satellite, frequency and polarization."""
     def appearances(freq_map):
@@ -325,20 +356,14 @@ def main():
     args = ap.parse_args()
 
     only = [p for p in POSITIONS if p[0] == args.only] if args.only else POSITIONS
+    old_freqs = load_baseline()
     print("بنجيب من KingOfSat…")
     snap = build_snapshot(only)
     new_freqs = snapshot_freqs(snap)
     ar_names = {p["key"]: p["ar"] for p in snap["positions"]}
 
-    old_freqs = {}
-    if os.path.exists(SEEN):
-        with open(SEEN, encoding="utf-8") as f:
-            old_freqs = json.load(f).get("channels", {})
-    else:
-        print("مفيش tools/last-seen.json — أول مرة: مفيش تغييرات هتتحسب النهارده")
-
     fresh = diff(old_freqs, new_freqs, snapshot_dates(snap), ar_names,
-                 snap["generated"]) if old_freqs else []
+                 snap["generated"])
     print("تغيّرات جديدة: %d" % len(fresh))
     for c in fresh[:20]:
         print("  %-30s %s → %s  (%s)" % (c["ch"], c["from"], c["to"], ar_date(c["date"])))
@@ -377,7 +402,7 @@ def main():
     with open(SEEN, "w", encoding="utf-8") as f:
         json.dump({"generated": snap["generated"], "channels": merged_seen},
                   f, ensure_ascii=False, separators=(",", ":"))
-    print("اتكتب: data.json · changes.json · tools/last-seen.json")
+    print("اتكتب: data.json · freqs.json · changes.json · last-seen.json")
     if not fresh:
         print("مفيش تغيير في الترددات — الخلاصة زي ما هي، وتاريخ البيانات اتحدّث بس")
 
