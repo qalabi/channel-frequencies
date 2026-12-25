@@ -1,13 +1,30 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "source": "KingOfSat",
  "source_url": "https://en.kingofsat.net/",
  "telegram": {
   "enabled": false,
   "bot": null
  },
- "count": 1041,
+ "count": 1045,
  "changes": [
+  {
+   "ch": "Ministry of Media",
+   "type": "added",
+   "key": "badr-26e",
+   "pos": "بدر 26° شرق",
+   "from": "",
+   "to": "12648.4 V",
+   "from_key": "",
+   "to_key": "badr-26e",
+   "from_pos": "",
+   "to_pos": "بدر 26° شرق",
+   "date": "2026-12-25",
+   "date_src": "source",
+   "source_date": "2026-12-25",
+   "detected_date": "2026-12-25",
+   "source": "KingOfSat"
+  },
   {
    "ch": "Télé Liban",
    "type": "changed",
@@ -111,6 +128,40 @@
    "detected_date": "2026-12-24"
   },
   {
+   "ch": "TRT Spor HD",
+   "type": "added",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "",
+   "to": "11565 V",
+   "from_key": "",
+   "to_key": "turksat-42e",
+   "from_pos": "",
+   "to_pos": "تركسات 42° شرق",
+   "date": "2026-12-24",
+   "date_src": "source",
+   "source_date": "2026-12-24",
+   "detected_date": "2026-12-25",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "TRT Haber HD",
+   "type": "added",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "",
+   "to": "11565 V",
+   "from_key": "",
+   "to_key": "turksat-42e",
+   "from_pos": "",
+   "to_pos": "تركسات 42° شرق",
+   "date": "2026-12-24",
+   "date_src": "source",
+   "source_date": "2026-12-24",
+   "detected_date": "2026-12-25",
+   "source": "KingOfSat"
+  },
+  {
    "ch": "TRT Arabi HD",
    "type": "changed",
    "key": "badr-26e",
@@ -126,6 +177,23 @@
    "source": "KingOfSat",
    "source_date": "2026-12-24",
    "detected_date": "2026-12-24"
+  },
+  {
+   "ch": "TRT 2",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11515.7 V",
+   "to": "11565 V",
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "date": "2026-12-24",
+   "date_src": "source",
+   "source_date": "2026-12-24",
+   "detected_date": "2026-12-25",
+   "source": "KingOfSat"
   },
   {
    "ch": "Red TV HD",
