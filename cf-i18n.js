@@ -2544,3 +2544,34 @@ window.CF_FMT_APPLY = function(txt, lang){
     return prev ? prev(txt, lang) : null;
   };
 })();
+
+/* جملة اللقطة في صفحات الأقمار (مقطّعة حوالين لينك «تنبيهات الترددات») وعدّاد العرض. */
+(function(){
+  var SNAP = {en:'This page is a snapshot from {d}, not a live view of the frequencies. For the current frequencies and what changed since, open ',
+              fr:"Cette page est un instantané du {d}, pas une vue en direct des fréquences. Pour les fréquences actuelles et ce qui a changé depuis, ouvrez ",
+              es:'Esta página es una captura del {d}, no una vista en directo de las frecuencias. Para ver las frecuencias actuales y lo que ha cambiado desde entonces, abre ',
+              de:'Diese Seite ist eine Momentaufnahme vom {d}, keine Live-Ansicht der Frequenzen. Die aktuellen Frequenzen und was sich seither geändert hat, findest du unter ',
+              pt:'Esta página é uma captura de {d}, não uma vista ao vivo das frequências. Para as frequências atuais e o que mudou desde então, abre ',
+              ru:'Эта страница — снимок от {d}, а не живой список частот. Актуальные частоты и изменения с тех пор смотрите в разделе ',
+              zh:'本页是 {d} 的快照，不是频率的实时列表。查看当前频率和之后的变化，请打开',
+              hi:'यह पेज {d} का स्नैपशॉट है, फ़्रीक्वेंसी की लाइव सूची नहीं। मौजूदा फ़्रीक्वेंसी और उसके बाद के बदलाव देखने के लिए खोलें',
+              id:'Halaman ini adalah cuplikan dari {d}, bukan tampilan frekuensi secara langsung. Untuk frekuensi terkini dan apa yang berubah sejak itu, buka ',
+              tr:'Bu sayfa {d} tarihli bir anlık görüntüdür, frekansların canlı listesi değildir. Güncel frekanslar ve sonrasındaki değişimler için şunu açın: ',
+              ur:'یہ صفحہ {d} کا اسنیپ شاٹ ہے، فریکوئنسیوں کی لائیو فہرست نہیں۔ موجودہ فریکوئنسیاں اور اس کے بعد کی تبدیلیاں دیکھنے کے لیے کھولیں '};
+  var SHOWOF = {en:'Showing {a} of {b}', fr:'{a} sur {b} affichées', es:'Mostrando {a} de {b}', de:'{a} von {b} angezeigt',
+                pt:'A mostrar {a} de {b}', ru:'Показано {a} из {b}', zh:'显示 {a} / {b}', hi:'{a} में से {b} दिखा रहे हैं',
+                id:'Menampilkan {a} dari {b}', tr:'{b} içinden {a} gösteriliyor', ur:'{b} میں سے {a} دکھا رہے ہیں'};
+  var prev = window.CF_FMT_APPLY;
+  window.CF_FMT_APPLY = function(txt, lang){
+    if (lang === 'ar') return null;
+    var t = txt.replace(/\s+$/,'');
+    var trail = txt.slice(t.length);
+    var m;
+    if (SNAP[lang] && (m = t.match(/^الصفحة دي لقطة من (.+?)، مش عرض حيّ للترددات\. لو عايز الترددات الحالية وإيه اللي اتغيّر بعد كده، افتح$/))){
+      var d = window.CF_DATESWAP ? window.CF_DATESWAP(m[1], lang) : m[1];
+      return SNAP[lang].replace('{d}', d) + trail;
+    }
+    if (SHOWOF[lang] && (m = t.match(/^عرض ([\d,]+) من ([\d,]+)$/))) return SHOWOF[lang].replace('{a}', m[1]).replace('{b}', m[2]) + trail;
+    return prev ? prev(txt, lang) : null;
+  };
+})();
