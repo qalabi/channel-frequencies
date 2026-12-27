@@ -2853,6 +2853,11 @@ window.CF_FMT_APPLY = function(txt, lang){
     var t = txt.replace(/\s+$/,'');
     var trail = txt.slice(t.length);
     if (MORE[t] && MORE[t][k]) return MORE[t][k] + trail;
+    var localKey = Object.keys(MORE).filter(function(key){ return MORE[key][0] === 'Local'; })[0];
+    var prefix = t.match(/^([^·]+?) · (.+)$/);
+    if (prefix && localKey && prefix[1].trim() === localKey && MORE[localKey][k]) {
+      return MORE[localKey][k] + ' · ' + prefix[2] + trail;
+    }
     return prev ? prev(txt, lang) : null;
   };
 })();

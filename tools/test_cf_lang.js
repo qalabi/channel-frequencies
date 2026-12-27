@@ -41,6 +41,22 @@ function localeContext(extras = {}) {
   assert.strictEqual(window.CF_FMT_APPLY('178 تردد · 943 قناة', 'zh'), '178 个频率 · 943 个频道');
   assert.strictEqual(window.CF_FMT_APPLY('614 قناة · 178 تردد', 'es'), '614 canales · 178 frecuencias');
   assert.strictEqual(window.CF_FMT_APPLY('614 قناة · 2.579 تردد', 'es'), '614 canales · 2.579 frecuencias');
+  const { window: categoryWindow } = localeContext();
+  const hotbirdHtml = fs.readFileSync(path.join(root, 'hotbird-13e.html'), 'utf8');
+  const localSub = [...hotbirdHtml.matchAll(/class="sub">([^<]+)</g)]
+    .find(match => /[\u0600-\u06FF]/.test(match[1]));
+  assert.ok(localSub, 'find an Arabic category label followed by non-label data in a Hotbird subline');
+  const sourceSub = localSub[1].trim();
+  const sourceSuffix = sourceSub.slice(sourceSub.indexOf(' · '));
+  for (const lang of categoryWindow.CF_LANGS.filter(code => code !== 'ar')) {
+    const localizedSub = categoryWindow.CF_FMT_APPLY(sourceSub, lang);
+    assert.ok(localizedSub, `Hotbird category label should format in ${lang}`);
+    const localizedPrefix = localizedSub.split(' · ')[0];
+    assert.notStrictEqual(localizedPrefix, sourceSub.split(' · ')[0], `category label should change in ${lang}`);
+    if (lang !== 'ur') assert.ok(!/[\u0600-\u06FF]/.test(localizedPrefix), `category label should use the locale script in ${lang}`);
+    assert.ok(localizedSub.endsWith(sourceSuffix), `channel metadata should be preserved in ${lang}`);
+  }
+  assert.strictEqual(categoryWindow.CF_FMT_APPLY(sourceSub, 'ar'), null, 'Arabic locale keeps the original label');
   const dynamicCountKey = Object.keys(window.CF_CAT.en).find(key => /\(\d+\)$/.test(key) &&
     window.CF_LANGS.filter(code => code !== 'ar').every(code => window.CF_CAT[code][key]));
   assert.ok(dynamicCountKey, 'find a catalog entry with a parenthetical dynamic count');
