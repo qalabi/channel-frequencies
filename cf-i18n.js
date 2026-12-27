@@ -2637,7 +2637,7 @@ window.CF_FMT_APPLY = function(txt, lang){
       return PRE[lang] + nm + trail;
     }
     var s = t.match(/^ترددات (.+)$/);
-    if (s){
+    if (s && (!/[\u0600-\u06FF]/.test(s[1]) || /^(نايل سات|هوت بيرد|يوتلسات 8|تركسات|بدر)/.test(s[1]))){
       var nm2 = lat(s[1].trim());
       if (SUF[lang]) return nm2 + FREQ[lang] + trail;
       return FREQ[lang].trim() + ' ' + nm2 + trail;
