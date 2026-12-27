@@ -12,6 +12,18 @@
   if (window.CF_LANGS.indexOf(lang) < 0) lang = 'ar';
   if (q) { try { localStorage.setItem(KEY, lang); } catch(e) {} }
   window.CF_LANG = lang;
+  /* canonical self-referencing: العربي على رابطه، وكل لغة على رابطها ?lang=xx */
+  try {
+    var u = new URL(location.href);
+    u.hash = '';
+    if (lang === 'ar') { u.searchParams.delete('lang'); } else { u.searchParams.set('lang', lang); }
+    var c = document.querySelector('link[rel="canonical"]');
+    if (c) c.setAttribute('href', u.toString());
+    var og = document.querySelector('meta[property="og:url"]');
+    if (og) og.setAttribute('content', u.toString());
+    var ol = document.querySelector('meta[property="og:locale"]');
+    if (ol) ol.setAttribute('content', lang + '_' + lang.toUpperCase());
+  } catch(e) {}
   function setDir(){
     document.documentElement.lang = lang;
     document.documentElement.dir = window.CF_RTL(lang) ? 'rtl' : 'ltr';

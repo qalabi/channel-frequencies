@@ -15,6 +15,23 @@ import json, os, re, html, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE_URL = "https://qalabi.github.io/channel-frequencies/"
+# لغات الواجهة: العربي في الجذر، والباقي بنفس الرابط + ?lang=xx
+CF_LANGS = ["ar", "en", "fr", "es", "de", "pt", "ru", "zh", "hi", "id", "tr", "ur"]
+
+
+def alt_url(canonical, lang):
+    if lang == "ar":
+        return BASE_URL + canonical
+    sep = "&" if "?" in canonical else "?"
+    return BASE_URL + canonical + sep + "lang=" + lang
+
+
+def hreflang_links(canonical):
+    out = []
+    for l in CF_LANGS:
+        out.append('<link rel="alternate" hreflang="%s" href="%s">' % (l, alt_url(canonical, l)))
+    out.append('<link rel="alternate" hreflang="x-default" href="%s">' % alt_url(canonical, "ar"))
+    return "".join(out)
 
 POS_META = {
     "nilesat-7w":  dict(file="nilesat-7w.html",  short="نايل سات",  deg="7° غرب",  lnb="9750/10600"),
@@ -196,7 +213,7 @@ def head(title, desc, canonical, extra="", js=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{BASE_URL}{canonical}">
+<link rel="canonical" href="{BASE_URL}{canonical}">{hreflang_links(canonical)}
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
@@ -332,7 +349,7 @@ def satellite_page(pos_key, pos, meta):
 """)
     body.append(FOOT.replace("{gen}", gen))
     body.append("<script>" + SITE_JS + "</script>"
-                + '<script src="cf-i18n.js?v=29"></script><script src="cf-lang.js?v=3" defer></script>'
+                + '<script src="cf-i18n.js?v=29"></script><script src="cf-lang.js?v=4" defer></script>'
                 + "\n</body>\n</html>\n")
     return "".join(body)
 
@@ -608,9 +625,13 @@ def main():
 
     today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for u in urls:
-        sm.append("<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, today))
+        line = "<url><loc>%s%s</loc><lastmod>%s</lastmod>" % (BASE_URL, u, today)
+        for l in CF_LANGS:
+            line += '<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, alt_url(u, l))
+        line += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % alt_url(u, "ar")
+        sm.append(line + "</url>")
     sm.append("</urlset>")
     sitemap = "\n".join(sm)
 
