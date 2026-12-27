@@ -167,7 +167,15 @@ window.CF_CAT = {
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تغيير هو التاريخ المسجّل عند المصدر.": "(en.kingofsat.tv). Frequencies change when channels change their broadcast, and the date written on each change is the date recorded at the source.",
     "(en.kingofsat.tv)، مأخوذة بتاريخ 3 ديسمبر 2026. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv), taken on 3 December 2026. Frequencies change when channels change their broadcast, and the date written on each frequency is the last modification recorded at the source, not the date of a personal test.",
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv). Frequencies change when channels change their broadcast, and the date written on each frequency is the last modification recorded at the source, not the date of a personal test.",
-    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «Site data updated» shows when this site's data was refreshed. The date beside each frequency is the last modification recorded by the source, not a reception test. The counts reflect the contents of the catalogue and do not confirm that every channel is broadcasting now."
+    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «Site data updated» shows when this site's data was refreshed. The date beside each frequency is the last modification recorded by the source, not a reception test. The counts reflect the contents of the catalogue and do not confirm that every channel is broadcasting now.",
+    "تابع تغيّر التردد": "Follow frequency changes",
+    "كل الترددات المسجّلة للقناة": "All recorded frequencies for this channel",
+    "الحالة": "Status",
+    "محدّث حديثًا": "Recently updated",
+    "قنوات على نفس التردد": "Channels on the same frequency",
+    "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "The update date is the last change recorded at the source, not proof that the channel is broadcasting right now.",
+    "التنبيهات": "Alerts",
+    "ترددات": "Frequencies"
   },
   fr: {
     "الرئيسية": "Accueil",
@@ -332,7 +340,15 @@ window.CF_CAT = {
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تغيير هو التاريخ المسجّل عند المصدر.": "(en.kingofsat.tv). Les fréquences changent quand les chaînes modifient leur diffusion, et la date inscrite sur chaque changement est celle relevée à la source.",
     "(en.kingofsat.tv)، مأخوذة بتاريخ 3 ديسمبر 2026. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv), relevées le 3 décembre 2026. Les fréquences changent quand les chaînes modifient leur diffusion, et la date inscrite sur chaque fréquence est la dernière modification relevée à la source, pas la date d'un test personnel.",
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv). Les fréquences changent quand les chaînes modifient leur diffusion, et la date inscrite sur chaque fréquence est la dernière modification relevée à la source, pas la date d'un test personnel.",
-    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". « Données du site mises à jour » indique quand les données de ce site ont été rafraîchies. La date à côté de chaque fréquence est la dernière modification relevée par la source, pas un test de réception. Les chiffres reflètent le contenu du catalogue et ne confirment pas que chaque chaîne diffuse actuellement."
+    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". « Données du site mises à jour » indique quand les données de ce site ont été rafraîchies. La date à côté de chaque fréquence est la dernière modification relevée par la source, pas un test de réception. Les chiffres reflètent le contenu du catalogue et ne confirment pas que chaque chaîne diffuse actuellement.",
+    "تابع تغيّر التردد": "Suivre les changements de fréquence",
+    "كل الترددات المسجّلة للقناة": "Toutes les fréquences enregistrées pour cette chaîne",
+    "الحالة": "État",
+    "محدّث حديثًا": "Mis à jour récemment",
+    "قنوات على نفس التردد": "Chaînes sur la même fréquence",
+    "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "La date de mise à jour est la dernière modification enregistrée à la source, pas une preuve que la chaîne émet en ce moment.",
+    "التنبيهات": "Alertes",
+    "ترددات": "Fréquences"
   },
   es: {
     "الرئيسية": "Inicio",
@@ -498,7 +514,15 @@ window.CF_CAT = {
     "(en.kingofsat.tv)، مأخوذة بتاريخ 3 ديسمبر 2026. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv), tomadas el 3 de diciembre de 2026. Las frecuencias cambian cuando los canales modifican su emisión, y la fecha escrita en cada frecuencia es la última modificación registrada en la fuente, no la fecha de una prueba personal.",
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv). Las frecuencias cambian cuando los canales modifican su emisión, y la fecha escrita en cada frecuencia es la última modificación registrada en la fuente, no la fecha de una prueba personal.",
     ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «Datos del sitio actualizados» indica cuándo se refrescaron los datos de este sitio. La fecha junto a cada frecuencia es la última modificación registrada por la fuente, no una prueba de recepción. Las cifras reflejan el contenido del catálogo y no confirman que cada canal esté emitiendo ahora.",
-    "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تغيير هو التاريخ المسجّل عند المصدر.": "(en.kingofsat.tv). Las frecuencias cambian cuando los canales modifican su emisión, y la fecha escrita en cada cambio es la registrada en la fuente."
+    "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تغيير هو التاريخ المسجّل عند المصدر.": "(en.kingofsat.tv). Las frecuencias cambian cuando los canales modifican su emisión, y la fecha escrita en cada cambio es la registrada en la fuente.",
+    "تابع تغيّر التردد": "Seguir los cambios de frecuencia",
+    "كل الترددات المسجّلة للقناة": "Todas las frecuencias registradas para este canal",
+    "الحالة": "Estado",
+    "محدّث حديثًا": "Actualizado recientemente",
+    "قنوات على نفس التردد": "Canales en la misma frecuencia",
+    "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "La fecha de actualización es el último cambio registrado en la fuente, no una prueba de que el canal emita ahora.",
+    "التنبيهات": "Alertas",
+    "ترددات": "Frecuencias"
   },
   de: {
     "الرئيسية": "Startseite",
@@ -663,7 +687,15 @@ window.CF_CAT = {
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تغيير هو التاريخ المسجّل عند المصدر.": "(en.kingofsat.tv). Frequenzen ändern sich, wenn Sender ihre Ausstrahlung ändern, und das Datum an jeder Änderung ist das an der Quelle erfasste Datum.",
     "(en.kingofsat.tv)، مأخوذة بتاريخ 3 ديسمبر 2026. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv), erfasst am 3. Dezember 2026. Frequenzen ändern sich, wenn Sender ihre Ausstrahlung ändern, und das Datum an jeder Frequenz ist die an der Quelle erfasste letzte Änderung, nicht das Datum eines eigenen Tests.",
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv). Frequenzen ändern sich, wenn Sender ihre Ausstrahlung ändern, und das Datum an jeder Frequenz ist die an der Quelle erfasste letzte Änderung, nicht das Datum eines eigenen Tests.",
-    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «Seitendaten aktualisiert» zeigt, wann die Daten dieser Seite erneuert wurden. Das Datum neben jeder Frequenz ist die von der Quelle erfasste letzte Änderung, kein Empfangstest. Die Zahlen spiegeln den Inhalt des Katalogs und bestätigen nicht, dass jeder Sender gerade sendet."
+    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «Seitendaten aktualisiert» zeigt, wann die Daten dieser Seite erneuert wurden. Das Datum neben jeder Frequenz ist die von der Quelle erfasste letzte Änderung, kein Empfangstest. Die Zahlen spiegeln den Inhalt des Katalogs und bestätigen nicht, dass jeder Sender gerade sendet.",
+    "تابع تغيّر التردد": "Frequenzänderungen folgen",
+    "كل الترددات المسجّلة للقناة": "Alle erfassten Frequenzen für diesen Sender",
+    "الحالة": "Status",
+    "محدّث حديثًا": "Kürzlich aktualisiert",
+    "قنوات على نفس التردد": "Sender auf derselben Frequenz",
+    "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "Das Aktualisierungsdatum ist die zuletzt an der Quelle erfasste Änderung, kein Beweis, dass der Sender gerade sendet.",
+    "التنبيهات": "Hinweise",
+    "ترددات": "Frequenzen"
   },
   pt: {
     "الرئيسية": "Início",
@@ -828,7 +860,15 @@ window.CF_CAT = {
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تغيير هو التاريخ المسجّل عند المصدر.": "(en.kingofsat.tv). As frequências mudam quando os canais alteram a emissão, e a data escrita em cada alteração é a registada na fonte.",
     "(en.kingofsat.tv)، مأخوذة بتاريخ 3 ديسمبر 2026. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv), recolhidas a 3 de dezembro de 2026. As frequências mudam quando os canais alteram a emissão, e a data escrita em cada frequência é a última modificação registada na fonte, não a data de um teste pessoal.",
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv). As frequências mudam quando os canais alteram a emissão, e a data escrita em cada frequência é a última modificação registada na fonte, não a data de um teste pessoal.",
-    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «Dados do site atualizados» mostra quando os dados deste site foram renovados. A data ao lado de cada frequência é a última modificação registada pela fonte, não um teste de receção. As contagens refletem o conteúdo do catálogo e não confirmam que cada canal esteja a emitir agora."
+    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «Dados do site atualizados» mostra quando os dados deste site foram renovados. A data ao lado de cada frequência é a última modificação registada pela fonte, não um teste de receção. As contagens refletem o conteúdo do catálogo e não confirmam que cada canal esteja a emitir agora.",
+    "تابع تغيّر التردد": "Acompanhar mudanças de frequência",
+    "كل الترددات المسجّلة للقناة": "Todas as frequências registadas para este canal",
+    "الحالة": "Estado",
+    "محدّث حديثًا": "Atualizado recentemente",
+    "قنوات على نفس التردد": "Canais na mesma frequência",
+    "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "A data de atualização é a última alteração registada na fonte, não uma prova de que o canal esteja a emitir agora.",
+    "التنبيهات": "Alertas",
+    "ترددات": "Frequências"
   },
   ru: {
     "الرئيسية": "Главная",
@@ -993,7 +1033,15 @@ window.CF_CAT = {
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تغيير هو التاريخ المسجّل عند المصدر.": "(en.kingofsat.tv). Частоты меняются, когда каналы меняют вещание, и дата у каждого изменения — это дата, зафиксированная в источнике.",
     "(en.kingofsat.tv)، مأخوذة بتاريخ 3 ديسمبر 2026. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv), снято 3 декабря 2026. Частоты меняются, когда каналы меняют вещание, и дата у каждой частоты — последнее изменение, зафиксированное в источнике, а не дата личной проверки.",
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv). Частоты меняются, когда каналы меняют вещание, и дата у каждой частоты — последнее изменение, зафиксированное в источнике, а не дата личной проверки.",
-    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «Данные сайта обновлены» показывает, когда обновились данные этого сайта. Дата рядом с каждой частотой — последнее изменение, зафиксированное источником, а не проверка приёма. Числа отражают содержимое каталога и не подтверждают, что каждый канал вещает сейчас."
+    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «Данные сайта обновлены» показывает, когда обновились данные этого сайта. Дата рядом с каждой частотой — последнее изменение, зафиксированное источником, а не проверка приёма. Числа отражают содержимое каталога и не подтверждают, что каждый канал вещает сейчас.",
+    "تابع تغيّر التردد": "Следить за изменением частоты",
+    "كل الترددات المسجّلة للقناة": "Все записанные частоты канала",
+    "الحالة": "Статус",
+    "محدّث حديثًا": "Недавно обновлено",
+    "قنوات على نفس التردد": "Каналы на той же частоте",
+    "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "Дата обновления — это последнее изменение, зафиксированное у источника, а не доказательство, что канал вещает сейчас.",
+    "التنبيهات": "Уведомления",
+    "ترددات": "Частоты"
   },
   zh: {
     "الرئيسية": "首页",
@@ -1158,7 +1206,15 @@ window.CF_CAT = {
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تغيير هو التاريخ المسجّل عند المصدر.": "(en.kingofsat.tv)。频道改动播出时频率会变，每条变更上写的日期是数据源记录的日期。",
     "(en.kingofsat.tv)، مأخوذة بتاريخ 3 ديسمبر 2026. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv)，取自 2026 年 12 月 3 日。频道改动播出时频率会变，每个频率上写的日期是数据源记录的最后修改时间，不是个人测试的日期。",
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv)。频道改动播出时频率会变，每个频率上写的日期是数据源记录的最后修改时间，不是个人测试的日期。",
-    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": "。「网站数据更新于」表示本站数据刷新的时间。每个频率旁边的日期是数据源记录的最后修改，不是接收测试。数量反映目录内容，并不确认每个频道此刻在播出。"
+    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": "。「网站数据更新于」表示本站数据刷新的时间。每个频率旁边的日期是数据源记录的最后修改，不是接收测试。数量反映目录内容，并不确认每个频道此刻在播出。",
+    "تابع تغيّر التردد": "关注频率变化",
+    "كل الترددات المسجّلة للقناة": "该频道记录的全部频率",
+    "الحالة": "状态",
+    "محدّث حديثًا": "最近更新",
+    "قنوات على نفس التردد": "同一频率上的频道",
+    "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "更新日期是来源记录的最后一次改动，并不代表该频道此刻正在播出。",
+    "التنبيهات": "提醒",
+    "ترددات": "频率"
   },
   hi: {
     "الرئيسية": "होम",
@@ -1323,7 +1379,15 @@ window.CF_CAT = {
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تغيير هو التاريخ المسجّل عند المصدر.": "(en.kingofsat.tv)। चैनल प्रसारण बदलते हैं तो फ़्रीक्वेंसी बदलती हैं, और हर बदलाव पर लिखी तारीख़ स्रोत में दर्ज तारीख़ है।",
     "(en.kingofsat.tv)، مأخوذة بتاريخ 3 ديسمبر 2026. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv), 3 दिसंबर 2026 को लिया गया। चैनल प्रसारण बदलते हैं तो फ़्रीक्वेंसी बदलती हैं, और हर फ़्रीक्वेंसी पर लिखी तारीख़ स्रोत में दर्ज आख़िरी बदलाव है, किसी अपने टेस्ट की तारीख़ नहीं।",
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv)। चैनल प्रसारण बदलते हैं तो फ़्रीक्वेंसी बदलती हैं, और हर फ़्रीक्वेंसी पर लिखी तारीख़ स्रोत में दर्ज आख़िरी बदलाव है, किसी अपने टेस्ट की तारीख़ नहीं।",
-    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": "। «साइट डेटा अपडेट» बताता है कि इस साइट का डेटा कब ताज़ा हुआ। हर फ़्रीक्वेंसी के पास की तारीख़ स्रोत में दर्ज आख़िरी बदलाव है, रिसेप्शन टेस्ट नहीं। गिनती कैटलॉग का माल दिखाती है और यह नहीं बताती कि हर चैनल अभी प्रसारित हो रहा है।"
+    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": "। «साइट डेटा अपडेट» बताता है कि इस साइट का डेटा कब ताज़ा हुआ। हर फ़्रीक्वेंसी के पास की तारीख़ स्रोत में दर्ज आख़िरी बदलाव है, रिसेप्शन टेस्ट नहीं। गिनती कैटलॉग का माल दिखाती है और यह नहीं बताती कि हर चैनल अभी प्रसारित हो रहा है।",
+    "تابع تغيّر التردد": "फ़्रीक्वेंसी बदलाव फ़ॉलो करें",
+    "كل الترددات المسجّلة للقناة": "इस चैनल की सभी दर्ज फ़्रीक्वेंसी",
+    "الحالة": "स्थिति",
+    "محدّث حديثًا": "हाल में अपडेट",
+    "قنوات على نفس التردد": "एक ही फ़्रीक्वेंसी पर चैनल",
+    "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "अपडेट तिथि स्रोत पर दर्ज आख़िरी बदलाव है, यह सबूत नहीं कि चैनल अभी प्रसारित हो रहा है।",
+    "التنبيهات": "अलर्ट",
+    "ترددات": "फ़्रीक्वेंसी"
   },
   id: {
     "الرئيسية": "Beranda",
@@ -1488,7 +1552,15 @@ window.CF_CAT = {
     "(en.kingofsat.tv)، مأخوذة بتاريخ 3 ديسمبر 2026. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv), diambil pada 3 Desember 2026. Frekuensi berubah saat saluran mengubah siarannya, dan tanggal pada tiap frekuensi adalah perubahan terakhir yang tercatat di sumber, bukan tanggal uji pribadi.",
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv). Frekuensi berubah saat saluran mengubah siarannya, dan tanggal pada tiap frekuensi adalah perubahan terakhir yang tercatat di sumber, bukan tanggal uji pribadi.",
     ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «Data situs diperbarui» menunjukkan kapan data situs ini disegarkan. Tanggal di samping tiap frekuensi adalah perubahan terakhir yang dicatat sumber, bukan uji penerimaan. Hitungannya mencerminkan isi katalog dan tidak memastikan setiap saluran sedang mengudara sekarang.",
-    "الطبق موجّه على القمر، والـ LNB في بؤرة الطبق، والكابل رايح للرسيفر.": "Antena mengarah ke satelit, LNB berada di titik fokus antena, dan kabel menuju receiver."
+    "الطبق موجّه على القمر، والـ LNB في بؤرة الطبق، والكابل رايح للرسيفر.": "Antena mengarah ke satelit, LNB berada di titik fokus antena, dan kabel menuju receiver.",
+    "تابع تغيّر التردد": "Ikuti perubahan frekuensi",
+    "كل الترددات المسجّلة للقناة": "Semua frekuensi tercatat untuk kanal ini",
+    "الحالة": "Status",
+    "محدّث حديثًا": "Baru diperbarui",
+    "قنوات على نفس التردد": "Kanal di frekuensi yang sama",
+    "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "Tanggal pembaruan adalah perubahan terakhir yang tercatat di sumber, bukan bukti kanal sedang mengudara sekarang.",
+    "التنبيهات": "Peringatan",
+    "ترددات": "Frekuensi"
   },
   tr: {
     "الرئيسية": "Ana sayfa",
@@ -1653,7 +1725,15 @@ window.CF_CAT = {
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تغيير هو التاريخ المسجّل عند المصدر.": "(en.kingofsat.tv). Kanallar yayınını değiştirdiğinde frekanslar değişir ve her değişiklikte yazılı tarih kaynakta kayıtlı tarihtir.",
     "(en.kingofsat.tv)، مأخوذة بتاريخ 3 ديسمبر 2026. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv), 3 Aralık 2026'da alındı. Kanallar yayınını değiştirdiğinde frekanslar değişir ve her frekansta yazılı tarih kaynakta kayıtlı son değişikliktir, kişisel bir testin tarihi değildir.",
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv). Kanallar yayınını değiştirdiğinde frekanslar değişir ve her frekansta yazılı tarih kaynakta kayıtlı son değişikliktir, kişisel bir testin tarihi değildir.",
-    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «Site verileri güncellendi» bu sitenin verilerinin ne zaman yenilendiğini gösterir. Her frekansın yanındaki tarih kaynağın kaydettiği son değişikliktir, alım testi değildir. Sayılar katalogun içeriğini yansıtır ve her kanalın şu anda yayında olduğunu doğrulamaz."
+    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «Site verileri güncellendi» bu sitenin verilerinin ne zaman yenilendiğini gösterir. Her frekansın yanındaki tarih kaynağın kaydettiği son değişikliktir, alım testi değildir. Sayılar katalogun içeriğini yansıtır ve her kanalın şu anda yayında olduğunu doğrulamaz.",
+    "تابع تغيّر التردد": "Frekans değişimini takip et",
+    "كل الترددات المسجّلة للقناة": "Bu kanal için kayıtlı tüm frekanslar",
+    "الحالة": "Durum",
+    "محدّث حديثًا": "Yakında güncellendi",
+    "قنوات على نفس التردد": "Aynı frekanstaki kanallar",
+    "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "Güncelleme tarihi kaynakta kayıtlı son değişikliktir; kanalın şu anda yayında olduğunun kanıtı değildir.",
+    "التنبيهات": "Uyarılar",
+    "ترددات": "Frekanslar"
   },
   ur: {
     "الرئيسية": "ہوم",
@@ -1818,7 +1898,15 @@ window.CF_CAT = {
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تغيير هو التاريخ المسجّل عند المصدر.": "(en.kingofsat.tv)۔ چینل نشریات بدلتے ہیں تو فریکوئنسیاں بدلتی ہیں، اور ہر تبدیلی پر لکھی تاریخ ماخذ میں درج تاریخ ہے۔",
     "(en.kingofsat.tv)، مأخوذة بتاريخ 3 ديسمبر 2026. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv)، 3 دسمبر 2026 کو لیا گیا۔ چینل نشریات بدلتے ہیں تو فریکوئنسیاں بدلتی ہیں، اور ہر فریکوئنسی پر لکھی تاریخ ماخذ میں درج آخری تبدیلی ہے، کسی ذاتی ٹیسٹ کی تاریخ نہیں۔",
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv)۔ چینل نشریات بدلتے ہیں تو فریکوئنسیاں بدلتی ہیں، اور ہر فریکوئنسی پر لکھی تاریخ ماخذ میں درج آخری تبدیلی ہے، کسی ذاتی ٹیسٹ کی تاریخ نہیں۔",
-    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «سائٹ ڈیٹا اپ ڈیٹ» بتاتا ہے کہ اس سائٹ کا ڈیٹا کب تازہ ہوا۔ ہر فریکوئنسی کے ساتھ تاریخ ماخذ کی درج آخری تبدیلی ہے، وصولی کا ٹیسٹ نہیں۔ گنتی کیٹلاگ کا مواد بتاتی ہے اور یہ نہیں کہ ہر چینل ابھی نشر ہو رہا ہے۔"
+    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «سائٹ ڈیٹا اپ ڈیٹ» بتاتا ہے کہ اس سائٹ کا ڈیٹا کب تازہ ہوا۔ ہر فریکوئنسی کے ساتھ تاریخ ماخذ کی درج آخری تبدیلی ہے، وصولی کا ٹیسٹ نہیں۔ گنتی کیٹلاگ کا مواد بتاتی ہے اور یہ نہیں کہ ہر چینل ابھی نشر ہو رہا ہے۔",
+    "تابع تغيّر التردد": "فریکوئنسی تبدیلی کی پیروی کریں",
+    "كل الترددات المسجّلة للقناة": "اس چینل کی تمام درج فریکوئنسیاں",
+    "الحالة": "حالت",
+    "محدّث حديثًا": "حال ہی میں اپ ڈیٹ",
+    "قنوات على نفس التردد": "اسی فریکوئنسی پر چینلز",
+    "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "اپ ڈیٹ کی تاریخ ماخذ پر درج آخری تبدیلی ہے، یہ ثبوت نہیں کہ چینل ابھی نشر ہو رہا ہے۔",
+    "التنبيهات": "انتباہات",
+    "ترددات": "فریکوئنسیاں"
   }
 };
 window.CF_T = function(ar, lang){ var c = window.CF_CAT[(lang||'ar')]; return (c && c[ar]) || ar; };
@@ -2228,5 +2316,35 @@ window.CF_FMT_APPLY = function(txt, lang){
     var r = prev ? prev(txt, lang) : null;
     if (r) return r;
     return null;
+  };
+})();
+
+/* عناوين فيها اسم القناة أو القمر: «تردد 2M Monde» و«ترددات نايل سات 7° غرب» —
+   الاسم بيفضل زي ما هو (والقمر بيتحوّل لاتيني)، والكلمة حواليه بتتترجم. */
+(function(){
+  var PRE = {en:'Frequency of ', fr:'Fréquence de ', es:'Frecuencia de ', de:'Frequenz von ', pt:'Frequência de ',
+             ru:'Частота ', zh:'频率 ', hi:'की फ़्रीक्वेंसी ', id:'Frekuensi ', tr:'frekansı', ur:'کی فریکوئنسی'};
+  var FREQ = {en:'Frequencies ', fr:'Fréquences ', es:'Frecuencias ', de:' Frequenzen', pt:'Frequências ',
+              ru:'Частоты ', zh:' 频率', hi:' की फ़्रीक्वेंसी', id:'Frekuensi ', tr:' frekansları', ur:' کی فریکوئنسیاں'};
+  var SUF = {zh:1, hi:1, ur:1, tr:1, de:1};
+  var prev = window.CF_FMT_APPLY;
+  window.CF_FMT_APPLY = function(txt, lang){
+    if (lang === 'ar' || !PRE[lang]) return prev ? prev(txt, lang) : null;
+    var lat = window.CF_SATLATIN || function(x){return x;};
+    var t = txt.replace(/\s+$/,'');
+    var trail = txt.slice(t.length);
+    var m = t.match(/^تردد ([^\u0600-\u06FF]+)$/);
+    if (m){
+      var nm = lat(m[1].trim());
+      if (SUF[lang]) return nm + ' ' + PRE[lang].trim() + trail;
+      return PRE[lang] + nm + trail;
+    }
+    var s = t.match(/^ترددات (.+)$/);
+    if (s){
+      var nm2 = lat(s[1].trim());
+      if (SUF[lang]) return nm2 + FREQ[lang] + trail;
+      return FREQ[lang].trim() + ' ' + nm2 + trail;
+    }
+    return prev ? prev(txt, lang) : null;
   };
 })();
