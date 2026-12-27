@@ -1,0 +1,101 @@
+const assert = require('assert');
+const fs = require('fs');
+const vm = require('vm');
+
+const code = fs.readFileSync(require('path').join(__dirname, '..', 'cf-lang.js'), 'utf8');
+const base = 'https://qalabi.github.io/channel-frequencies/';
+
+function load(path, search = '', stored = null, options = {}) {
+  const pageUrl = new URL(base.replace(/\/$/, '') + path + search);
+  let redirected = null;
+  const local = { value: stored };
+  const canonical = { value: '', setAttribute(name, value) { if (name === 'href') this.value = value; } };
+  const ogUrl = { value: '', setAttribute(name, value) { if (name === 'content') this.value = value; } };
+  const ogLocale = { value: '', setAttribute(name, value) { if (name === 'content') this.value = value; } };
+  const document = {
+    readyState: 'loading',
+    baseURI: options.baseURI || base,
+    body: {},
+    documentElement: { lang: 'ar', dir: 'rtl' },
+    querySelector(selector) {
+      if (selector === 'link[rel="manifest"]') return { href: base + 'manifest.webmanifest' };
+      if (selector === 'link[rel="canonical"]') return canonical;
+      if (selector === 'meta[property="og:url"]') return ogUrl;
+      if (selector === 'meta[property="og:locale"]') return ogLocale;
+      return null;
+    },
+    querySelectorAll(selector) { return selector === 'a[href]' ? (options.anchors || []) : []; },
+    getElementById() { return null; },
+    createTreeWalker() { return {nextNode() { return false; }}; },
+    addEventListener(_name, callback) { document.domReady = callback; },
+  };
+  const location = {
+    href: pageUrl.href,
+    origin: pageUrl.origin,
+    pathname: pageUrl.pathname,
+    search: pageUrl.search,
+    hash: pageUrl.hash,
+    replace(url) { redirected = url; },
+  };
+  const window = {
+    CF_LANGS: ['ar','en','fr','es','de','pt','ru','zh','hi','id','tr','ur'],
+    CF_RTL(lang) { return lang === 'ar' || lang === 'ur'; },
+  };
+  const context = {
+    window, document, location, URL, URLSearchParams,
+    localStorage: { getItem() { return local.value; }, setItem(_k, value) { local.value = value; } },
+    history: { replaceState(_a, _b, url) { location.href = new URL(url, location.href).href; location.pathname = new URL(url, location.href).pathname; location.search = new URL(url, location.href).search; } },
+    setTimeout() {},
+    NodeFilter: { SHOW_TEXT: 4, FILTER_REJECT: 2, FILTER_ACCEPT: 1 },
+  };
+  vm.runInNewContext(code, context, { filename: 'cf-lang.js' });
+  if (options.boot && document.domReady) document.domReady();
+  return {window, location, redirected, canonical, local};
+}
+
+{
+  const page = load('/index.html', '?lang=fr');
+  assert.strictEqual(page.redirected, '/channel-frequencies/fr/');
+}
+{
+  const page = load('/hotbird-13e.html', '?lang=de');
+  assert.strictEqual(page.redirected, '/channel-frequencies/de/hotbird-13e/');
+}
+{
+  const page = load('/fr/');
+  assert.strictEqual(page.redirected, null);
+  assert.strictEqual(page.window.CF_LANG, 'fr');
+  assert.strictEqual(page.canonical.value, base + 'fr/');
+  assert.strictEqual(page.local.value, 'fr');
+}
+{
+  const page = load('/channels/al-mayadeen.html', '?lang=fr');
+  assert.strictEqual(page.redirected, null, 'channel detail URLs stay query-based');
+  assert.strictEqual(page.window.CF_LANG, 'fr');
+  assert.strictEqual(page.canonical.value, base + 'channels/al-mayadeen.html?lang=fr');
+}
+{
+  const page = load('/de/', '?lang=de');
+  assert.strictEqual(page.redirected, null);
+  assert.strictEqual(new URL(page.location.href).searchParams.has('lang'), false);
+  assert.strictEqual(page.window.CF_LANG, 'de');
+}
+
+{
+  const anchor = (href) => ({ attrs: { href }, getAttribute(name) { return this.attrs[name] || null; }, setAttribute(name, value) { this.attrs[name] = value; } });
+  const links = [
+    anchor('nilesat-7w.html'),
+    anchor('channels/al-mayadeen.html'),
+    anchor('#faq'),
+    anchor('https://qalabi.github.io/channel-frequencies/dish.html'),
+    anchor('https://example.com/receiver'),
+  ];
+  load('/fr/', '', null, {boot: true, anchors: links});
+  assert.strictEqual(links[0].getAttribute('href'), '/channel-frequencies/fr/nilesat-7w/');
+  assert.strictEqual(links[1].getAttribute('href'), '/channel-frequencies/channels/al-mayadeen.html?lang=fr');
+  assert.strictEqual(links[2].getAttribute('href'), '/channel-frequencies/fr/#faq');
+  assert.strictEqual(links[3].getAttribute('href'), '/channel-frequencies/fr/dish/');
+  assert.strictEqual(links[4].getAttribute('href'), 'https://example.com/receiver');
+}
+
+console.log('locale path, query redirect, canonical, channel-query, and link routing checks passed');

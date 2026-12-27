@@ -2234,7 +2234,7 @@ window.CF_FMT_APPLY = function(txt, lang){
 };
 
 /* أسماء الأقمار والاتجاهات: لاتينية في كل اللغات غير العربية، بنفس الشكل اللي
-   في en.html (Nilesat / Badr / Hotbird / Turksat / Eutelsat 8 · 7°W · 26°E).
+   في مسارات اللغات النظيفة مثل /en/ (Nilesat / Badr / Hotbird / Turksat / Eutelsat 8 · 7°W · 26°E).
    البراند «تردد» بيفضل عربي. */
 (function(){
   var N = [['نايل سات','Nilesat'],['هوت بيرد','Hotbird'],['يوتلسات 8','Eutelsat 8'],['تركسات','Turksat'],['بدر','Badr']];

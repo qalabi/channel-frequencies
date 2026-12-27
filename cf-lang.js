@@ -1,28 +1,100 @@
-/* تردد / Taraddud — طبقة اللغات: تقرأ ?lang، تحوّل نصوص الواجهة من الكتالوج،
+/* تردد / Taraddud — طبقة اللغات: تقرأ مسار اللغة أو ?lang القديم، وتحول نصوص الواجهة من الكتالوج،
    وتضيف قائمة اللغات في الهيدر. النصوص اللي مش في الكتالوج (أسماء أقمار وقنوات
    وأي رقم جاي من البيانات) تفضل زي ما هي. */
 (function(){
   var KEY = 'cf:lang';
   var NAMES = {ar:'العربية',en:'English',fr:'Français',es:'Español',de:'Deutsch',pt:'Português',ru:'Русский',zh:'中文',hi:'हिन्दी',id:'Bahasa Indonesia',tr:'Türkçe',ur:'اردو'};
+  var ROUTE_SLUGS = {
+    'index.html':'', 'nilesat-7w.html':'nilesat-7w', 'eutelsat-8w.html':'eutelsat-8w',
+    'badr-26e.html':'badr-26e', 'hotbird-13e.html':'hotbird-13e', 'turksat-42e.html':'turksat-42e',
+    'guide.html':'guide', 'changes.html':'changes', 'alerts.html':'alerts', 'dish.html':'dish'
+  };
+  var SLUG_TO_PAGE = {};
+  Object.keys(ROUTE_SLUGS).forEach(function(page){ if (ROUTE_SLUGS[page]) SLUG_TO_PAGE[ROUTE_SLUGS[page]] = page; });
+  function getBasePath(){
+    try {
+      var m = document.querySelector('link[rel="manifest"]');
+      if (m && m.href) {
+        var p = new URL(m.href, location.href).pathname;
+        return p.slice(0, p.lastIndexOf('/') + 1);
+      }
+    } catch(e) {}
+    return '/channel-frequencies/';
+  }
+  var BASE_PATH = getBasePath();
+  function validLang(value){ return !!value && window.CF_LANGS.indexOf(value) >= 0; }
+  function pageAtRootPath(path){
+    if (path === BASE_PATH || path === BASE_PATH + 'index.html') return 'index.html';
+    if (path.indexOf(BASE_PATH) !== 0) return null;
+    var rel = path.slice(BASE_PATH.length);
+    return Object.prototype.hasOwnProperty.call(ROUTE_SLUGS, rel) ? rel : null;
+  }
+  function routeAtPath(path){
+    if (path.indexOf(BASE_PATH) !== 0) return null;
+    var parts = path.slice(BASE_PATH.length).split('/').filter(Boolean);
+    var routeLang = parts[0];
+    if (!validLang(routeLang) || routeLang === 'ar') return null;
+    var page = null;
+    if (parts.length === 1 || (parts.length === 2 && parts[1] === 'index.html')) page = 'index.html';
+    else if (parts.length === 2 || (parts.length === 3 && parts[2] === 'index.html')) page = SLUG_TO_PAGE[parts[1]] || null;
+    if (!page) return null;
+    return {page:page, lang:routeLang};
+  }
+  function routePath(page, routeLang){
+    if (routeLang === 'ar') return BASE_PATH + (page === 'index.html' ? '' : page);
+    var slug = ROUTE_SLUGS[page];
+    if (typeof slug === 'undefined') return null;
+    return BASE_PATH + routeLang + '/' + (slug ? slug + '/' : '');
+  }
+  function cleanLangQuery(){
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete('lang');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch(e) {}
+  }
   var q = null;
   try { q = new URLSearchParams(location.search).get('lang'); } catch(e) {}
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch(e) {}
-  var lang = q || stored || 'ar';
-  if (window.CF_LANGS.indexOf(lang) < 0) lang = 'ar';
-  if (q) { try { localStorage.setItem(KEY, lang); } catch(e) {} }
+  var validQ = validLang(q) ? q : null;
+  var validStored = validLang(stored) ? stored : null;
+  var route = routeAtPath(location.pathname);
+  var rootPage = pageAtRootPath(location.pathname);
+  function goToRoute(page, routeLang){
+    var target = routePath(page, routeLang);
+    if (!target) return false;
+    if (location.pathname !== target) {
+      location.replace(target + location.hash);
+      return true;
+    }
+    cleanLangQuery();
+    return false;
+  }
+  if (route && validQ && validQ !== route.lang) { goToRoute(route.page, validQ); return; }
+  if (rootPage && validQ && goToRoute(rootPage, validQ)) return;
+  if (rootPage && !validQ && validStored && validStored !== 'ar' && goToRoute(rootPage, validStored)) return;
+  if (route && validQ === route.lang) cleanLangQuery();
+  var lang = route ? route.lang : (validQ || validStored || 'ar');
+  if (!validLang(lang)) lang = 'ar';
+  if (route || validQ) { try { localStorage.setItem(KEY, lang); } catch(e) {} }
   window.CF_LANG = lang;
-  /* canonical self-referencing: العربي على رابطه، وكل لغة على رابطها ?lang=xx */
+  /* Main pages use clean locale routes; channel-detail pages keep ?lang=xx. */
   try {
-    var u = new URL(location.href);
-    u.hash = '';
-    if (lang === 'ar') { u.searchParams.delete('lang'); } else { u.searchParams.set('lang', lang); }
+    var canonicalUrl;
+    if (route) canonicalUrl = new URL(routePath(route.page, route.lang), location.origin).toString();
+    else {
+      var u = new URL(location.href);
+      u.hash = '';
+      if (lang === 'ar') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+      canonicalUrl = u.toString();
+    }
     var c = document.querySelector('link[rel="canonical"]');
-    if (c) c.setAttribute('href', u.toString());
+    if (c) c.setAttribute('href', canonicalUrl);
     var og = document.querySelector('meta[property="og:url"]');
-    if (og) og.setAttribute('content', u.toString());
+    if (og) og.setAttribute('content', canonicalUrl);
     var ol = document.querySelector('meta[property="og:locale"]');
-    if (ol) ol.setAttribute('content', lang + '_' + lang.toUpperCase());
+    if (ol) ol.setAttribute('content', (window.CF_OG_LOCALES && window.CF_OG_LOCALES[lang]) || (lang + '_' + lang.toUpperCase()));
   } catch(e) {}
   function setDir(){
     document.documentElement.lang = lang;
@@ -65,8 +137,39 @@
       el.__cfj = 1;
     }
   }
+  function rewriteInternalLinks(){
+    if (lang === 'ar') return;
+    var currentPage = route ? route.page : rootPage;
+    var anchors = document.querySelectorAll('a[href]');
+    for (var i=0;i<anchors.length;i++){
+      var a = anchors[i], raw = a.getAttribute('href');
+      if (!raw || /^(?:mailto:|tel:|javascript:|data:)/i.test(raw)) continue;
+      var next = null;
+      if (raw.charAt(0) === '#' && currentPage){
+        next = routePath(currentPage, lang) + raw;
+      } else {
+        var u;
+        try { u = new URL(raw, document.baseURI || location.href); } catch(e) { continue; }
+        if (u.origin !== location.origin || u.pathname.indexOf(BASE_PATH) !== 0) continue;
+        var mainPage = pageAtRootPath(u.pathname);
+        if (mainPage){
+          var path = routePath(mainPage, lang);
+          var extra = new URLSearchParams(u.search);
+          extra.delete('lang');
+          var query = extra.toString();
+          next = path + (query ? '?' + query : '') + u.hash;
+        } else if (u.pathname.indexOf(BASE_PATH + 'channels/') === 0){
+          if (lang === 'ar') u.searchParams.delete('lang');
+          else u.searchParams.set('lang', lang);
+          next = u.pathname + u.search + u.hash;
+        }
+      }
+      if (next && next !== raw) a.setAttribute('href', next);
+    }
+  }
   function apply(){
     setDir();
+    rewriteInternalLinks();
     if (lang === 'ar') return;
     joinInline();
     applyMarkedTerms();
@@ -118,8 +221,11 @@
       sel.appendChild(o);
     });
     sel.addEventListener('change', function(){
+      var page = route ? route.page : rootPage;
+      if (page){ location.href = routePath(page, sel.value); return; }
       var u = new URL(location.href);
-      u.searchParams.set('lang', sel.value);
+      if (sel.value === 'ar') u.searchParams.delete('lang');
+      else u.searchParams.set('lang', sel.value);
       location.href = u.toString();
     });
     nav.appendChild(sel);

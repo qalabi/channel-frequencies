@@ -1,9 +1,9 @@
 /* عمل أوفلاين لتردد: الصفحات والبيانات بتتخزن بعد أول زيارة، فتشتغل قدام الطبق
    أو في مكان مقطوع فيه النت. البيانات (JSON) بتيجي من الشبكة الأول وترجع للكاش
    لو الشبكة وقعت، والصفحات بتيجي من الكاش فورًا وبتتحدث في الخلفية. */
-const CACHE = 'freq-v58';
+const CACHE = 'freq-v59';
 const CORE = [
-  './', './index.html', './en.html', './dish.html',
+  './', './index.html', './en.html', './en/', './dish.html',
   './nilesat-7w.html', './badr-26e.html', './hotbird-13e.html', './turksat-42e.html', './eutelsat-8w.html',
   './guide.html', './alerts.html', './changes.html', './manifest.webmanifest',
   './freqs.json', './watch.js', './nitaq-cloud.js', './cf-i18n.js', './cf-lang.js',

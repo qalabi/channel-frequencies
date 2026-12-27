@@ -125,7 +125,7 @@ function localeContext(extras = {}) {
     }
   };
   context.document = document;
-  context.location = { search: '?lang=es', href: 'https://example.test/?lang=es' };
+  context.location = { search: '?lang=es', pathname: '/', href: 'https://example.test/?lang=es' };
   context.localStorage = { getItem() { return null; }, setItem() {} };
   context.URL = URL;
   context.URLSearchParams = URLSearchParams;

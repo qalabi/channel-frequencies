@@ -33,27 +33,27 @@ def hd_of(c):
     return "HD" in str(c.get("n", "")).upper()
 
 HEAD_ADD = (
-    f'<link rel="alternate" hreflang="en" href="{BASE}en.html">'
+    f'<link rel="alternate" hreflang="en" href="{BASE}en/">'
     f'<link rel="alternate" hreflang="ar" href="{BASE}">'
     '<script src="fresh.js"></script>'
     '<script src="extras.js" defer></script>'
 )
 
-NAV_ADD = '<a href="en.html">English</a><a href="dish.html">حاسبة الطبق</a>'
+NAV_ADD = '<a href="en/">English</a><a href="dish.html">حاسبة الطبق</a>'
 
 WHY = f"""
   <section class="why" id="why" {MARK}="1">
     <h2>إيه اللي بيميّز تردد</h2>
     <ul>
       <li><b id="why-ch">—</b> قناة و<b id="why-tp">—</b> تردد على 5 أقمار، ببحث عربي بيفهم الاسم مهما اتكتب أو اتكتب غلط</li>
-      <li>نسخة إنجليزية كاملة على نفس البيانات لأي حد بيشتغل مع الأقمار بره: <a href="en.html">English frequencies</a></li>
+      <li>نسخة إنجليزية كاملة على نفس البيانات لأي حد بيشتغل مع الأقمار بره: <a href="en/">English frequencies</a></li>
       <li>حاسبة توجيه الطبق: الاتجاه وزاوية الارتفاع ودوران الـLNB من مكانك: <a href="dish.html">افتح الحاسبة</a></li>
       <li>بيشتغل بدون نت بعد أول زيارة، وفيه تنبيهات لما تردد قناة يتغيّر</li>
       <li>الأرقام دي بتتحسب من البيانات نفسها وقت فتح الصفحة (آخر تحديث: <span id="why-date">—</span>)، مش مكتوبة بإيد</li>
     </ul>
     <p class="why-note" id="why-stale" hidden>الصفحة دي مبنية على بيانات أقدم من آخر تحديث، وبنحدّثها لك تلقائيًا.</p>
     <div class="why-links">
-      <a href="en.html">English version</a>
+      <a href="en/">English version</a>
       <a href="dish.html">حاسبة توجيه الطبق</a>
       <button type="button" id="why-install" hidden>ثبّت الصفحة على الشاشة</button>
       <span id="why-offline" hidden>جاهزة تشتغل أوفلاين</span>
@@ -160,7 +160,7 @@ def patch_index(path):
     if v:
         out = re.sub(r'src="extras\.js(\?v=[^"]*)?"', 'src="extras.js?v=%s"' % v, out)
 
-    if 'href="en.html"' not in out:
+    if 'href="en/"' not in out and f'href="{BASE}en/"' not in out:
         out = out.replace("</nav>", NAV_ADD + "</nav>", 1)
 
     if MARK not in out:

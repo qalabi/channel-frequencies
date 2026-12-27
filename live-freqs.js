@@ -10,9 +10,9 @@
      بتتحط هنا عشان الصفحات دي بتتولّد من build.py، والتعديل المباشر عليها بيتمسح. */
   try {
     var nav = document.querySelector('.topbar .nav');
-    if (nav && !nav.querySelector('a[href="en.html"]')) {
+    if (nav && !nav.querySelector('a[href="en/"]')) {
       var en = document.createElement('a');
-      en.href = 'en.html';
+      en.href = 'en/';
       en.textContent = 'English';
       nav.appendChild(en);
       var dish = document.createElement('a');
