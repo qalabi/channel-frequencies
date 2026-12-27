@@ -627,6 +627,10 @@ def main():
         _rel = "channels/" + os.path.basename(_f)
         if _rel not in urls:
             urls.append(_rel)
+    for _f in sorted(glob.glob(os.path.join(HERE, "*.html"))):
+        _rel = os.path.basename(_f)
+        if _rel != "404.html" and _rel not in urls:
+            urls.append(_rel)
 
     robots = "User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE_URL
 
