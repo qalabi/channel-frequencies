@@ -188,7 +188,12 @@ window.CF_CAT = {
     "التصنيف": "Category",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "No channel matches this filter. Try removing a filter or changing the search word.",
     "إزاي تضيف التردد على الرسيفر": "How to add the frequency on your receiver",
-    "أضف لقنواتي": "Add to my channels"
+    "أضف لقنواتي": "Add to my channels",
+    "بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث:": "Frequency data from KingOfSat updates daily (last update:",
+    ")، واللي اتغيّر بتلاقيه في": "), and what changed is in",
+    ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". The channel list itself and its count are still from the original page snapshot.",
+    " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), last source update",
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Frequencies change when broadcasters adjust their transmission, and the date shown for each frequency is the last change recorded at the source, not the date of a personal test."
   },
   fr: {
     "الرئيسية": "Accueil",
@@ -374,7 +379,12 @@ window.CF_CAT = {
     "التصنيف": "Catégorie",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Aucune chaîne ne correspond à ce filtre. Essayez de retirer un filtre ou de changer le mot recherché.",
     "إزاي تضيف التردد على الرسيفر": "Comment ajouter la fréquence sur votre décodeur",
-    "أضف لقنواتي": "Ajouter à mes chaînes"
+    "أضف لقنواتي": "Ajouter à mes chaînes",
+    "بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث:": "Les données de KingOfSat sont mises à jour chaque jour (dernière mise à jour :",
+    ")، واللي اتغيّر بتلاقيه في": "), et les changements sont dans",
+    ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". La liste des chaînes et son total proviennent encore de l'instantané d'origine.",
+    " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), dernière mise à jour de la source",
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Les fréquences changent quand les chaînes modifient leur diffusion, et la date indiquée pour chaque fréquence est la dernière modification enregistrée à la source, pas la date d'un test personnel."
   },
   es: {
     "الرئيسية": "Inicio",
@@ -561,7 +571,12 @@ window.CF_CAT = {
     "التصنيف": "Categoría",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Ningún canal coincide con este filtro. Prueba a quitar un filtro o cambiar la búsqueda.",
     "إزاي تضيف التردد على الرسيفر": "Cómo añadir la frecuencia en tu receptor",
-    "أضف لقنواتي": "Añadir a mis canales"
+    "أضف لقنواتي": "Añadir a mis canales",
+    "بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث:": "Los datos de KingOfSat se actualizan a diario (última actualización:",
+    ")، واللي اتغيّر بتلاقيه في": "), y lo que cambió está en",
+    ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". La lista de canales y su total siguen siendo de la captura original.",
+    " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), última actualización de la fuente",
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Las frecuencias cambian cuando los canales ajustan su emisión, y la fecha de cada frecuencia es el último cambio registrado en la fuente, no la fecha de una prueba personal."
   },
   de: {
     "الرئيسية": "Startseite",
@@ -747,7 +762,12 @@ window.CF_CAT = {
     "التصنيف": "Kategorie",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Kein Sender passt zu diesem Filter. Entferne einen Filter oder ändere den Suchbegriff.",
     "إزاي تضيف التردد على الرسيفر": "So trägst du die Frequenz im Receiver ein",
-    "أضف لقنواتي": "Zu meinen Sendern"
+    "أضف لقنواتي": "Zu meinen Sendern",
+    "بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث:": "Die Frequenzdaten von KingOfSat werden täglich aktualisiert (letzte Aktualisierung:",
+    ")، واللي اتغيّر بتلاقيه في": "), und Änderungen findest du in",
+    ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". Die Senderliste und ihre Anzahl stammen noch aus der ursprünglichen Momentaufnahme.",
+    " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), letzte Quellaktualisierung",
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Frequenzen ändern sich, wenn Sender ihre Ausstrahlung anpassen, und das Datum an jeder Frequenz ist die zuletzt an der Quelle erfasste Änderung, nicht das Datum eines eigenen Tests."
   },
   pt: {
     "الرئيسية": "Início",
@@ -933,7 +953,12 @@ window.CF_CAT = {
     "التصنيف": "Categoria",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Nenhum canal corresponde a este filtro. Tenta remover um filtro ou mudar a palavra de pesquisa.",
     "إزاي تضيف التردد على الرسيفر": "Como adicionar a frequência no recetor",
-    "أضف لقنواتي": "Adicionar aos meus canais"
+    "أضف لقنواتي": "Adicionar aos meus canais",
+    "بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث:": "Os dados do KingOfSat são atualizados diariamente (última atualização:",
+    ")، واللي اتغيّر بتلاقيه في": "), e o que mudou está em",
+    ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". A lista de canais e o total ainda vêm da captura original.",
+    " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), última atualização da fonte",
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". As frequências mudam quando os canais ajustam a emissão, e a data de cada frequência é a última alteração registada na fonte, não a data de um teste pessoal."
   },
   ru: {
     "الرئيسية": "Главная",
@@ -1119,7 +1144,12 @@ window.CF_CAT = {
     "التصنيف": "Категория",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Ни один канал не подходит под этот фильтр. Уберите фильтр или измените запрос.",
     "إزاي تضيف التردد على الرسيفر": "Как добавить частоту в ресивер",
-    "أضف لقنواتي": "Добавить в мои каналы"
+    "أضف لقنواتي": "Добавить в мои каналы",
+    "بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث:": "Данные частот с KingOfSat обновляются ежедневно (последнее обновление:",
+    ")، واللي اتغيّر بتلاقيه في": "), а изменения — в разделе",
+    ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". Сам список каналов и их количество — из исходного снимка.",
+    " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), последнее обновление источника",
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Частоты меняются, когда каналы меняют вещание, а дата у каждой частоты — последнее изменение у источника, а не дата личной проверки."
   },
   zh: {
     "الرئيسية": "首页",
@@ -1305,7 +1335,12 @@ window.CF_CAT = {
     "التصنيف": "分类",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "没有频道符合此筛选条件。试试去掉一个筛选条件或换个搜索词。",
     "إزاي تضيف التردد على الرسيفر": "如何在接收机上添加频率",
-    "أضف لقنواتي": "加入我的频道"
+    "أضف لقنواتي": "加入我的频道",
+    "بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث:": "KingOfSat 的频率数据每天更新（最后更新：",
+    ")، واللي اتغيّر بتلاقيه في": "），改动在",
+    ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": "。频道列表和数量仍来自原始快照。",
+    " (en.kingofsat.tv)، آخر تحديث للمصدر": "（en.kingofsat.tv），来源最后更新",
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "。频道调整播出时频率会变化，每条频率旁的日期是来源记录的最后一次改动，不是个人实测日期。"
   },
   hi: {
     "الرئيسية": "होम",
@@ -1491,7 +1526,12 @@ window.CF_CAT = {
     "التصنيف": "श्रेणी",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "इस फ़िल्टर से कोई चैनल नहीं मिला। कोई फ़िल्टर हटाएँ या खोज शब्द बदलें।",
     "إزاي تضيف التردد على الرسيفر": "रीसीवर पर फ़्रीक्वेंसी कैसे जोड़ें",
-    "أضف لقنواتي": "मेरे चैनल में जोड़ें"
+    "أضف لقنواتي": "मेरे चैनल में जोड़ें",
+    "بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث:": "KingOfSat का फ़्रीक्वेंसी डेटा रोज़ अपडेट होता है (आख़िरी अपडेट:",
+    ")، واللي اتغيّر بتلاقيه في": ")، और क्या बदला यह यहाँ है:",
+    ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": "। चैनल सूची और उसकी गिनती अभी भी मूल स्नैपशॉट से है।",
+    " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), स्रोत का आख़िरी अपडेट",
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "। चैनल प्रसारण बदलते हैं तो फ़्रीक्वेंसी बदलती हैं, और हर फ़्रीक्वेंसी पर तिथि स्रोत पर दर्ज आख़िरी बदलाव है, किसी निजी जाँच की तिथि नहीं।"
   },
   id: {
     "الرئيسية": "Beranda",
@@ -1677,7 +1717,12 @@ window.CF_CAT = {
     "التصنيف": "Kategori",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Tidak ada kanal yang cocok dengan filter ini. Coba hapus filter atau ubah kata pencarian.",
     "إزاي تضيف التردد على الرسيفر": "Cara menambah frekuensi di receiver",
-    "أضف لقنواتي": "Tambah ke kanal saya"
+    "أضف لقنواتي": "Tambah ke kanal saya",
+    "بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث:": "Data frekuensi dari KingOfSat diperbarui setiap hari (pembaruan terakhir:",
+    ")، واللي اتغيّر بتلاقيه في": "), dan apa yang berubah ada di",
+    ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". Daftar kanal dan jumlahnya masih dari cuplikan asli.",
+    " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), pembaruan sumber terakhir",
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Frekuensi berubah saat kanal menyesuaikan siaran, dan tanggal di setiap frekuensi adalah perubahan terakhir yang tercatat di sumber, bukan tanggal uji pribadi."
   },
   tr: {
     "الرئيسية": "Ana sayfa",
@@ -1863,7 +1908,12 @@ window.CF_CAT = {
     "التصنيف": "Kategori",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Bu filtreye uyan kanal yok. Bir filtreyi kaldırın veya arama kelimesini değiştirin.",
     "إزاي تضيف التردد على الرسيفر": "Frekansı uydu alıcısına nasıl eklersiniz",
-    "أضف لقنواتي": "Kanallarıma ekle"
+    "أضف لقنواتي": "Kanallarıma ekle",
+    "بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث:": "KingOfSat frekans verileri her gün güncellenir (son güncelleme:",
+    ")، واللي اتغيّر بتلاقيه في": "), değişiklikler şurada:",
+    ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". Kanal listesi ve sayısı hâlâ özgün anlık görüntüden.",
+    " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), son kaynak güncellemesi",
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Kanallar yayınını değiştirdiğinde frekanslar değişir; her frekanstaki tarih kaynakta kayıtlı son değişikliktir, kişisel test tarihi değildir."
   },
   ur: {
     "الرئيسية": "ہوم",
@@ -2049,7 +2099,12 @@ window.CF_CAT = {
     "التصنيف": "زمرہ",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "اس فلٹر سے کوئی چینل نہیں ملا۔ کوئی فلٹر ہٹائیں یا تلاش کا لفظ بدلیں۔",
     "إزاي تضيف التردد على الرسيفر": "ریسیور پر فریکوئنسی کیسے شامل کریں",
-    "أضف لقنواتي": "میرے چینلز میں شامل کریں"
+    "أضف لقنواتي": "میرے چینلز میں شامل کریں",
+    "بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث:": "KingOfSat کا فریکوئنسی ڈیٹا روزانہ اپ ڈیٹ ہوتا ہے (آخری اپ ڈیٹ:",
+    ")، واللي اتغيّر بتلاقيه في": "، اور کیا بدلا وہ یہاں ہے:",
+    ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". چینل فہرست اور اس کی گنتی ابھی بھی اصل اسنیپ شاٹ سے ہے۔",
+    " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv)، ماخذ کی آخری اپ ڈیٹ",
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". چینلز نشریات بدلتے ہیں تو فریکوئنسیاں بدلتی ہیں، اور ہر فریکوئنسی پر تاریخ ماخذ پر درج آخری تبدیلی ہے، کسی ذاتی جانچ کی تاریخ نہیں۔"
   }
 };
 window.CF_T = function(ar, lang){ var c = window.CF_CAT[(lang||'ar')]; return (c && c[ar]) || ar; };
