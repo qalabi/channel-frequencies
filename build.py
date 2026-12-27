@@ -332,7 +332,7 @@ def satellite_page(pos_key, pos, meta):
 """)
     body.append(FOOT.replace("{gen}", gen))
     body.append("<script>" + SITE_JS + "</script>"
-                + '<script src="cf-i18n.js?v=26"></script><script src="cf-lang.js?v=3" defer></script>'
+                + '<script src="cf-i18n.js?v=27"></script><script src="cf-lang.js?v=3" defer></script>'
                 + "\n</body>\n</html>\n")
     return "".join(body)
 
