@@ -377,14 +377,19 @@ def update_counts(page, position, channel_count, tp_count, open_count, hd_count)
     if n != 1:
         raise BuildError("could not update page title channel count")
     for label, value in (("تردد", tp_count), ("قناة", channel_count), ("مفتوحة", open_count), ("HD", hd_count)):
-        pattern = r'(<div\b[^>]*class\s*=\s*(["\'])[^"\']*\bkpi\b[^"\']*\2[^>]*>\s*<b>)\d+(</b>\s*<span>\s*' + re.escape(label) + r'\s*</span>)'
-        page, n = re.subn(pattern, lambda m: m.group(1) + str(value) + m.group(3), page, count=1, flags=re.I)
+        term_attr = ' data-cf-term="frequency-unit"' if label == "تردد" else ""
+        optional_term_attr = r'(?:\s+data-cf-term="frequency-unit")?' if label == "تردد" else ""
+        pattern = r'(<div\b[^>]*class\s*=\s*(["\'])[^"\']*\bkpi\b[^"\']*\2[^>]*>\s*<b>)\d+(</b>\s*)<span' + optional_term_attr + r'>\s*' + re.escape(label) + r'\s*</span>'
+        page, n = re.subn(pattern, lambda m: m.group(1) + str(value) + m.group(3) + '<span' + term_attr + '>' + label + '</span>', page, count=1, flags=re.I)
         if n != 1:
             raise BuildError("could not update %s KPI" % label)
     page, n = re.subn(r'(<span\b[^>]*\bid\s*=\s*(["\'])vcount\2[^>]*>\s*عرض\s*)\d+', lambda m: m.group(1) + str(channel_count), page, count=1, flags=re.I)
     if n != 1:
         raise BuildError("could not update #vcount")
-    page, n = re.subn(r'(<p\b[^>]*class="[^"]*\bpsub\b[^"]*"[^>]*>[\s\S]*?)(\d+)\s*تردد\s*·\s*(\d+)\s*قناة', lambda m: m.group(1) + str(tp_count) + " تردد · " + str(channel_count) + " قناة", page, count=1, flags=re.I)
+    summary_pattern = r'(<p\b[^>]*class="[^"]*\bpsub\b[^"]*"[^>]*>[\s\S]*?)(?:<span\b[^>]*class="[^"]*\bpsub-counts\b[^"]*"[^>]*>)?(\d+)\s*تردد\s*·\s*(\d+)\s*قناة(?:</span>)?'
+    def replace_summary(m):
+        return m.group(1) + '<span class="psub-counts" data-cf-format="frequency-channel-counts">' + str(tp_count) + ' تردد · ' + str(channel_count) + ' قناة</span>'
+    page, n = re.subn(summary_pattern, replace_summary, page, count=1, flags=re.I)
     if n != 1:
         raise BuildError("could not update page subtitle counts")
     page, n = re.subn(r'(<meta\b[^>]*name="description"[^>]*content="[^"]*?:\s*)\d+\s*تردد\s*و\s*\d+\s*قناة', lambda m: m.group(1) + str(tp_count) + " تردد و" + str(channel_count) + " قناة", page, count=1, flags=re.I)

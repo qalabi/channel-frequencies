@@ -523,7 +523,7 @@ window.CF_CAT = {
     "مسار القوائم في الرسيفر": "El camino de los menús en el receptor",
     "حاسبة الطبق": "Calculadora de antena",
     "ترددات القنوات الفضائية": "Frecuencias de canales por satélite",
-    "الكل": "Todo",
+    "الكل": "Todos",
     "مشفّرة": "Cifrado",
     "الجودة": "Calidad",
     "HD وأعلى": "HD y superior",
@@ -2882,4 +2882,65 @@ window.CF_FMT_APPLY = function(txt, lang){
     if (T[t] && T[t][k]) return T[t][k] + trail;
     return prev ? prev(txt, lang) : null;
   };
+})();
+
+/* Context-specific unit term. The source word is also the brand, so pages mark only ordinary-unit uses. */
+(function(){
+  var word = 'تردد';
+  var terms = {
+    en:'Frequencies', fr:'Fréquences', es:'Frecuencias', de:'Frequenzen', pt:'Frequências',
+    ru:'Частоты', zh:'频率', hi:'फ़्रीक्वेंसी', id:'Frekuensi', tr:'Frekans', ur:'فریکوئنسی'
+  };
+  Object.keys(terms).forEach(function(lang){
+    if (!window.CF_CAT[lang]) window.CF_CAT[lang] = {};
+    window.CF_CAT[lang][word] = terms[lang];
+  });
+  window.CF_TERM = function(key, lang){
+    return key === 'frequency-unit' ? window.CF_T(word, lang) : key;
+  };
+})();
+
+/* Count summaries used by the homepage and satellite pages. Keep number order and localize only the UI words. */
+(function(){
+  var locale = {
+    en:{freq:'frequencies',channel:'channels',and:'and',across:'across',sat:'satellites',updated:'site data updated: ',period:'.'},
+    fr:{freq:'fréquences',channel:'chaînes',and:'et',across:'sur',sat:'satellites',updated:'données mises à jour : ',period:'.'},
+    es:{freq:'frecuencias',channel:'canales',and:'y',across:'en',sat:'satélites',updated:'datos actualizados: ',period:'.'},
+    de:{freq:'Frequenzen',channel:'Sender',and:'und',across:'auf',sat:'Satelliten',updated:'Daten aktualisiert: ',period:'.'},
+    pt:{freq:'frequências',channel:'canais',and:'e',across:'em',sat:'satélites',updated:'dados atualizados: ',period:'.'},
+    ru:{freq:'частот',channel:'каналов',and:'и',across:'на',sat:'спутниках',updated:'данные обновлены: ',period:'.'},
+    zh:{freq:'个频率',channel:'个频道',and:'和',across:'',sat:'',updated:'数据更新于：',period:'。'},
+    hi:{freq:'फ़्रीक्वेंसी',channel:'चैनल',and:'और',across:'पर',sat:'उपग्रह',updated:'साइट डेटा अपडेट: ',period:'.'},
+    id:{freq:'frekuensi',channel:'kanal',and:'dan',across:'di',sat:'satelit',updated:'data situs diperbarui: ',period:'.'},
+    tr:{freq:'frekans',channel:'kanal',and:'ve',across:'uyduda',sat:'',updated:'site verileri güncellendi: ',period:'.'},
+    ur:{freq:'فریکوئنسی',channel:'چینل',and:'اور',across:'پر',sat:'سیاروں',updated:'سائٹ ڈیٹا اپ ڈیٹ: ',period:'.'}
+  };
+  var join = {en:'and',fr:'et',es:'y',de:'und',pt:'e',ru:'и',zh:'和',hi:'और',id:'dan',tr:'ve',ur:'اور'};
+  function names(raw, lang){
+    var lat = window.CF_SATLATIN || function(x){ return x; };
+    var parts = raw.replace(/\.$/, '').split(/[،,]\s*|\s+و/).map(function(x){ return lat(x.trim()); }).filter(Boolean);
+    if (parts.length < 2) return parts.join('');
+    if (lang === 'zh') return parts.slice(0,-1).join('、') + '和' + parts[parts.length-1];
+    return parts.slice(0,-1).join(', ') + ' ' + join[lang] + ' ' + parts[parts.length-1];
+  }
+  Object.keys(locale).forEach(function(lang){
+    var d = locale[lang];
+    var rules = [
+      [/^([\d,]+) تردد · ([\d,]+) قناة$/, function(m){ return m[1] + ' ' + d.freq + ' · ' + m[2] + ' ' + d.channel; }],
+      [/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' ' + d.channel + ' · ' + m[2] + ' ' + d.freq; }],
+      [/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/, function(m){
+        var list = names(m[4], lang);
+        if (lang === 'zh') return '覆盖 ' + m[3] + ' 颗卫星，含 ' + m[1] + ' 个频率和 ' + m[2] + ' 个频道：' + list + d.period;
+        if (lang === 'tr') return m[3] + ' uyduda ' + m[1] + ' ' + d.freq + ' ' + d.and + ' ' + m[2] + ' ' + d.channel + ': ' + list + d.period;
+        if (lang === 'ur') return m[3] + ' ' + d.sat + ' ' + m[1] + ' ' + d.freq + ' ' + d.and + ' ' + m[2] + ' ' + d.channel + ': ' + list + d.period;
+        if (lang === 'hi') return m[1] + ' ' + d.freq + ' ' + d.and + ' ' + m[2] + ' ' + d.channel + ', ' + m[3] + ' ' + d.sat + ' ' + d.across + ': ' + list + d.period;
+        return m[1] + ' ' + d.freq + ' ' + d.and + ' ' + m[2] + ' ' + d.channel + ' ' + d.across + ' ' + m[3] + ' ' + d.sat + ': ' + list + d.period;
+      }],
+      [/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){
+        var date = window.CF_DATESWAP ? window.CF_DATESWAP(m[3], lang) : m[3];
+        return m[1] + ' ' + d.channel + ' · ' + m[2] + ' ' + d.freq + ' · ' + d.updated + date;
+      }]
+    ];
+    window.CF_FMT[lang] = (window.CF_FMT[lang] || []).concat(rules);
+  });
 })();

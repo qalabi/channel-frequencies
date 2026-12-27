@@ -86,6 +86,12 @@ class PagegenTests(unittest.TestCase):
                     new_list = re.search(r'<ul\b[^>]*\bclass="[^"]*\bchans\b[^"]*"[^>]*>[\s\S]*?</ul>', new_article)
                     self.assertEqual(old_list.group(0), new_list.group(0), (key, tp["f"], tp["pol"]))
 
+    def test_frequency_metric_and_count_summary_are_catalog_marked(self):
+        for key in pagegen.PAGES:
+            page = self.outputs[key + ".html"]
+            self.assertIn('<span data-cf-term="frequency-unit">تردد</span>', page, key)
+            self.assertRegex(page, r'<span class="psub-counts" data-cf-format="frequency-channel-counts">\d+ تردد · \d+ قناة</span>', key)
+
     def test_count_validator_reports_source_tiles_kpi_and_vcount(self):
         position = next(p for p in DATA["positions"] if p["key"] == "badr-26e")
         expected = sum(len(tp.get("ch", [])) for tp in position["transponders"])

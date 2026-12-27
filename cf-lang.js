@@ -28,8 +28,23 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = window.CF_RTL(lang) ? 'rtl' : 'ltr';
   }
+  function isBrand(el){
+    try { return !!(el && el.closest && el.closest('a.brand, .brand')); } catch(e) { return false; }
+  }
+  function applyMarkedTerms(){
+    if (!window.CF_TERM) return;
+    var els = document.querySelectorAll('[data-cf-term]');
+    for (var i=0;i<els.length;i++){
+      var el = els[i];
+      if (isBrand(el)) continue;
+      if (!el.__cfTermKey) el.__cfTermKey = el.getAttribute('data-cf-term');
+      var v = window.CF_TERM(el.__cfTermKey, lang);
+      if (typeof v === 'string' && el.textContent !== v) el.textContent = v;
+    }
+  }
+  /* OPTION is intentionally included: translate its visible text, never its value. */
   var store = new Map();
-  var SKIP = {SCRIPT:1,STYLE:1,NOSCRIPT:1,TEMPLATE:1,OPTION:1};
+  var SKIP = {SCRIPT:1,STYLE:1,NOSCRIPT:1,TEMPLATE:1};
   /* جُمل الواجهة اللي متقطّعة على <b> أو <i> جوّه نفس العنصر: بنطابق الجملة كلها
      مرة واحدة ونحطّ الترجمة، عشان القواعد تفضل سليمة. اللينكات ما بتتلمسش. */
   var INLINE = {B:1, STRONG:1, I:1, EM:1};
@@ -54,9 +69,12 @@
     setDir();
     if (lang === 'ar') return;
     joinInline();
+    applyMarkedTerms();
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
       var p = n.parentNode && n.parentNode.nodeName;
       if (SKIP[p]) return NodeFilter.FILTER_REJECT;
+      if (isBrand(n.parentNode)) return NodeFilter.FILTER_REJECT;
+      if (n.parentNode && n.parentNode.closest && n.parentNode.closest('[data-cf-term]')) return NodeFilter.FILTER_REJECT;
       return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
     }});
     while (w.nextNode()){
@@ -75,6 +93,7 @@
       var els = document.querySelectorAll('[' + a + ']');
       for (var i=0;i<els.length;i++){
         var el = els[i];
+        if (isBrand(el)) continue;
         if (!el.__cf) el.__cf = {};
         if (!(a in el.__cf)) el.__cf[a] = el.getAttribute(a);
         var o = el.__cf[a];
