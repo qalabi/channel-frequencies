@@ -32,7 +32,8 @@
       var o = store.get(n);
       var k = o.replace(/\s+/g,' ').trim();
       if (!k) continue;
-      var v = window.CF_T(k, lang);
+      var v = window.CF_FMT_APPLY ? window.CF_FMT_APPLY(k, lang) : null;
+      if (!v) v = window.CF_T(k, lang);
       if (v === k) { if (n.nodeValue !== o) n.nodeValue = o; continue; }
       var lead = o.match(/^\s*/)[0], trail = o.match(/\s*$/)[0];
       n.nodeValue = lead + v + trail;

@@ -350,3 +350,27 @@ window.CF_CAT = {
 window.CF_T = function(ar, lang){ var c = window.CF_CAT[(lang||'ar')]; return (c && c[ar]) || ar; };
 /* اتجاه اللغة */
 window.CF_RTL = function(lang){ return lang === 'ar' || lang === 'ur'; };
+
+/* قوالب الأرقام: الجمل اللي بتتحسب من البيانات (عدد قنوات/ترددات/مفتوحة)
+   ما ينفعش تبقى مفاتيح كتالوج، فبتتحوّل هنا بقواعد بسيطة والأرقام تفضل زي ما هي. */
+window.CF_FMT = {
+  en: [
+    [/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' channels · ' + m[2] + ' frequencies'; }],
+    [/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' FTA · ' + m[2] + ' HD'; }],
+    [/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/, function(m){ return m[1] + ' frequencies and ' + m[2] + ' channels across ' + m[3] + ' satellites: ' + m[4]; }],
+    [/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' channels · ' + m[2] + ' frequencies · site data updated: ' + m[3]; }]
+  ],
+  fr: [
+    [/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' chaînes · ' + m[2] + ' fréquences'; }],
+    [/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' en clair · ' + m[2] + ' HD'; }],
+    [/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/, function(m){ return m[1] + ' fréquences et ' + m[2] + ' chaînes sur ' + m[3] + ' satellites : ' + m[4]; }],
+    [/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' chaînes · ' + m[2] + ' fréquences · données mises à jour : ' + m[3]; }]
+  ]
+};
+/* يرجّع الترجمة الجاهزة أو null لو مفيش قاعدة مطابقة. */
+window.CF_FMT_APPLY = function(txt, lang){
+  var rules = window.CF_FMT[lang];
+  if (!rules) return null;
+  for (var i=0;i<rules.length;i++){ var m = txt.match(rules[i][0]); if (m) return rules[i][1](m); }
+  return null;
+};
