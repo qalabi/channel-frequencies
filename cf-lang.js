@@ -1,7 +1,6 @@
 /* نطاق / Nitaq — language layer reads the locale path or legacy ?lang query,
    translates interface text from the catalog, and adds the language switcher. */
 (function(){
-  var KEY = 'cf:lang';
   var NAMES = {ar:'العربية',en:'English',fr:'Français',es:'Español',de:'Deutsch',pt:'Português',ru:'Русский',zh:'中文',hi:'हिन्दी',id:'Bahasa Indonesia',tr:'Türkçe',ur:'اردو'};
   var ROUTE_SLUGS = {
     'index.html':'', 'nilesat-7w.html':'nilesat-7w', 'eutelsat-8w.html':'eutelsat-8w',
@@ -54,10 +53,7 @@
   }
   var q = null;
   try { q = new URLSearchParams(location.search).get('lang'); } catch(e) {}
-  var stored = null;
-  try { stored = localStorage.getItem(KEY); } catch(e) {}
   var validQ = validLang(q) ? q : null;
-  var validStored = validLang(stored) ? stored : null;
   var route = routeAtPath(location.pathname);
   var rootPage = pageAtRootPath(location.pathname);
   function goToRoute(page, routeLang){
@@ -72,11 +68,9 @@
   }
   if (route && validQ && validQ !== route.lang) { goToRoute(route.page, validQ); return; }
   if (rootPage && validQ && goToRoute(rootPage, validQ)) return;
-  if (rootPage && !validQ && validStored && validStored !== 'ar' && goToRoute(rootPage, validStored)) return;
   if (route && validQ === route.lang) cleanLangQuery();
-  var lang = route ? route.lang : (validQ || validStored || 'ar');
+  var lang = route ? route.lang : (validQ || 'ar');
   if (!validLang(lang)) lang = 'ar';
-  if (route || validQ) { try { localStorage.setItem(KEY, lang); } catch(e) {} }
   window.CF_LANG = lang;
   /* Main pages use clean locale routes; channel-detail pages keep ?lang=xx. */
   try {

@@ -26,7 +26,14 @@
       b[4].textContent = num(stats.hd);
     }
     var lede = document.querySelector('.hero .lede');
-    if (lede) lede.textContent = num(stats.tp) + ' تردد و' + num(stats.ch) + ' قناة على ' + num(stats.sats) + ' أقمار: نايل سات، بدر، هوت بيرد، تركسات ويوتلسات 8.';
+    if (lede) {
+      var summaryLang = window.CF_LANG || (document.documentElement && document.documentElement.lang) || 'ar';
+      var summary = num(stats.tp) + ' تردد و' + num(stats.ch) + ' قناة على ' + num(stats.sats) + ' أقمار: نايل سات، بدر، هوت بيرد، تركسات ويوتلسات 8.';
+      if (summaryLang !== 'ar' && window.CF_FMT_APPLY) {
+        try { summary = window.CF_FMT_APPLY(summary, summaryLang) || summary; } catch (e) {}
+      }
+      lede.textContent = summary;
+    }
     setText('why-ch', num(stats.ch));
     setText('why-tp', num(stats.tp));
     setText('why-date', stats.date || '—');

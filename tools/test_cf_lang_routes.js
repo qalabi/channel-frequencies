@@ -73,6 +73,12 @@ function load(path, search = '', stored = null, options = {}) {
   assert.strictEqual(page.redirected, '/channel-frequencies/fr/');
 }
 {
+  const page = load('/', '', 'fr');
+  assert.strictEqual(page.redirected, null, 'a stored locale must not auto-redirect the Arabic root');
+  assert.strictEqual(page.window.CF_LANG, 'ar', 'the root stays Arabic until the visitor selects a locale');
+  assert.strictEqual(page.local.value, 'fr', 'the obsolete stored value is ignored without being overwritten');
+}
+{
   const page = load('/hotbird-13e.html', '?lang=de');
   assert.strictEqual(page.redirected, '/channel-frequencies/de/hotbird-13e/');
 }
@@ -81,7 +87,7 @@ function load(path, search = '', stored = null, options = {}) {
   assert.strictEqual(page.redirected, null);
   assert.strictEqual(page.window.CF_LANG, 'fr');
   assert.strictEqual(page.canonical.value, base + 'fr/');
-  assert.strictEqual(page.local.value, 'fr');
+  assert.strictEqual(page.local.value, null);
 }
 {
   const page = load('/channels/al-mayadeen.html', '?lang=fr');
