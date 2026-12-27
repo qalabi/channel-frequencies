@@ -383,6 +383,7 @@ window.CF_FMT_APPLY = function(txt, lang){
   function lat(s){
     for (var i=0;i<N.length;i++) s = s.split(N[i][0]).join(N[i][1]);
     return s.replace(/(\d+(?:\.\d+)?)°\s*غرب/g,'$1°W').replace(/(\d+(?:\.\d+)?)°\s*شرق/g,'$1°E')
+            .replace(/°\s*غرب/g,'°W').replace(/°\s*شرق/g,'°E')
             .replace(/(\d+(?:\.\d+)?)°\s*شمال/g,'$1°N').replace(/(\d+(?:\.\d+)?)°\s*جنوب/g,'$1°S');
   }
   window.CF_SATLATIN = lat;
@@ -391,6 +392,7 @@ window.CF_FMT_APPLY = function(txt, lang){
   window.CF_FMT_APPLY = function(txt, lang){
     if (lang === 'ar') return null;
     if (/^(نايل سات|هوت بيرد|يوتلسات 8|تركسات|بدر)\s+[\d.]+°\s*(شرق|غرب)$/.test(txt)) return lat(txt);
+    if (/^(نايل سات|هوت بيرد|يوتلسات 8|تركسات|بدر)°\s*(شرق|غرب)$/.test(txt)) return lat(txt);
     var sum = txt.match(/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/);
     if (sum){
       var names = sum[4].replace(/\.$/,'').split(/[،]\s*|\s+و/).filter(function(x){return x.trim();}).map(function(x){return lat(x.trim());});
