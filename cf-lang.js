@@ -106,10 +106,20 @@
   function isBrand(el){
     try { return !!(el && el.closest && el.closest('a.brand, .brand')); } catch(e) { return false; }
   }
+  var activeObserver = null;
   function applyBrand(){
     var brand = lang === 'ar' ? 'نطاق' : 'Nitaq';
     var labels = document.querySelectorAll('.brand .brand-name');
-    for (var i=0;i<labels.length;i++) labels[i].textContent = brand;
+    var changed = false;
+    for (var i=0;i<labels.length;i++) if (labels[i].textContent !== brand) { changed = true; break; }
+    if (!changed) return;
+    var shouldObserve = !!activeObserver;
+    if (shouldObserve) activeObserver.disconnect();
+    try {
+      for (var j=0;j<labels.length;j++) if (labels[j].textContent !== brand) labels[j].textContent = brand;
+    } finally {
+      if (shouldObserve && activeObserver) activeObserver.observe(document.body, {childList:true, subtree:true});
+    }
   }
   function applyMarkedTerms(){
     if (!window.CF_TERM) return;
@@ -244,8 +254,20 @@
     apply();
     [700,1800,3200].forEach(function(t){ setTimeout(apply, t); });
     if (window.MutationObserver){
-      var mo = new MutationObserver(function(){ apply(); });
-      mo.observe(document.body, {childList:true, subtree:true});
+      var observerPasses = 0;
+      var resetPassesTimer = null;
+      activeObserver = new MutationObserver(function(){
+        if (observerPasses >= 20){
+          activeObserver.disconnect();
+          activeObserver = null;
+          return;
+        }
+        observerPasses++;
+        apply();
+        if (resetPassesTimer) clearTimeout(resetPassesTimer);
+        resetPassesTimer = setTimeout(function(){ observerPasses = 0; resetPassesTimer = null; }, 1000);
+      });
+      activeObserver.observe(document.body, {childList:true, subtree:true});
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

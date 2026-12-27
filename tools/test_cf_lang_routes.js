@@ -14,6 +14,12 @@ function load(path, search = '', stored = null, options = {}) {
   const ogLocale = { value: '', setAttribute(name, value) { if (name === 'content') this.value = value; } };
   const ogSiteName = { value: '', setAttribute(name, value) { if (name === 'content') this.value = value; } };
   const appTitle = { value: '', setAttribute(name, value) { if (name === 'content') this.value = value; } };
+  const observerStats = {instance: null, observes: 0, disconnects: 0};
+  class TestMutationObserver {
+    constructor(callback) { this.callback = callback; this.active = false; observerStats.instance = this; }
+    observe() { this.active = true; observerStats.observes++; }
+    disconnect() { this.active = false; observerStats.disconnects++; }
+  }
   const document = {
     readyState: 'loading',
     baseURI: options.baseURI || base,
@@ -50,14 +56,16 @@ function load(path, search = '', stored = null, options = {}) {
   };
   const context = {
     window, document, location, URL, URLSearchParams,
+    MutationObserver: options.withObserver ? TestMutationObserver : undefined,
     localStorage: { getItem() { return local.value; }, setItem(_k, value) { local.value = value; } },
     history: { replaceState(_a, _b, url) { location.href = new URL(url, location.href).href; location.pathname = new URL(url, location.href).pathname; location.search = new URL(url, location.href).search; } },
     setTimeout() {},
     NodeFilter: { SHOW_TEXT: 4, FILTER_REJECT: 2, FILTER_ACCEPT: 1 },
   };
+  if (options.withObserver) window.MutationObserver = TestMutationObserver;
   vm.runInNewContext(code, context, { filename: 'cf-lang.js' });
   if (options.boot && document.domReady) document.domReady();
-  return {window, location, redirected, canonical, local, ogSiteName, appTitle};
+  return {window, location, redirected, canonical, local, ogSiteName, appTitle, observerStats};
 }
 
 {
@@ -97,8 +105,13 @@ function load(path, search = '', stored = null, options = {}) {
     anchor('https://qalabi.github.io/channel-frequencies/dish.html'),
     anchor('https://example.com/receiver'),
   ];
-  const brandLabel = {textContent: 'نطاق'};
-  const page = load('/fr/', '', null, {boot: true, anchors: links, brandLabels: [brandLabel]});
+  let brandText = 'نطاق';
+  const brandLabel = {
+    writes: 0,
+    get textContent() { return brandText; },
+    set textContent(value) { this.writes++; brandText = value; },
+  };
+  const page = load('/fr/', '', null, {boot: true, anchors: links, brandLabels: [brandLabel], withObserver: true});
   assert.strictEqual(links[0].getAttribute('href'), '/channel-frequencies/fr/nilesat-7w/');
   assert.strictEqual(links[1].getAttribute('href'), '/channel-frequencies/channels/al-mayadeen.html?lang=fr');
   assert.strictEqual(links[2].getAttribute('href'), '/channel-frequencies/fr/#faq');
@@ -107,6 +120,19 @@ function load(path, search = '', stored = null, options = {}) {
   assert.strictEqual(brandLabel.textContent, 'Nitaq');
   assert.strictEqual(page.ogSiteName.value, 'Nitaq');
   assert.strictEqual(page.appTitle.value, 'Nitaq');
+  assert.strictEqual(brandLabel.writes, 1, 'initial brand update writes once');
+  page.observerStats.instance.callback();
+  assert.strictEqual(brandLabel.writes, 1, 'a repeated observer pass does not rewrite the same brand');
+  brandText = 'wrong label';
+  page.observerStats.instance.callback();
+  assert.strictEqual(brandLabel.textContent, 'Nitaq');
+  assert.strictEqual(page.observerStats.disconnects, 1, 'brand changes disconnect the observer');
+  assert.strictEqual(page.observerStats.observes, 2, 'observer resumes after the brand update');
+  assert.strictEqual(brandLabel.writes, 2);
+  for (let i = 0; i < 18; i++) page.observerStats.instance.callback();
+  assert.strictEqual(page.observerStats.instance.active, true, 'observer allows up to 20 passes');
+  page.observerStats.instance.callback();
+  assert.strictEqual(page.observerStats.instance.active, false, 'observer disconnects after the 20-pass limit');
 }
 
 console.log('locale path, query redirect, canonical, channel-query, and link routing checks passed');
