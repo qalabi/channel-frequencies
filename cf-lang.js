@@ -18,9 +18,30 @@
   }
   var store = new Map();
   var SKIP = {SCRIPT:1,STYLE:1,NOSCRIPT:1,TEMPLATE:1,OPTION:1};
+  /* جُمل الواجهة اللي متقطّعة على <b> أو <i> جوّه نفس العنصر: بنطابق الجملة كلها
+     مرة واحدة ونحطّ الترجمة، عشان القواعد تفضل سليمة. اللينكات ما بتتلمسش. */
+  var INLINE = {B:1, STRONG:1, I:1, EM:1};
+  function joinInline(){
+    var els = document.querySelectorAll('li, p, h1, h2, h3, .lede, .sub');
+    for (var i=0;i<els.length;i++){
+      var el = els[i];
+      if (el.__cfj) continue;
+      if (el.querySelector('a, input, select, button')) continue;
+      var kids = el.children, ok = true;
+      for (var j=0;j<kids.length;j++) if (!INLINE[kids[j].tagName]) { ok = false; break; }
+      if (!ok) continue;
+      var key = (el.textContent||'').replace(/\s+/g,' ').trim();
+      if (!key) continue;
+      var v = window.CF_FMT_APPLY ? window.CF_FMT_APPLY(key, lang) : null;
+      if (!v) v = window.CF_T(key, lang);
+      if (v && v !== key){ el.textContent = v; }
+      el.__cfj = 1;
+    }
+  }
   function apply(){
     setDir();
     if (lang === 'ar') return;
+    joinInline();
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
       var p = n.parentNode && n.parentNode.nodeName;
       if (SKIP[p]) return NodeFilter.FILTER_REJECT;

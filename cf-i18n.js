@@ -193,7 +193,12 @@ window.CF_CAT = {
     ")، واللي اتغيّر بتلاقيه في": "), and what changed is in",
     ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". The channel list itself and its count are still from the original page snapshot.",
     " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), last source update",
-    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Frequencies change when broadcasters adjust their transmission, and the date shown for each frequency is the last change recorded at the source, not the date of a personal test."
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Frequencies change when broadcasters adjust their transmission, and the date shown for each frequency is the last change recorded at the source, not the date of a personal test.",
+    "افتح قائمة التركيب / Installation في الرسيفر، واختار القمر اللي عايزه (مثلًا نايل سات).": "Open the Installation menu on your receiver and choose the satellite you want (for example Nilesat).",
+    "اضغط إضافة تردد / Add TP.": "Press Add TP.",
+    "اكتب التردد بالكامل: الرقم (زي 11727)، والاستقطاب (H أفقي أو V رأسي)، ومعدل الترميز (30000).": "Enter the frequency in full: the number (e.g. 11727), the polarization (H horizontal or V vertical), and the symbol rate (30000).",
+    "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "The transmission standard comes from the frequency itself, not the receiver: if the frequency says DVB-S2 8PSK choose DVB-S2 and 8PSK, and if it says DVB-S QPSK choose DVB-S and QPSK. A wrong choice means the scan finds no channels on that frequency.",
+    "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Press Scan, and when it finishes you will find the channels of this frequency in the channel list."
   },
   fr: {
     "الرئيسية": "Accueil",
@@ -384,7 +389,12 @@ window.CF_CAT = {
     ")، واللي اتغيّر بتلاقيه في": "), et les changements sont dans",
     ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". La liste des chaînes et son total proviennent encore de l'instantané d'origine.",
     " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), dernière mise à jour de la source",
-    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Les fréquences changent quand les chaînes modifient leur diffusion, et la date indiquée pour chaque fréquence est la dernière modification enregistrée à la source, pas la date d'un test personnel."
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Les fréquences changent quand les chaînes modifient leur diffusion, et la date indiquée pour chaque fréquence est la dernière modification enregistrée à la source, pas la date d'un test personnel.",
+    "افتح قائمة التركيب / Installation في الرسيفر، واختار القمر اللي عايزه (مثلًا نايل سات).": "Ouvrez le menu Installation du décodeur et choisissez le satellite voulu (par exemple Nilesat).",
+    "اضغط إضافة تردد / Add TP.": "Appuyez sur Add TP.",
+    "اكتب التردد بالكامل: الرقم (زي 11727)، والاستقطاب (H أفقي أو V رأسي)، ومعدل الترميز (30000).": "Saisissez la fréquence en entier : le nombre (par ex. 11727), la polarisation (H horizontale ou V verticale) et le débit symbole (30000).",
+    "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "Le standard de diffusion dépend de la fréquence, pas du décodeur : si la fréquence indique DVB-S2 8PSK, choisissez DVB-S2 et 8PSK ; si elle indique DVB-S QPSK, choisissez DVB-S et QPSK. Un mauvais choix fait que la recherche ne trouve aucune chaîne sur cette fréquence.",
+    "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Appuyez sur Scan ; à la fin, les chaînes de cette fréquence apparaîtront dans la liste des chaînes."
   },
   es: {
     "الرئيسية": "Inicio",
@@ -576,7 +586,12 @@ window.CF_CAT = {
     ")، واللي اتغيّر بتلاقيه في": "), y lo que cambió está en",
     ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". La lista de canales y su total siguen siendo de la captura original.",
     " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), última actualización de la fuente",
-    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Las frecuencias cambian cuando los canales ajustan su emisión, y la fecha de cada frecuencia es el último cambio registrado en la fuente, no la fecha de una prueba personal."
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Las frecuencias cambian cuando los canales ajustan su emisión, y la fecha de cada frecuencia es el último cambio registrado en la fuente, no la fecha de una prueba personal.",
+    "افتح قائمة التركيب / Installation في الرسيفر، واختار القمر اللي عايزه (مثلًا نايل سات).": "Abre el menú Installation del receptor y elige el satélite que quieras (por ejemplo Nilesat).",
+    "اضغط إضافة تردد / Add TP.": "Pulsa Add TP.",
+    "اكتب التردد بالكامل: الرقم (زي 11727)، والاستقطاب (H أفقي أو V رأسي)، ومعدل الترميز (30000).": "Escribe la frecuencia completa: el número (por ejemplo 11727), la polarización (H horizontal o V vertical) y la tasa de símbolos (30000).",
+    "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "El estándar de emisión lo marca la frecuencia, no el receptor: si la frecuencia dice DVB-S2 8PSK elige DVB-S2 y 8PSK, y si dice DVB-S QPSK elige DVB-S y QPSK. Una elección equivocada hace que la búsqueda no encuentre canales en esa frecuencia.",
+    "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Pulsa Scan y, al terminar, encontrarás los canales de esta frecuencia en la lista de canales."
   },
   de: {
     "الرئيسية": "Startseite",
@@ -767,7 +782,12 @@ window.CF_CAT = {
     ")، واللي اتغيّر بتلاقيه في": "), und Änderungen findest du in",
     ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". Die Senderliste und ihre Anzahl stammen noch aus der ursprünglichen Momentaufnahme.",
     " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), letzte Quellaktualisierung",
-    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Frequenzen ändern sich, wenn Sender ihre Ausstrahlung anpassen, und das Datum an jeder Frequenz ist die zuletzt an der Quelle erfasste Änderung, nicht das Datum eines eigenen Tests."
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Frequenzen ändern sich, wenn Sender ihre Ausstrahlung anpassen, und das Datum an jeder Frequenz ist die zuletzt an der Quelle erfasste Änderung, nicht das Datum eines eigenen Tests.",
+    "افتح قائمة التركيب / Installation في الرسيفر، واختار القمر اللي عايزه (مثلًا نايل سات).": "Öffne im Receiver das Menü Installation und wähle den gewünschten Satelliten (zum Beispiel Nilesat).",
+    "اضغط إضافة تردد / Add TP.": "Drücke Add TP.",
+    "اكتب التردد بالكامل: الرقم (زي 11727)، والاستقطاب (H أفقي أو V رأسي)، ومعدل الترميز (30000).": "Gib die Frequenz vollständig ein: die Zahl (z. B. 11727), die Polarisation (H horizontal oder V vertikal) und die Symbolrate (30000).",
+    "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "Der Übertragungsstandard ergibt sich aus der Frequenz, nicht aus dem Receiver: Steht bei der Frequenz DVB-S2 8PSK, wähle DVB-S2 und 8PSK; steht dort DVB-S QPSK, wähle DVB-S und QPSK. Eine falsche Wahl führt dazu, dass der Suchlauf auf dieser Frequenz keine Sender findet.",
+    "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Drücke Scan; danach findest du die Sender dieser Frequenz in der Senderliste."
   },
   pt: {
     "الرئيسية": "Início",
@@ -958,7 +978,12 @@ window.CF_CAT = {
     ")، واللي اتغيّر بتلاقيه في": "), e o que mudou está em",
     ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". A lista de canais e o total ainda vêm da captura original.",
     " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), última atualização da fonte",
-    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". As frequências mudam quando os canais ajustam a emissão, e a data de cada frequência é a última alteração registada na fonte, não a data de um teste pessoal."
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". As frequências mudam quando os canais ajustam a emissão, e a data de cada frequência é a última alteração registada na fonte, não a data de um teste pessoal.",
+    "افتح قائمة التركيب / Installation في الرسيفر، واختار القمر اللي عايزه (مثلًا نايل سات).": "Abre o menu Installation no recetor e escolhe o satélite que queres (por exemplo Nilesat).",
+    "اضغط إضافة تردد / Add TP.": "Carrega em Add TP.",
+    "اكتب التردد بالكامل: الرقم (زي 11727)، والاستقطاب (H أفقي أو V رأسي)، ومعدل الترميز (30000).": "Escreve a frequência completa: o número (por exemplo 11727), a polarização (H horizontal ou V vertical) e a taxa de símbolos (30000).",
+    "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "O padrão de transmissão vem da frequência, não do recetor: se a frequência diz DVB-S2 8PSK escolhe DVB-S2 e 8PSK, e se diz DVB-S QPSK escolhe DVB-S e QPSK. Uma escolha errada faz com que a pesquisa não encontre canais nessa frequência.",
+    "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Carrega em Scan e, quando terminar, encontras os canais desta frequência na lista de canais."
   },
   ru: {
     "الرئيسية": "Главная",
@@ -1149,7 +1174,12 @@ window.CF_CAT = {
     ")، واللي اتغيّر بتلاقيه في": "), а изменения — в разделе",
     ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". Сам список каналов и их количество — из исходного снимка.",
     " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), последнее обновление источника",
-    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Частоты меняются, когда каналы меняют вещание, а дата у каждой частоты — последнее изменение у источника, а не дата личной проверки."
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Частоты меняются, когда каналы меняют вещание, а дата у каждой частоты — последнее изменение у источника, а не дата личной проверки.",
+    "افتح قائمة التركيب / Installation في الرسيفر، واختار القمر اللي عايزه (مثلًا نايل سات).": "Откройте в ресивере меню Installation и выберите нужный спутник (например Nilesat).",
+    "اضغط إضافة تردد / Add TP.": "Нажмите Add TP.",
+    "اكتب التردد بالكامل: الرقم (زي 11727)، والاستقطاب (H أفقي أو V رأسي)، ومعدل الترميز (30000).": "Введите частоту полностью: число (например 11727), поляризацию (H горизонтальная или V вертикальная) и символьную скорость (30000).",
+    "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "Стандарт передачи определяется самой частотой, а не ресивером: если у частоты указано DVB-S2 8PSK, выберите DVB-S2 и 8PSK; если DVB-S QPSK — выберите DVB-S и QPSK. При неверном выборе поиск не найдёт каналы на этой частоте.",
+    "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Нажмите Scan, и после завершения каналы этой частоты появятся в списке каналов."
   },
   zh: {
     "الرئيسية": "首页",
@@ -1340,7 +1370,12 @@ window.CF_CAT = {
     ")، واللي اتغيّر بتلاقيه في": "），改动在",
     ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": "。频道列表和数量仍来自原始快照。",
     " (en.kingofsat.tv)، آخر تحديث للمصدر": "（en.kingofsat.tv），来源最后更新",
-    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "。频道调整播出时频率会变化，每条频率旁的日期是来源记录的最后一次改动，不是个人实测日期。"
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "。频道调整播出时频率会变化，每条频率旁的日期是来源记录的最后一次改动，不是个人实测日期。",
+    "افتح قائمة التركيب / Installation في الرسيفر، واختار القمر اللي عايزه (مثلًا نايل سات).": "在接收机上打开 Installation 菜单，选择你要的卫星（例如 Nilesat）。",
+    "اضغط إضافة تردد / Add TP.": "按 Add TP。",
+    "اكتب التردد بالكامل: الرقم (زي 11727)، والاستقطاب (H أفقي أو V رأسي)، ومعدل الترميز (30000).": "完整输入频率：数字（例如 11727）、极化（H 水平或 V 垂直）和符号率（30000）。",
+    "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "传输标准由频率本身决定，不是接收机：频率写 DVB-S2 8PSK 就选 DVB-S2 和 8PSK，写 DVB-S QPSK 就选 DVB-S 和 QPSK。选错的话，搜索在该频率上找不到频道。",
+    "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "按 Scan，完成后就能在频道列表里找到该频率的频道。"
   },
   hi: {
     "الرئيسية": "होम",
@@ -1531,7 +1566,12 @@ window.CF_CAT = {
     ")، واللي اتغيّر بتلاقيه في": ")، और क्या बदला यह यहाँ है:",
     ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": "। चैनल सूची और उसकी गिनती अभी भी मूल स्नैपशॉट से है।",
     " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), स्रोत का आख़िरी अपडेट",
-    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "। चैनल प्रसारण बदलते हैं तो फ़्रीक्वेंसी बदलती हैं, और हर फ़्रीक्वेंसी पर तिथि स्रोत पर दर्ज आख़िरी बदलाव है, किसी निजी जाँच की तिथि नहीं।"
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "। चैनल प्रसारण बदलते हैं तो फ़्रीक्वेंसी बदलती हैं, और हर फ़्रीक्वेंसी पर तिथि स्रोत पर दर्ज आख़िरी बदलाव है, किसी निजी जाँच की तिथि नहीं।",
+    "افتح قائمة التركيب / Installation في الرسيفر، واختار القمر اللي عايزه (مثلًا نايل سات).": "रिसीवर में Installation मेन्यू खोलें और मनचाहा सैटेलाइट चुनें (जैसे Nilesat)।",
+    "اضغط إضافة تردد / Add TP.": "Add TP दबाएँ।",
+    "اكتب التردد بالكامل: الرقم (زي 11727)، والاستقطاب (H أفقي أو V رأسي)، ومعدل الترميز (30000).": "फ़्रीक्वेंसी पूरी लिखें: नंबर (जैसे 11727), पोलराइज़ेशन (H हॉरिज़ॉन्टल या V वर्टिकल) और सिंबल रेट (30000)।",
+    "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "प्रसारण मानक फ़्रीक्वेंसी से तय होता है, रिसीवर से नहीं: अगर फ़्रीक्वेंसी पर DVB-S2 8PSK लिखा है तो DVB-S2 और 8PSK चुनें, और अगर DVB-S QPSK लिखा है तो DVB-S और QPSK चुनें। ग़लत चुनाव से उस फ़्रीक्वेंसी पर स्कैन में कोई चैनल नहीं मिलेगा।",
+    "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Scan दबाएँ, और पूरा होने पर इस फ़्रीक्वेंसी के चैनल चैनल सूची में मिलेंगे।"
   },
   id: {
     "الرئيسية": "Beranda",
@@ -1722,7 +1762,12 @@ window.CF_CAT = {
     ")، واللي اتغيّر بتلاقيه في": "), dan apa yang berubah ada di",
     ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". Daftar kanal dan jumlahnya masih dari cuplikan asli.",
     " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), pembaruan sumber terakhir",
-    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Frekuensi berubah saat kanal menyesuaikan siaran, dan tanggal di setiap frekuensi adalah perubahan terakhir yang tercatat di sumber, bukan tanggal uji pribadi."
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Frekuensi berubah saat kanal menyesuaikan siaran, dan tanggal di setiap frekuensi adalah perubahan terakhir yang tercatat di sumber, bukan tanggal uji pribadi.",
+    "افتح قائمة التركيب / Installation في الرسيفر، واختار القمر اللي عايزه (مثلًا نايل سات).": "Buka menu Installation di receiver dan pilih satelit yang diinginkan (misalnya Nilesat).",
+    "اضغط إضافة تردد / Add TP.": "Tekan Add TP.",
+    "اكتب التردد بالكامل: الرقم (زي 11727)، والاستقطاب (H أفقي أو V رأسي)، ومعدل الترميز (30000).": "Masukkan frekuensi lengkap: angkanya (misalnya 11727), polarisasi (H horizontal atau V vertikal), dan laju simbol (30000).",
+    "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "Standar siaran ditentukan oleh frekuensinya, bukan receiver: jika frekuensi tertulis DVB-S2 8PSK pilih DVB-S2 dan 8PSK, dan jika DVB-S QPSK pilih DVB-S dan QPSK. Pilihan yang salah membuat pencarian tidak menemukan kanal di frekuensi itu.",
+    "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Tekan Scan, dan setelah selesai kanal dari frekuensi ini muncul di daftar kanal."
   },
   tr: {
     "الرئيسية": "Ana sayfa",
@@ -1913,7 +1958,12 @@ window.CF_CAT = {
     ")، واللي اتغيّر بتلاقيه في": "), değişiklikler şurada:",
     ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". Kanal listesi ve sayısı hâlâ özgün anlık görüntüden.",
     " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv), son kaynak güncellemesi",
-    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Kanallar yayınını değiştirdiğinde frekanslar değişir; her frekanstaki tarih kaynakta kayıtlı son değişikliktir, kişisel test tarihi değildir."
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". Kanallar yayınını değiştirdiğinde frekanslar değişir; her frekanstaki tarih kaynakta kayıtlı son değişikliktir, kişisel test tarihi değildir.",
+    "افتح قائمة التركيب / Installation في الرسيفر، واختار القمر اللي عايزه (مثلًا نايل سات).": "Uydu alıcısında Installation menüsünü açın ve istediğiniz uyduyu seçin (örneğin Nilesat).",
+    "اضغط إضافة تردد / Add TP.": "Add TP'ye basın.",
+    "اكتب التردد بالكامل: الرقم (زي 11727)، والاستقطاب (H أفقي أو V رأسي)، ومعدل الترميز (30000).": "Frekansı tam girin: numara (ör. 11727), polarizasyon (H yatay veya V dikey) ve sembol hızı (30000).",
+    "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "Yayın standardı alıcıya değil frekansa bağlıdır: frekansta DVB-S2 8PSK yazıyorsa DVB-S2 ve 8PSK seçin, DVB-S QPSK yazıyorsa DVB-S ve QPSK seçin. Yanlış seçim, taramanın o frekansta kanal bulmamasına yol açar.",
+    "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Scan'e basın; bitince bu frekansın kanallarını kanal listesinde bulacaksınız."
   },
   ur: {
     "الرئيسية": "ہوم",
@@ -2104,7 +2154,12 @@ window.CF_CAT = {
     ")، واللي اتغيّر بتلاقيه في": "، اور کیا بدلا وہ یہاں ہے:",
     ". قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.": ". چینل فہرست اور اس کی گنتی ابھی بھی اصل اسنیپ شاٹ سے ہے۔",
     " (en.kingofsat.tv)، آخر تحديث للمصدر": " (en.kingofsat.tv)، ماخذ کی آخری اپ ڈیٹ",
-    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". چینلز نشریات بدلتے ہیں تو فریکوئنسیاں بدلتی ہیں، اور ہر فریکوئنسی پر تاریخ ماخذ پر درج آخری تبدیلی ہے، کسی ذاتی جانچ کی تاریخ نہیں۔"
+    ". الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": ". چینلز نشریات بدلتے ہیں تو فریکوئنسیاں بدلتی ہیں، اور ہر فریکوئنسی پر تاریخ ماخذ پر درج آخری تبدیلی ہے، کسی ذاتی جانچ کی تاریخ نہیں۔",
+    "افتح قائمة التركيب / Installation في الرسيفر، واختار القمر اللي عايزه (مثلًا نايل سات).": "ریسیور میں Installation مینو کھولیں اور مطلوبہ سیٹلائٹ منتخب کریں (مثلاً Nilesat)۔",
+    "اضغط إضافة تردد / Add TP.": "Add TP دبائیں۔",
+    "اكتب التردد بالكامل: الرقم (زي 11727)، والاستقطاب (H أفقي أو V رأسي)، ومعدل الترميز (30000).": "فریکوئنسی پوری لکھیں: نمبر (مثلاً 11727)، پولرائزیشن (H افقی یا V عمودی) اور سمبل ریٹ (30000)۔",
+    "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "نشریاتی معیار فریکوئنسی سے طے ہوتا ہے، ریسیور سے نہیں: اگر فریکوئنسی پر DVB-S2 8PSK لکھا ہو تو DVB-S2 اور 8PSK چنیں، اور DVB-S QPSK لکھا ہو تو DVB-S اور QPSK چنیں۔ غلط انتخاب سے اس فریکوئنسی پر اسکین میں کوئی چینل نہیں ملے گا۔",
+    "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Scan دبائیں، اور مکمل ہونے پر اس فریکوئنسی کے چینل چینل فہرست میں ملیں گے۔"
   }
 };
 window.CF_T = function(ar, lang){ var c = window.CF_CAT[(lang||'ar')]; return (c && c[ar]) || ar; };
