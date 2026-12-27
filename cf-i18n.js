@@ -200,7 +200,9 @@ window.CF_CAT = {
     "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "The transmission standard comes from the frequency itself, not the receiver: if the frequency says DVB-S2 8PSK choose DVB-S2 and 8PSK, and if it says DVB-S QPSK choose DVB-S and QPSK. A wrong choice means the scan finds no channels on that frequency.",
     "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Press Scan, and when it finishes you will find the channels of this frequency in the channel list.",
     "قنواتك المحفوظة بتظهر هنا للمراجعة، من غير إشعار تلقائي.": "Your saved channels appear here for review, without automatic alerts.",
-    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", and the channel list and its count come from the original page snapshot."
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", and the channel list and its count come from the original page snapshot.",
+    "(en.kingofsat.tv)، آخر تحديث للمصدر": "(en.kingofsat.tv), last source update",
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية. التغييرات اللي حصلت بعد كده في": ", and the channel list and its count come from the original page snapshot. Changes since then are in"
   },
   fr: {
     "الرئيسية": "Accueil",
@@ -398,7 +400,9 @@ window.CF_CAT = {
     "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "Le standard de diffusion dépend de la fréquence, pas du décodeur : si la fréquence indique DVB-S2 8PSK, choisissez DVB-S2 et 8PSK ; si elle indique DVB-S QPSK, choisissez DVB-S et QPSK. Un mauvais choix fait que la recherche ne trouve aucune chaîne sur cette fréquence.",
     "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Appuyez sur Scan ; à la fin, les chaînes de cette fréquence apparaîtront dans la liste des chaînes.",
     "قنواتك المحفوظة بتظهر هنا للمراجعة، من غير إشعار تلقائي.": "Vos chaînes enregistrées apparaissent ici pour vérification, sans alerte automatique.",
-    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", et la liste des chaînes et son total viennent de l'instantané d'origine."
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", et la liste des chaînes et son total viennent de l'instantané d'origine.",
+    "(en.kingofsat.tv)، آخر تحديث للمصدر": "(en.kingofsat.tv), dernière mise à jour de la source",
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية. التغييرات اللي حصلت بعد كده في": ", et la liste des chaînes et son total viennent de l'instantané d'origine. Les changements depuis sont dans"
   },
   es: {
     "الرئيسية": "Inicio",
@@ -597,7 +601,9 @@ window.CF_CAT = {
     "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "El estándar de emisión lo marca la frecuencia, no el receptor: si la frecuencia dice DVB-S2 8PSK elige DVB-S2 y 8PSK, y si dice DVB-S QPSK elige DVB-S y QPSK. Una elección equivocada hace que la búsqueda no encuentre canales en esa frecuencia.",
     "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Pulsa Scan y, al terminar, encontrarás los canales de esta frecuencia en la lista de canales.",
     "قنواتك المحفوظة بتظهر هنا للمراجعة، من غير إشعار تلقائي.": "Tus canales guardados aparecen aquí para revisarlos, sin avisos automáticos.",
-    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", y la lista de canales y su total vienen de la captura original."
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", y la lista de canales y su total vienen de la captura original.",
+    "(en.kingofsat.tv)، آخر تحديث للمصدر": "(en.kingofsat.tv), última actualización de la fuente",
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية. التغييرات اللي حصلت بعد كده في": ", y la lista de canales y su total vienen de la captura original. Los cambios posteriores están en"
   },
   de: {
     "الرئيسية": "Startseite",
@@ -795,7 +801,9 @@ window.CF_CAT = {
     "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "Der Übertragungsstandard ergibt sich aus der Frequenz, nicht aus dem Receiver: Steht bei der Frequenz DVB-S2 8PSK, wähle DVB-S2 und 8PSK; steht dort DVB-S QPSK, wähle DVB-S und QPSK. Eine falsche Wahl führt dazu, dass der Suchlauf auf dieser Frequenz keine Sender findet.",
     "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Drücke Scan; danach findest du die Sender dieser Frequenz in der Senderliste.",
     "قنواتك المحفوظة بتظهر هنا للمراجعة، من غير إشعار تلقائي.": "Deine gespeicherten Sender erscheinen hier zur Kontrolle, ohne automatische Hinweise.",
-    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", und Senderliste und Anzahl stammen aus der ursprünglichen Momentaufnahme."
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", und Senderliste und Anzahl stammen aus der ursprünglichen Momentaufnahme.",
+    "(en.kingofsat.tv)، آخر تحديث للمصدر": "(en.kingofsat.tv), letzte Quellaktualisierung",
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية. التغييرات اللي حصلت بعد كده في": ", und Senderliste und Anzahl stammen aus der ursprünglichen Momentaufnahme. Änderungen seither stehen in"
   },
   pt: {
     "الرئيسية": "Início",
@@ -993,7 +1001,9 @@ window.CF_CAT = {
     "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "O padrão de transmissão vem da frequência, não do recetor: se a frequência diz DVB-S2 8PSK escolhe DVB-S2 e 8PSK, e se diz DVB-S QPSK escolhe DVB-S e QPSK. Uma escolha errada faz com que a pesquisa não encontre canais nessa frequência.",
     "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Carrega em Scan e, quando terminar, encontras os canais desta frequência na lista de canais.",
     "قنواتك المحفوظة بتظهر هنا للمراجعة، من غير إشعار تلقائي.": "Os teus canais guardados aparecem aqui para revisão, sem alertas automáticos.",
-    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", e a lista de canais e o total vêm da captura original."
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", e a lista de canais e o total vêm da captura original.",
+    "(en.kingofsat.tv)، آخر تحديث للمصدر": "(en.kingofsat.tv), última atualização da fonte",
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية. التغييرات اللي حصلت بعد كده في": ", e a lista de canais e o total vêm da captura original. As alterações desde então estão em"
   },
   ru: {
     "الرئيسية": "Главная",
@@ -1191,7 +1201,9 @@ window.CF_CAT = {
     "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "Стандарт передачи определяется самой частотой, а не ресивером: если у частоты указано DVB-S2 8PSK, выберите DVB-S2 и 8PSK; если DVB-S QPSK — выберите DVB-S и QPSK. При неверном выборе поиск не найдёт каналы на этой частоте.",
     "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Нажмите Scan, и после завершения каналы этой частоты появятся в списке каналов.",
     "قنواتك المحفوظة بتظهر هنا للمراجعة، من غير إشعار تلقائي.": "Сохранённые каналы показываются здесь для проверки, без автоматических уведомлений.",
-    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", а список каналов и их количество — из исходного снимка."
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", а список каналов и их количество — из исходного снимка.",
+    "(en.kingofsat.tv)، آخر تحديث للمصدر": "(en.kingofsat.tv), последнее обновление источника",
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية. التغييرات اللي حصلت بعد كده في": ", а список каналов и их количество — из исходного снимка. Изменения с тех пор — в разделе"
   },
   zh: {
     "الرئيسية": "首页",
@@ -1389,7 +1401,9 @@ window.CF_CAT = {
     "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "传输标准由频率本身决定，不是接收机：频率写 DVB-S2 8PSK 就选 DVB-S2 和 8PSK，写 DVB-S QPSK 就选 DVB-S 和 QPSK。选错的话，搜索在该频率上找不到频道。",
     "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "按 Scan，完成后就能在频道列表里找到该频率的频道。",
     "قنواتك المحفوظة بتظهر هنا للمراجعة، من غير إشعار تلقائي.": "已保存的频道会显示在这里供查看，不会自动提醒。",
-    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": "，频道列表和数量来自原始快照。"
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": "，频道列表和数量来自原始快照。",
+    "(en.kingofsat.tv)، آخر تحديث للمصدر": "（en.kingofsat.tv），来源最后更新",
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية. التغييرات اللي حصلت بعد كده في": "，频道列表和数量来自原始快照。之后的改动在"
   },
   hi: {
     "الرئيسية": "होम",
@@ -1587,7 +1601,9 @@ window.CF_CAT = {
     "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "प्रसारण मानक फ़्रीक्वेंसी से तय होता है, रिसीवर से नहीं: अगर फ़्रीक्वेंसी पर DVB-S2 8PSK लिखा है तो DVB-S2 और 8PSK चुनें, और अगर DVB-S QPSK लिखा है तो DVB-S और QPSK चुनें। ग़लत चुनाव से उस फ़्रीक्वेंसी पर स्कैन में कोई चैनल नहीं मिलेगा।",
     "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Scan दबाएँ, और पूरा होने पर इस फ़्रीक्वेंसी के चैनल चैनल सूची में मिलेंगे।",
     "قنواتك المحفوظة بتظهر هنا للمراجعة، من غير إشعار تلقائي.": "आपके सहेजे गए चैनल यहाँ जाँच के लिए दिखते हैं, बिना स्वचालित अलर्ट।",
-    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", और चैनल सूची व उसकी गिनती मूल स्नैपशॉट से है।"
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", और चैनल सूची व उसकी गिनती मूल स्नैपशॉट से है।",
+    "(en.kingofsat.tv)، آخر تحديث للمصدر": "(en.kingofsat.tv), स्रोत का आख़िरी अपडेट",
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية. التغييرات اللي حصلت بعد كده في": ", और चैनल सूची व गिनती मूल स्नैपशॉट से है। उसके बाद के बदलाव यहाँ हैं:"
   },
   id: {
     "الرئيسية": "Beranda",
@@ -1785,7 +1801,9 @@ window.CF_CAT = {
     "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "Standar siaran ditentukan oleh frekuensinya, bukan receiver: jika frekuensi tertulis DVB-S2 8PSK pilih DVB-S2 dan 8PSK, dan jika DVB-S QPSK pilih DVB-S dan QPSK. Pilihan yang salah membuat pencarian tidak menemukan kanal di frekuensi itu.",
     "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Tekan Scan, dan setelah selesai kanal dari frekuensi ini muncul di daftar kanal.",
     "قنواتك المحفوظة بتظهر هنا للمراجعة، من غير إشعار تلقائي.": "Kanal tersimpan Anda tampil di sini untuk ditinjau, tanpa peringatan otomatis.",
-    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", dan daftar kanal serta jumlahnya berasal dari cuplikan asli."
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", dan daftar kanal serta jumlahnya berasal dari cuplikan asli.",
+    "(en.kingofsat.tv)، آخر تحديث للمصدر": "(en.kingofsat.tv), pembaruan sumber terakhir",
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية. التغييرات اللي حصلت بعد كده في": ", dan daftar kanal serta jumlahnya berasal dari cuplikan asli. Perubahan setelahnya ada di"
   },
   tr: {
     "الرئيسية": "Ana sayfa",
@@ -1983,7 +2001,9 @@ window.CF_CAT = {
     "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "Yayın standardı alıcıya değil frekansa bağlıdır: frekansta DVB-S2 8PSK yazıyorsa DVB-S2 ve 8PSK seçin, DVB-S QPSK yazıyorsa DVB-S ve QPSK seçin. Yanlış seçim, taramanın o frekansta kanal bulmamasına yol açar.",
     "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Scan'e basın; bitince bu frekansın kanallarını kanal listesinde bulacaksınız.",
     "قنواتك المحفوظة بتظهر هنا للمراجعة، من غير إشعار تلقائي.": "Kaydettiğiniz kanallar burada inceleme için görünür, otomatik uyarı olmaz.",
-    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", kanal listesi ve sayısı özgün anlık görüntüden geliyor."
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": ", kanal listesi ve sayısı özgün anlık görüntüden geliyor.",
+    "(en.kingofsat.tv)، آخر تحديث للمصدر": "(en.kingofsat.tv), son kaynak güncellemesi",
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية. التغييرات اللي حصلت بعد كده في": ", kanal listesi ve sayısı özgün anlık görüntüden geliyor. Sonraki değişimler şurada:"
   },
   ur: {
     "الرئيسية": "ہوم",
@@ -2181,7 +2201,9 @@ window.CF_CAT = {
     "نوع البث بيتحدد من التردد نفسه مش من الرسيفر: لو التردد مكتوب DVB-S2 8PSK اختار DVB-S2 و8PSK، ولو مكتوب DVB-S QPSK اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات على التردد ده.": "نشریاتی معیار فریکوئنسی سے طے ہوتا ہے، ریسیور سے نہیں: اگر فریکوئنسی پر DVB-S2 8PSK لکھا ہو تو DVB-S2 اور 8PSK چنیں، اور DVB-S QPSK لکھا ہو تو DVB-S اور QPSK چنیں۔ غلط انتخاب سے اس فریکوئنسی پر اسکین میں کوئی چینل نہیں ملے گا۔",
     "اضغط بحث / Scan، وبعد ما يخلص هتلاقي قنوات التردد ده في قائمة القنوات.": "Scan دبائیں، اور مکمل ہونے پر اس فریکوئنسی کے چینل چینل فہرست میں ملیں گے۔",
     "قنواتك المحفوظة بتظهر هنا للمراجعة، من غير إشعار تلقائي.": "آپ کے محفوظ چینل یہاں جائزے کے لیے دکھتے ہیں، بغیر خودکار انتباہ۔",
-    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": "، اور چینل فہرست و گنتی اصل اسنیپ شاٹ سے ہے۔"
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية.": "، اور چینل فہرست و گنتی اصل اسنیپ شاٹ سے ہے۔",
+    "(en.kingofsat.tv)، آخر تحديث للمصدر": "(en.kingofsat.tv)، ماخذ کی آخری اپ ڈیٹ",
+    ")، وقايمة القنوات وعددها من لقطة الصفحة الأصلية. التغييرات اللي حصلت بعد كده في": "، اور چینل فہرست و گنتی اصل اسنیپ شاٹ سے ہے۔ اس کے بعد کی تبدیلیاں یہاں ہیں:"
   }
 };
 window.CF_T = function(ar, lang){ var c = window.CF_CAT[(lang||'ar')]; return (c && c[ar]) || ar; };
@@ -2840,6 +2862,24 @@ window.CF_FMT_APPLY = function(txt, lang){
     if (L[t] && L[t][k]) return L[t][k] + trail;
     var m = t.match(/^([^·]+?) · (.+)$/);
     if (m && L[m[1].trim()] && L[m[1].trim()][k]) return L[m[1].trim()][k] + ' · ' + m[2] + trail;
+    return prev ? prev(txt, lang) : null;
+  };
+})();
+
+/* لافتات استقطاب دائرية. */
+(function(){
+  var T = {'دائري يمين R':['Circular right R','Circulaire droite R','Circular derecha R','Zirkular rechts R','Circular direita R','Круговая юг R','圆极化 右 R','सर्कुलर दाएँ R','Sirkular kanan R','Dairesel sağ R','گرد دائیں R'],
+           'دائري شمال R':['Circular north R','Circulaire nord R','Circular norte R','Zirkular Nord R','Circular norte R','Круговая север R','圆极化 北 R','सर्कुलर उत्तर R','Sirkular utara R','Dairesel kuzey R','گرد شمالی R'],
+           'دائري يمين L':['Circular right L','Circulaire droite L','Circular derecha L','Zirkular rechts L','Circular direita L','Круговая юг L','圆极化 右 L','सर्कुलर दाएँ L','Sirkular kanan L','Dairesel sağ L','گرد دائیں L']};
+  var IDX = ['en','fr','es','de','pt','ru','zh','hi','id','tr','ur'];
+  var prev = window.CF_FMT_APPLY;
+  window.CF_FMT_APPLY = function(txt, lang){
+    if (lang === 'ar') return null;
+    var k = IDX.indexOf(lang);
+    if (k < 0) return prev ? prev(txt, lang) : null;
+    var t = txt.replace(/\s+$/,'');
+    var trail = txt.slice(t.length);
+    if (T[t] && T[t][k]) return T[t][k] + trail;
     return prev ? prev(txt, lang) : null;
   };
 })();
