@@ -1,8 +1,7 @@
 /* تردد / Taraddud — كتالوج لغات الواجهة.
    المفتاح هو النص العربي زي ما هو ظاهر في الصفحة، والقيمة ترجمة اللغة.
-   اللغة العربية نفسها مفاتيحها فاضية لأن النص الأصلي عربي.
-   أسماء الأقمار والقنوات والباقات ما تتترجمش، وكذلك أي نص جاي من البيانات. */
-window.CF_LANGS = ['ar','en','fr','es','de','pt','ru','zh','hi','id','tr','ur'];
+   أسماء الأقمار والقنوات والباقات ما تتترجمش هنا؛ الأقمار بتتحوّل لاتيني في طبقة الأرقام. */
+window.CF_LANGS = ["ar", "en", "fr", "es", "de", "pt", "ru", "zh", "hi", "id", "tr", "ur"];
 window.CF_CAT = {
   ar: {},
   en: {
@@ -335,7 +334,172 @@ window.CF_CAT = {
     "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv). Les fréquences changent quand les chaînes modifient leur diffusion, et la date inscrite sur chaque fréquence est la dernière modification relevée à la source, pas la date d'un test personnel.",
     ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". « Données du site mises à jour » indique quand les données de ce site ont été rafraîchies. La date à côté de chaque fréquence est la dernière modification relevée par la source, pas un test de réception. Les chiffres reflètent le contenu du catalogue et ne confirment pas que chaque chaîne diffuse actuellement."
   },
-  es: {},
+  es: {
+    "الرئيسية": "Inicio",
+    "آخر التغييرات": "Cambios",
+    "الدليل": "Guía",
+    "قنواتي": "Mis canales",
+    "قنواتي وآخر التغييرات": "Mis canales y los últimos cambios",
+    "احفظ القنوات في قائمتك، واعرض أحدث تغييرات التردد المسجّلة في المصدر. القائمة للمراجعة هنا، ولا ترسل إشعارات تلقائية.": "Guarda canales en tu lista y consulta los últimos cambios de frecuencia registrados en la fuente. La lista es para revisar aquí, y no se envían avisos automáticos.",
+    "قنواتك": "Tus canales",
+    "مفيش قنوات محفوظة. أضف قناة من صفحتها لتظهر هنا.": "No hay canales guardados. Añade un canal desde su página y aparecerá aquí.",
+    "افحص التغييرات دلوقتي": "Comprobar cambios ahora",
+    "مزامنة قنواتي": "Sincronizar mis canales",
+    "أحدث ما سُجّل في بيانات المصدر، مع القيمة القديمة والجديدة والتاريخ.": "Lo último registrado en los datos de la fuente, con el valor anterior, el nuevo y la fecha.",
+    "إضافة إرسال": "Alta de emisión",
+    "قديم:": "Antes:",
+    "جديد:": "Ahora:",
+    "تغيير إرسال": "Cambio de emisión",
+    "يعرض هنا أحدث 20 تغييرات.": "Aquí se muestran los últimos 20 cambios.",
+    "سجل التغييرات الكامل (1045)": "El registro completo de cambios (1045)",
+    "المصدر:": "Fuente:",
+    "إزاي تضيف قناة؟": "¿Cómo añadir un canal?",
+    "افتح صفحة القناة واضغط «أضف لقنواتي». القناة تُحفظ في قائمتك لتراجع ترددها هنا، ولا تُرسل منها إشعارات تلقائية.": "Abre la página del canal y pulsa «Añadir a mis canales». El canal se guarda en tu lista para consultar su frecuencia aquí, y no se envían avisos automáticos desde ella.",
+    "البيانات من كتالوج": "Datos del catálogo",
+    "آخر تحديث للبيانات:": "Datos del sitio actualizados:",
+    "كل الأقمار": "Todos los satélites",
+    "دليل الرسيفر": "Guía del receptor",
+    "من مجموعة مسار — حسابك في كل المواقع": "Del grupo Masar — tu cuenta en todos los sitios",
+    "© 2026 تردد · Taraddud — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.": "© 2026 Taraddud — Todos los derechos reservados. Copiar este sitio, su diseño o sus datos, o republicarlo, no está permitido sin permiso escrito.",
+    "آخر التغييرات على الترددات": "Últimos cambios de frecuencias",
+    "أحدث 200 تردد فيها قنوات، مرتّبة بتاريخ آخر تعديل مسجّل عند المصدر من الأحدث للأقدم.": "Las 200 frecuencias más recientes con canales, ordenadas por la última modificación registrada en la fuente, de la más nueva a la más antigua.",
+    "آخر تحديث": "Última actualización",
+    "القمر": "Satélite",
+    "التردد": "Frecuencia",
+    "معدل الترميز": "Tasa de símbolo",
+    "النظام": "Norma",
+    "قنوات": "Canales",
+    "مفتوحة": "En abierto",
+    "التفاصيل": "Detalles",
+    "التاريخ هو تاريخ آخر تعديل مسجّل عند المصدر، مش تاريخ تجربة شخصية، ومش دليل إن التردد شغال دلوقتي.": "La fecha es la de la última modificación registrada en la fuente, no la de una prueba personal, y no demuestra que la frecuencia funcione ahora.",
+    "تاريخ تحديث بيانات الموقع: 26 ديسمبر 2026 ·": "Datos del sitio actualizados: 26 de diciembre de 2026 ·",
+    "تنبيهات الترددات": "Avisos de frecuencia",
+    "الصفحة دي مش موجودة": "Esta página no existe",
+    "يمكن الرابط اتغيّر أو فيه خطأ في الكتابة.": "Puede que el enlace haya cambiado o tenga una errata.",
+    "الرجوع لـتردد": "Volver a Taraddud",
+    "الترددات": "Frecuencias",
+    "حاسبة توجيه الطبق": "Calculadora de orientación de antena",
+    "اكتب مكانك (أو اختار مدينة) واختار القمر، وتعرف على أي اتجاه تلف الطبق، وبأي زاوية، وإزاي تلف الـLNB. الحساب في المتصفح، وبيشتغل بدون نت بعد أول زيارة.": "Escribe tu lugar (o elige una ciudad) y el satélite, y verás hacia dónde girar la antena, con qué ángulo y cómo girar el LNB. El cálculo se hace en el navegador y funciona sin conexión tras la primera visita.",
+    "مدينة جاهزة (اختياري)": "Ciudad lista (opcional)",
+    "خط العرض (شمال +)": "Latitud (norte +)",
+    "خط الطول (شرق +)": "Longitud (este +)",
+    "استخدم موقعي الحالي": "Usar mi ubicación actual",
+    "الحساب رياضي على شكل الأرض الكروي: ممكن يفرق عن الواقع درجة أو اتنين بسبب التضاريس وارتفاع المكان. الزاوية من الشمال الحقيقي، والكباس المغناطيسي بيقرا الشمال المغناطيسي.": "El cálculo es matemático sobre una Tierra esférica: puede diferir de la realidad uno o dos grados por el relieve y la altitud. El ángulo es desde el norte verdadero, y una brújula lee el norte magnético.",
+    "الاتجاه (من الشمال)": "Dirección (desde el norte)",
+    "زاوية الارتفاع": "Ángulo de elevación",
+    "دوران الـLNB": "Inclinación del LNB",
+    "المسافة للقمر": "Distancia al satélite",
+    "الاتجاه بيتقاس من الشمال مع عقارب الساعة: 90° = الشرق، 180° = الجنوب، 270° = الغرب.": "La dirección se mide desde el norte en sentido horario: 90° = este, 180° = sur, 270° = oeste.",
+    "إزاي تستخدم الأرقام": "Cómo usar los números",
+    "حط الطبق على الاتجاه المكتوب (من الشمال، مع عقارب الساعة)، وابدأ بزاوية الارتفاع دي.": "Pon la antena en la dirección indicada (desde el norte, en sentido horario) y empieza con este ángulo de elevación.",
+    "حرّك الطبق ببطء حوالين الزاويتين لحد ما تلاقي إشارة على جهاز القياس أو على شاشة الرسيفر.": "Mueve la antena despacio en los dos ángulos hasta encontrar señal en el medidor o en la pantalla del receptor.",
+    "لف الـLNB بالزاوية المكتوبة: الموجب مع عقارب الساعة وإنت واقف ورا الطبق، والسالب عكسها.": "Gira el LNB el ángulo indicado: el positivo en sentido horario de pie detrás de la antena, el negativo al revés.",
+    "اختار تردد من صفحة القمر واضبط عليه الإشارة، وبعدها اعمل بحث أعمى على القمر.": "Elige una frecuencia en la página del satélite y afina la señal en ella, luego haz una búsqueda ciega en el satélite.",
+    "الحاسبة جزء من تردد — ترددات القنوات. الأرقام محسوبة من إحداثياتك في المتصفح، ومفيش أي بيانات بتترفع.": "La calculadora forma parte de Taraddud — frecuencias de canales por satélite. Los números se calculan con tus coordenadas en el navegador y no se sube ningún dato.",
+    "دليل مصوّر: إزاي تضيف تردد على الرسيفر": "Guía ilustrada: cómo añadir una frecuencia en tu receptor",
+    "خمس خطوات، من غير ما تحتاج فني، ومع كل خطوة صورة توضّحها.": "Cinco pasos, sin necesidad de técnico, con una imagen que explica cada paso.",
+    "سلك الكابل": "El cable",
+    "الرسيفر": "Receptor",
+    "الطبق": "Antena",
+    "الطبق موجّه على القمر، والـ LNB في بؤرة الطبق، والكابل رايح للرسيفر.": "La antena apunta al satélite, el LNB está en el foco de la antena y el cable va al receptor.",
+    "الخطوات": "Pasos",
+    "اختار القمر من قائمة الأقمار في الرسيفر. لو القمر مش موجود في القائمة، ضيفه الأول بزاوية المدار (مثال: نايل سات 7° غرب).": "Elige el satélite en la lista de satélites del receptor. Si no está, añádelo primero con su posición orbital (por ejemplo: Nilesat 7°O).",
+    "ادخل على": "Entra en",
+    "إضافة تردد / Add TP": "Add TP",
+    "اكتب التردد ومعدل الترميز زي ما هما في الكارت على الموقع، واختار الاستقطاب H أو V.": "Escribe la frecuencia y la tasa de símbolo tal como están en la ficha del sitio, y elige la polarización H o V.",
+    "نوع البث بيختلف من تردد لتردد، وبيتحدد من التردد نفسه: لو مكتوب": "El tipo de emisión cambia de una frecuencia a otra y lo determina la propia frecuencia: si dice",
+    "اختار DVB-S2 و8PSK، ولو مكتوب": "elige DVB-S2 y 8PSK; si dice",
+    "اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات.": "elige DVB-S y QPSK. Una elección equivocada hace que la búsqueda no encuentre canales.",
+    "اضغط بحث، وبعد ما يخلص هتلاقي قنوات التردد في قائمة القنوات.": "Pulsa buscar y, al terminar, encontrarás los canales de esa frecuencia en la lista de canales.",
+    "القائمة الرئيسية": "Menú principal",
+    "التركيب": "Instalación",
+    "الإعدادات": "Ajustes",
+    "اختيار القمر": "Elegir satélite",
+    "إضافة تردد": "Añadir frecuencia",
+    "بحث": "Buscar",
+    "التردد الجديد": "La nueva frecuencia",
+    "الاستقطاب H/V": "Polarización H/V",
+    "حفظ ثم بحث": "Guardar y buscar",
+    "نفس المسار في أغلب الرسيفرات: التركيب ← اختيار القمر ← إضافة تردد ← بحث. الأسماء ممكن تختلف شوية من جهاز لجهاز.": "El mismo camino en la mayoría de receptores: Instalación ← Elegir satélite ← Añadir frecuencia ← Buscar. Los nombres pueden variar algo de un aparato a otro.",
+    "لو مفيش إشارة خالص": "Si no hay señal alguna",
+    "التأكد إن القمر المختار في الرسيفر هو نفسه القمر اللي الطبق عليه.": "Comprueba que el satélite elegido en el receptor es el mismo al que apunta la antena.",
+    "لو كل الترددات واقفة على قمر واحد، المشكلة في الطبق أو السلك أو الـ LNB مش في التردد.": "Si todas las frecuencias de un satélite están caídas, el problema es la antena, el cable o el LNB, no la frecuencia.",
+    "لو تردد واحد بس واقف، جرّب تردد تاني من نفس القمر، وبعدها ابلّغ عن التردد من صفحته.": "Si solo falla una frecuencia, prueba otra del mismo satélite y luego informa de esa frecuencia desde su página.",
+    "أسئلة شائعة": "Preguntas frecuentes",
+    "ليه القناة بتقول «لا توجد إشارة» والتردد مكتوب صح؟": "¿Por qué el canal dice «sin señal» si la frecuencia está bien escrita?",
+    "غالبًا التردد اتغيّر أو القناة نقلت لتردد تاني، أو طبقك محتاج ضبط أدق. جرّب تردد تاني من نفس القمر، ولو كل الترددات واقفة يبقى فيه مشكلة في الطبق أو السلك أو الـ LNB.": "Normalmente la frecuencia cambió, el canal se mudó a otra frecuencia o tu antena necesita un ajuste más fino. Prueba otra frecuencia del mismo satélite, y si todas están caídas hay un problema de antena, cable o LNB.",
+    "إيه الفرق بين DVB-S و DVB-S2؟": "¿Cuál es la diferencia entre DVB-S y DVB-S2?",
+    "الاتنين معايير بث رقمي، بس DVB-S2 أحدث وبيشيل قنوات HD وأعلى جودة. لو التردد مكتوب عليه DVB-S2 اختار 8PSK، ولو DVB-S اختار QPSK.": "Ambas son normas de emisión digital, pero DVB-S2 es más nueva y lleva canales HD y de más calidad. Si la frecuencia dice DVB-S2 elige 8PSK, y si dice DVB-S elige QPSK.",
+    "إيه معنى H و V؟": "¿Qué significan H y V?",
+    "H يعني استقطاب أفقي و V رأسي. لو الاستقطاب غلط القنوات مش هتظهر، حتى لو التردد ومعدل الترميز صح.": "H significa polarización horizontal y V vertical. Con la polarización equivocada los canales no aparecen, aunque la frecuencia y la tasa de símbolo sean correctas.",
+    "إيه هو معدل الترميز (Symbol Rate)؟": "¿Qué es la tasa de símbolo?",
+    "رقم بيوصف سرعة نقل البيانات على التردد، وأغلب ترددات الأقمار العربية 27500. لازم يتكتب زي ما هو بالظبط.": "Un número que describe el ritmo de datos en la frecuencia, y la mayoría de las frecuencias de satélites árabes son 27500. Hay que escribirlo exactamente tal cual.",
+    "القناة عليها علامة قفل يعني إيه؟": "¿Qué significa el candado en un canal?",
+    "يعني القناة مشفّرة وبتفتح باشتراك من الباقة (زي beIN أو OSN). التردد نفسه صحيح، بس البث محتاج كارت أو اشتراك.": "Significa que el canal está cifrado y se abre con una suscripción del paquete (como beIN u OSN). La frecuencia es correcta, pero la emisión necesita tarjeta o suscripción.",
+    "الترددات بتتغيّر كل قد إيه؟": "¿Cada cuánto cambian las frecuencias?",
+    "مفيش موعد ثابت. القنوات بتغيّر تردداتها مع تجديد العقود أو نقل البث. الصفحة دي بتتحدّث من قاعدة بيانات KingOfSat، وتاريخ آخر تحديث مكتوب فوق.": "No hay un calendario fijo. Los canales cambian de frecuencia al renovar contratos o al mover la emisión. Esta página se actualiza desde la base de datos de KingOfSat, y la fecha de la última actualización está arriba.",
+    "دليل حسب نوع الرسيفر": "Guía por marca de receptor",
+    "أسماء القوائم بتختلف من جهاز لجهاز، فالأدق إنك ترجع لصفحة الشركة المصنّعة لجهازك. دي صفحات رسمية للشركات اللي عندها دليل أو تحميل متاح.": "Los nombres de los menús cambian de un aparato a otro, así que lo más fiable es volver a la página del fabricante de tu aparato. Estas son páginas oficiales de las marcas que tienen manual o descarga disponible.",
+    "مركز التحميل والأدلة": "Centro de descargas y manuales",
+    "الدعم والأدلة": "Soporte y manuales",
+    "الأسئلة الشائعة والأدلة": "Preguntas frecuentes y manuales",
+    "السوفتوير والأدلة": "Software y manuales",
+    "الدعم والتحميل": "Soporte y descargas",
+    "الأدلة الرسمية": "Manuales oficiales",
+    "تحميلات الرسيفرات": "Descargas de receptores",
+    "السوفتوير": "Software",
+    "اللينكات دي بتفتح صفحات الشركة المصنّعة بره الموقع. مفيش صفحات لأجهزة تانية لأن مفيش دليل رسمي متاح منها، ولو رسيفرك مش في القائمة استخدم الخطوات العامة اللي فوق.": "Estos enlaces abren las páginas del fabricante fuera del sitio. No hay páginas para otros aparatos porque no hay manual oficial disponible, y si tu receptor no está en la lista usa los pasos generales de arriba.",
+    "مخطط الطبق والـ LNB والرسيفر": "Esquema de la antena, el LNB y el receptor",
+    "مسار القوائم في الرسيفر": "El camino de los menús en el receptor",
+    "حاسبة الطبق": "Calculadora de antena",
+    "ترددات القنوات الفضائية": "Frecuencias de canales por satélite",
+    "الكل": "Todo",
+    "مشفّرة": "Cifrado",
+    "الجودة": "Calidad",
+    "HD وأعلى": "HD y superior",
+    "عادية": "Estándar",
+    "بيشتغل بدون إنترنت — والصفحة بتتخزن على جهازك بعد أول زيارة، وبياناتك عندك.": "Funciona sin internet — la página se guarda en tu aparato tras la primera visita, y tus datos se quedan contigo.",
+    "أقمار": "Satélites",
+    "قناة": "Canal",
+    "قناة مفتوحة": "Canal en abierto",
+    "قناة HD حسب KingOfSat": "Canal HD según KingOfSat",
+    "الأرقام دي عدد اللي في القاعدة، مش دليل إن كل قناة شغالة. كل تردد عليه تاريخ آخر تعديل من المصدر، ولو مش شغال معاك تقدر تبلّغ عنه.": "Estos números son recuentos de la base de datos, no prueba de que cada canal funcione. Cada frecuencia lleva la fecha de última modificación de la fuente, y si no te funciona puedes informar de ella.",
+    "شوف آخر تغييرات الترددات": "Ver los últimos cambios de frecuencias",
+    "إيه اللي بيميّز تردد": "Qué distingue a Taraddud",
+    "قناة و": "canales y",
+    "تردد على 5 أقمار، ببحث عربي بيفهم الاسم مهما اتكتب أو اتكتب غلط": "frecuencias en 5 satélites, con una búsqueda árabe que entiende el nombre se escriba como se escriba o con errores",
+    "نسخة إنجليزية كاملة على نفس البيانات لأي حد بيشتغل مع الأقمار بره:": "Una versión inglesa completa con los mismos datos para quien trabaja con satélites fuera:",
+    "حاسبة توجيه الطبق: الاتجاه وزاوية الارتفاع ودوران الـLNB من مكانك:": "Calculadora de orientación: la dirección, el ángulo de elevación y la inclinación del LNB desde tu lugar:",
+    "افتح الحاسبة": "Abrir la calculadora",
+    "بيشتغل بدون نت بعد أول زيارة، وفيه تنبيهات لما تردد قناة يتغيّر": "Funciona sin conexión tras la primera visita, con avisos cuando cambia la frecuencia de un canal",
+    "الأرقام دي بتتحسب من البيانات نفسها وقت فتح الصفحة (آخر تحديث:": "Estos números se calculan con los propios datos al abrir la página (última actualización:",
+    ")، مش مكتوبة بإيد": "), no están escritos a mano",
+    "الصفحة دي مبنية على بيانات أقدم من آخر تحديث، وبنحدّثها لك تلقائيًا.": "Esta página se construyó con datos anteriores a la última actualización, y la estamos refrescando automáticamente.",
+    "ثبّت الصفحة على الشاشة": "Instala la página en tu pantalla",
+    "جاهزة تشتغل أوفلاين": "Lista para funcionar sin conexión",
+    "نتيجة البحث": "Resultados de búsqueda",
+    "القناة": "Canal",
+    "الاستقطاب": "Polarización",
+    "التشفير": "Cifrado",
+    "الأقمار": "Satélites",
+    "مش لاقي قناتك؟": "¿No encuentras tu canal?",
+    "اكتب اسم القناة فوق وهتلاقي القمر والتردد. لو مش موجودة خالص يبقى مش مسجّلة في الكتالوج اللي بنحدّث منه، وده بيحصل مع القنوات الجديدة أو المحلية.": "Escribe el nombre del canal arriba y encontrarás el satélite y la frecuencia. Si no aparece, no está registrado en el catálogo del que actualizamos, algo que pasa con canales nuevos o locales.",
+    "فهرس القنوات بالاسم العربي": "Índice de canales por nombre árabe",
+    "دليل مصوّر لإضافة تردد على الرسيفر": "Guía ilustrada para añadir una frecuencia en el receptor",
+    "تنبيهات تغيّر التردد على جهازك": "Avisos de cambio de frecuencia en tu aparato",
+    "بريدك الإلكتروني": "Tu correo",
+    "أضفني للقائمة": "Añádeme a la lista",
+    "بريد واحد بس، وبنبعت لما يكون فيه حاجة تستاهل. تقدر تطلب إزالة بريدك في أي وقت.": "Un solo correo, y escribimos solo cuando hay algo que lo merece. Puedes pedir que quitemos tu correo en cualquier momento.",
+    "من مجموعة مسار — حساب واحد على كل مواقعها": "Del grupo Masar — una cuenta en todos sus sitios",
+    "اكتب اسم القناة… مثال: MBC، الجزيرة، beIN": "Escribe el nombre del canal… por ejemplo: MBC, Al Jazeera, beIN",
+    "ابحث عن قناة": "Buscar un canal",
+    "القنوات": "Canales",
+    "(en.kingofsat.tv). التردات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تغيير هو التاريخ المسجّل عند المصدر.": "(en.kingofsat.tv). Las frecuencias cambian cuando los canales modifican su emisión, y la fecha escrita en cada cambio es la registrada en la fuente.",
+    "(en.kingofsat.tv)، مأخوذة بتاريخ 3 ديسمبر 2026. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv), tomadas el 3 de diciembre de 2026. Las frecuencias cambian cuando los canales modifican su emisión, y la fecha escrita en cada frecuencia es la última modificación registrada en la fuente, no la fecha de una prueba personal.",
+    "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية.": "(en.kingofsat.tv). Las frecuencias cambian cuando los canales modifican su emisión, y la fecha escrita en cada frecuencia es la última modificación registrada en la fuente, no la fecha de una prueba personal.",
+    ". «تاريخ تحديث بيانات الموقع» يوضح موعد تحديث بيانات هذا الموقع. التاريخ بجانب كل تردد هو آخر تعديل سجّله المصدر، وليس اختبار استقبال. الأعداد تعكس محتوى الكتالوج، ولا تؤكد أن كل قناة تبث الآن.": ". «Datos del sitio actualizados» indica cuándo se refrescaron los datos de este sitio. La fecha junto a cada frecuencia es la última modificación registrada por la fuente, no una prueba de recepción. Las cifras reflejan el contenido del catálogo y no confirman que cada canal esté emitiendo ahora.",
+    "(en.kingofsat.tv). الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تغيير هو التاريخ المسجّل عند المصدر.": "(en.kingofsat.tv). Las frecuencias cambian cuando los canales modifican su emisión, y la fecha escrita en cada cambio es la registrada en la fuente."
+  },
   de: {},
   pt: {},
   ru: {},
@@ -345,10 +509,7 @@ window.CF_CAT = {
   tr: {},
   ur: {}
 };
-
-/* نص الواجهة بلغة معيّنة، ولو مش موجود يرجع للعربي (الأصل). */
 window.CF_T = function(ar, lang){ var c = window.CF_CAT[(lang||'ar')]; return (c && c[ar]) || ar; };
-/* اتجاه اللغة */
 window.CF_RTL = function(lang){ return lang === 'ar' || lang === 'ur'; };
 
 /* قوالب الأرقام: الجمل اللي بتتحسب من البيانات (عدد قنوات/ترددات/مفتوحة)
@@ -409,4 +570,26 @@ window.CF_FMT_APPLY = function(txt, lang){
     var c = window.CF_CAT[l]; if (!c) return;
     for (var i=0;i<N.length;i++) if (!c[N[i][0]]) c[N[i][0]] = N[i][1];
   });
+})();
+
+/* قواعد الإسباني: الأرقام والملخص */
+(function(){
+  var F = window.CF_FMT;
+  F.es = F.es || [];
+  F.es.push([/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' canales · ' + m[2] + ' frecuencias'; }]);
+  F.es.push([/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' en abierto · ' + m[2] + ' HD'; }]);
+  F.es.push([/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' canales · ' + m[2] + ' frecuencias · datos actualizados: ' + m[3]; }]);
+  var prev = window.CF_FMT_APPLY;
+  window.CF_FMT_APPLY = function(txt, lang){
+    if (lang === 'es'){
+      var s = txt.match(/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/);
+      if (s){
+        var lat = window.CF_SATLATIN || function(x){return x;};
+        var names = s[4].replace(/\.$/,'').split(/[،]\s*|\s+و/).filter(function(x){return x.trim();}).map(function(x){return lat(x.trim());});
+        var list = names.length > 1 ? names.slice(0,-1).join(', ') + ' y ' + names[names.length-1] : names.join('');
+        return s[1] + ' frecuencias y ' + s[2] + ' canales en ' + s[3] + ' satélites: ' + list + '.';
+      }
+    }
+    return prev(txt, lang);
+  };
 })();
