@@ -15,6 +15,8 @@ import sys
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
+from route_seo import SEO_META, validate_seo_meta
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://qalabi.github.io/channel-frequencies/"
 LANGS = ["ar", "en", "fr", "es", "de", "pt", "ru", "zh", "hi", "id", "tr", "ur"]
@@ -32,12 +34,22 @@ ROUTED_PAGES = {
 }
 SLUG_TO_PAGE = {slug: page for page, slug in ROUTED_PAGES.items() if slug}
 RTL_LANGS = {"ar", "ur"}
-CF_LANG_VERSION = "5"
+CF_LANG_VERSION = "6"
+CF_I18N_VERSION = "33"
 OG_LOCALES = {
     "ar": "ar_AR", "en": "en_US", "fr": "fr_FR", "es": "es_ES",
     "de": "de_DE", "pt": "pt_PT", "ru": "ru_RU", "zh": "zh_CN",
     "hi": "hi_IN", "id": "id_ID", "tr": "tr_TR", "ur": "ur_PK",
 }
+ARABIC_TITLES = {
+    "index.html": "نطاق — ترددات القنوات الفضائية 2026",
+    "guide.html": "نطاق — دليل إضافة تردد على الرسيفر بالصور",
+    "changes.html": "نطاق — آخر التغييرات على ترددات القنوات",
+    "alerts.html": "نطاق — قنواتي وآخر تغييرات التردد",
+    "dish.html": "حاسبة توجيه الطبق — زاوية واتجاه القمر من مكانك | نطاق",
+    "404.html": "الصفحة غير موجودة | نطاق",
+}
+validate_seo_meta(LANGS, ROUTED_PAGES)
 
 
 def source_path(page: str) -> str:
@@ -135,6 +147,58 @@ def _set_meta(text: str, attr: str, key: str, content: str) -> str:
     return text[:pos] + "\n" + tag + text[pos:]
 
 
+def _set_title(text: str, title: str) -> str:
+    tag = "<title>" + html.escape(title) + "</title>"
+    match = re.search(r"<title\b[^>]*>.*?</title\s*>", text, re.I | re.S)
+    if match:
+        return text[:match.start()] + tag + text[match.end():]
+    head = re.search(r"<head\b[^>]*>", text, re.I)
+    if not head:
+        raise ValueError("source page has no head element")
+    return text[:head.end()] + "\n" + tag + text[head.end():]
+
+
+def _set_brand_markup(text: str, brand: str) -> str:
+    pattern = re.compile(
+        r'(<a\b[^>]*class="[^"]*\bbrand\b[^"]*"[^>]*>)(.*?)(</a\s*>)',
+        re.I | re.S,
+    )
+    safe_brand = html.escape(brand)
+
+    def replace(match: re.Match[str]) -> str:
+        inner = match.group(2)
+        icon = re.search(
+            r'<img\b[^>]*>|<span\b[^>]*class="[^"]*\blogo\b[^"]*"[^>]*>.*?</span\s*>',
+            inner,
+            re.I | re.S,
+        )
+        prefix = icon.group(0) + " " if icon else ""
+        return match.group(1) + prefix + '<span class="brand-name">' + safe_brand + "</span>" + match.group(3)
+
+    return pattern.sub(replace, text)
+
+
+def _set_localized_seo(text: str, page: str, lang: str) -> str:
+    title, description = SEO_META[lang][page]
+    text = _set_title(text, title)
+    text = _set_meta(text, "name", "description", description)
+    text = _set_meta(text, "property", "og:title", title)
+    text = _set_meta(text, "property", "og:description", description)
+    text = _set_meta(text, "property", "og:site_name", "Nitaq")
+    text = _set_meta(text, "name", "apple-mobile-web-app-title", "Nitaq")
+    return _set_brand_markup(text, "Nitaq")
+
+
+def _set_arabic_brand(text: str, page: str) -> str:
+    if page in ARABIC_TITLES:
+        title = ARABIC_TITLES[page]
+        text = _set_title(text, title)
+        text = _set_meta(text, "property", "og:title", title)
+    text = _set_meta(text, "property", "og:site_name", "نطاق")
+    text = _set_meta(text, "name", "apple-mobile-web-app-title", "نطاق")
+    return _set_brand_markup(text, "نطاق")
+
+
 def rewrite_legacy_en_links(text: str, source_rel: str) -> str:
     """Replace internal links to the old English filename, without rewriting other source links."""
     base_for_page = urljoin(BASE, source_rel)
@@ -221,8 +285,10 @@ def render_wrapper(source_text: str, page: str, lang: str, source_rel: str | Non
     text = rewrite_internal_links(source_text, source_rel, lang)
     text = _set_html_language(text, lang)
     text = _set_base(text)
+    text = _set_localized_seo(text, page, lang)
     text = _replace_canonical_and_hreflang(text, page, lang)
     text = re.sub(r'((?:\.\./)*cf-lang\.js)(?:\?v=[^"\']*)?', r'\1?v=' + CF_LANG_VERSION, text)
+    text = re.sub(r'((?:\.\./)*cf-i18n\.js)(?:\?v=[^"\']*)?', r'\1?v=' + CF_I18N_VERSION, text)
     return "\n".join(line.rstrip() for line in text.splitlines()) + "\n"
 
 
@@ -238,7 +304,7 @@ def render_legacy_en_redirect() -> str:
         '<meta name="robots" content="noindex">\n'
         '<link rel="canonical" href="' + safe_target + '">\n'
         '<meta http-equiv="refresh" content="0;url=' + safe_target + '">\n'
-        '<title>English frequencies</title>\n'
+        '<title>Satellite frequencies | Nitaq</title>\n'
         '<script>location.replace(' + repr(target) + ');</script>\n'
         '</head>\n'
         '<body><p>Redirecting to the English page. <a href="' + safe_target + '">Continue</a>.</p></body>\n'
@@ -315,6 +381,8 @@ def build(root: Path = ROOT, dry_run: bool = False) -> dict[str, int]:
         text = path.read_text(encoding="utf-8")
         text = rewrite_legacy_en_links(text, page)
         text = re.sub(r'((?:\.\./)*cf-lang\.js)(?:\?v=[^"\']*)?', r'\1?v=' + CF_LANG_VERSION, text)
+        text = re.sub(r'((?:\.\./)*cf-i18n\.js)(?:\?v=[^"\']*)?', r'\1?v=' + CF_I18N_VERSION, text)
+        text = _set_arabic_brand(text, page)
         text = _replace_canonical_and_hreflang(text, page, "ar")
         if not dry_run and text != path.read_text(encoding="utf-8"):
             path.write_text(text, encoding="utf-8")
@@ -330,6 +398,10 @@ def build(root: Path = ROOT, dry_run: bool = False) -> dict[str, int]:
                 output.write_text(wrapper, encoding="utf-8")
 
     if not dry_run:
+        not_found = root / "404.html"
+        if not_found.exists():
+            text = _set_arabic_brand(not_found.read_text(encoding="utf-8"), "404.html")
+            not_found.write_text(text, encoding="utf-8")
         (root / "en.html").write_text(render_legacy_en_redirect(), encoding="utf-8")
         (root / "sitemap.xml").write_text(render_sitemap(root, current), encoding="utf-8")
 

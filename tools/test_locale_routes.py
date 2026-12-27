@@ -13,6 +13,9 @@ class LocaleRouteBuildTests(unittest.TestCase):
         self.assertEqual(routes.route_path("index.html", "fr"), routes.BASE + "fr/")
         self.assertEqual(routes.route_path("hotbird-13e.html", "de"), routes.BASE + "de/hotbird-13e/")
         self.assertEqual(routes.route_path("index.html", "ar"), routes.BASE)
+        self.assertEqual(set(routes.SEO_META), set(routes.LANGS) - {"ar"})
+        for language, pages in routes.SEO_META.items():
+            self.assertEqual(set(pages), set(routes.ROUTED_PAGES))
 
     def test_wrapper_has_static_language_and_reciprocal_metadata(self):
         source = (
@@ -20,8 +23,12 @@ class LocaleRouteBuildTests(unittest.TestCase):
             '<link rel="canonical" href="' + routes.BASE + 'hotbird-13e.html">'
             '<link rel="alternate" hreflang="fr" href="old">'
             '<link rel="manifest" href="manifest.webmanifest">'
-            '</head><body><a href="en.html">English</a>'
-            '<script src="cf-lang.js?v=4"></script></body></html>'
+            '<title>Old title</title><meta name="description" content="old">'
+            '<meta property="og:title" content="old"><meta property="og:description" content="old">'
+            '<meta property="og:site_name" content="old"><meta name="apple-mobile-web-app-title" content="old">'
+            '</head><body><a class="brand" href="index.html"><img class="logo" src="brand/mark.svg"> old</a>'
+            '<a href="en.html">English</a>'
+            '<script src="cf-lang.js?v=4"></script><script src="cf-i18n.js?v=32"></script></body></html>'
         )
         out = routes.render_wrapper(source, "hotbird-13e.html", "de")
         self.assertTrue(out.startswith('<!doctype html><html lang="de" dir="ltr">'))
@@ -31,7 +38,16 @@ class LocaleRouteBuildTests(unittest.TestCase):
         self.assertIn('hreflang="ar" href="' + routes.BASE + 'hotbird-13e.html"', out)
         self.assertIn('hreflang="x-default" href="' + routes.BASE + 'hotbird-13e.html"', out)
         self.assertIn('href="' + routes.BASE + 'en/"', out)
-        self.assertIn('cf-lang.js?v=5', out)
+        self.assertIn('cf-lang.js?v=6', out)
+        self.assertIn('cf-i18n.js?v=33', out)
+        title, description = routes.SEO_META["de"]["hotbird-13e.html"]
+        self.assertIn('<title>' + title + '</title>', out)
+        self.assertIn('name="description" content="' + description + '"', out)
+        self.assertIn('property="og:title" content="' + title + '"', out)
+        self.assertIn('property="og:description" content="' + description + '"', out)
+        self.assertIn('property="og:site_name" content="Nitaq"', out)
+        self.assertIn('name="apple-mobile-web-app-title" content="Nitaq"', out)
+        self.assertIn('<span class="brand-name">Nitaq</span>', out)
         self.assertFalse(any(line.endswith((' ', '\t')) for line in out.splitlines()))
         self.assertNotIn('hreflang="fr" href="old"', out)
 

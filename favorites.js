@@ -1,4 +1,4 @@
-/* Taraddud — favourites. Saved on the visitor's own device (localStorage), no account, no login. */
+/* Nitaq — favourites. Saved on the visitor's own device (localStorage), no account, no login. */
 (function () {
   'use strict';
   var KEY = 'nitaq_favs_v1';

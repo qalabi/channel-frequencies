@@ -1,6 +1,5 @@
-/* تردد / Taraddud — طبقة اللغات: تقرأ مسار اللغة أو ?lang القديم، وتحول نصوص الواجهة من الكتالوج،
-   وتضيف قائمة اللغات في الهيدر. النصوص اللي مش في الكتالوج (أسماء أقمار وقنوات
-   وأي رقم جاي من البيانات) تفضل زي ما هي. */
+/* نطاق / Nitaq — language layer reads the locale path or legacy ?lang query,
+   translates interface text from the catalog, and adds the language switcher. */
 (function(){
   var KEY = 'cf:lang';
   var NAMES = {ar:'العربية',en:'English',fr:'Français',es:'Español',de:'Deutsch',pt:'Português',ru:'Русский',zh:'中文',hi:'हिन्दी',id:'Bahasa Indonesia',tr:'Türkçe',ur:'اردو'};
@@ -95,6 +94,10 @@
     if (og) og.setAttribute('content', canonicalUrl);
     var ol = document.querySelector('meta[property="og:locale"]');
     if (ol) ol.setAttribute('content', (window.CF_OG_LOCALES && window.CF_OG_LOCALES[lang]) || (lang + '_' + lang.toUpperCase()));
+    var os = document.querySelector('meta[property="og:site_name"]');
+    if (os) os.setAttribute('content', lang === 'ar' ? 'نطاق' : 'Nitaq');
+    var appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    if (appTitle) appTitle.setAttribute('content', lang === 'ar' ? 'نطاق' : 'Nitaq');
   } catch(e) {}
   function setDir(){
     document.documentElement.lang = lang;
@@ -102,6 +105,11 @@
   }
   function isBrand(el){
     try { return !!(el && el.closest && el.closest('a.brand, .brand')); } catch(e) { return false; }
+  }
+  function applyBrand(){
+    var brand = lang === 'ar' ? 'نطاق' : 'Nitaq';
+    var labels = document.querySelectorAll('.brand .brand-name');
+    for (var i=0;i<labels.length;i++) labels[i].textContent = brand;
   }
   function applyMarkedTerms(){
     if (!window.CF_TERM) return;
@@ -169,6 +177,7 @@
   }
   function apply(){
     setDir();
+    applyBrand();
     rewriteInternalLinks();
     if (lang === 'ar') return;
     joinInline();

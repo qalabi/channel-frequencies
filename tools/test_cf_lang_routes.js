@@ -12,6 +12,8 @@ function load(path, search = '', stored = null, options = {}) {
   const canonical = { value: '', setAttribute(name, value) { if (name === 'href') this.value = value; } };
   const ogUrl = { value: '', setAttribute(name, value) { if (name === 'content') this.value = value; } };
   const ogLocale = { value: '', setAttribute(name, value) { if (name === 'content') this.value = value; } };
+  const ogSiteName = { value: '', setAttribute(name, value) { if (name === 'content') this.value = value; } };
+  const appTitle = { value: '', setAttribute(name, value) { if (name === 'content') this.value = value; } };
   const document = {
     readyState: 'loading',
     baseURI: options.baseURI || base,
@@ -22,9 +24,14 @@ function load(path, search = '', stored = null, options = {}) {
       if (selector === 'link[rel="canonical"]') return canonical;
       if (selector === 'meta[property="og:url"]') return ogUrl;
       if (selector === 'meta[property="og:locale"]') return ogLocale;
+      if (selector === 'meta[property="og:site_name"]') return ogSiteName;
+      if (selector === 'meta[name="apple-mobile-web-app-title"]') return appTitle;
       return null;
     },
-    querySelectorAll(selector) { return selector === 'a[href]' ? (options.anchors || []) : []; },
+    querySelectorAll(selector) {
+      if (selector === '.brand .brand-name') return options.brandLabels || [];
+      return selector === 'a[href]' ? (options.anchors || []) : [];
+    },
     getElementById() { return null; },
     createTreeWalker() { return {nextNode() { return false; }}; },
     addEventListener(_name, callback) { document.domReady = callback; },
@@ -50,7 +57,7 @@ function load(path, search = '', stored = null, options = {}) {
   };
   vm.runInNewContext(code, context, { filename: 'cf-lang.js' });
   if (options.boot && document.domReady) document.domReady();
-  return {window, location, redirected, canonical, local};
+  return {window, location, redirected, canonical, local, ogSiteName, appTitle};
 }
 
 {
@@ -90,12 +97,16 @@ function load(path, search = '', stored = null, options = {}) {
     anchor('https://qalabi.github.io/channel-frequencies/dish.html'),
     anchor('https://example.com/receiver'),
   ];
-  load('/fr/', '', null, {boot: true, anchors: links});
+  const brandLabel = {textContent: 'نطاق'};
+  const page = load('/fr/', '', null, {boot: true, anchors: links, brandLabels: [brandLabel]});
   assert.strictEqual(links[0].getAttribute('href'), '/channel-frequencies/fr/nilesat-7w/');
   assert.strictEqual(links[1].getAttribute('href'), '/channel-frequencies/channels/al-mayadeen.html?lang=fr');
   assert.strictEqual(links[2].getAttribute('href'), '/channel-frequencies/fr/#faq');
   assert.strictEqual(links[3].getAttribute('href'), '/channel-frequencies/fr/dish/');
   assert.strictEqual(links[4].getAttribute('href'), 'https://example.com/receiver');
+  assert.strictEqual(brandLabel.textContent, 'Nitaq');
+  assert.strictEqual(page.ogSiteName.value, 'Nitaq');
+  assert.strictEqual(page.appTitle.value, 'Nitaq');
 }
 
 console.log('locale path, query redirect, canonical, channel-query, and link routing checks passed');
