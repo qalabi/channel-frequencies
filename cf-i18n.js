@@ -2120,6 +2120,7 @@ window.CF_FMT_APPLY = function(txt, lang){
     });
   }
   window.CF_DATESWAP = dateSwap;
+  window.CF_MONTHS = M;
   var UPD = {en:'site data updated: ', fr:'données mises à jour : ', es:'datos actualizados: ', de:'Daten aktualisiert: ', pt:'dados atualizados: ', ru:'данные обновлены: ', zh:'数据更新于 ', hi:'साइट डेटा अपडेट: ', id:'data situs diperbarui: ', tr:'site verisi güncellendi: ', ur:'سائٹ ڈیٹا اپ ڈیٹ: '};
   function srcLine(a, b, lang){
     var t = {
@@ -2158,6 +2159,74 @@ window.CF_FMT_APPLY = function(txt, lang){
     if (v) return dateSwap(v, lang);
     /* نص مختلط: أي تاريخ عربي جوه جملة اتحوّل */
     if (/\d{1,2}\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+\d{4}/.test(txt)) return dateSwap(txt, lang);
+    return null;
+  };
+})();
+
+/* مطابقة الكتالوج بتتجاهل التاريخ: جُمَل فيها تاريخ بتتغيّر كل يوم، فبنطابقها بعد
+   ما نشيل التاريخ، وبنحطّ تاريخ الصفحة نفسه مترجم مكانه. */
+(function(){
+  var AR_DATE = /(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+(\d{4})/;
+  var AR_G = /(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+(\d{4})/g;
+  function norm(s){ return s.replace(AR_G, '{D}'); }
+  var idx = {};
+  function indexFor(lang){
+    if (idx[lang]) return idx[lang];
+    var c = window.CF_CAT[lang] || {};
+    var m = {};
+    for (var k in c){ if (AR_DATE.test(k)){ var n = norm(k); if (!(n in m)) m[n] = k; } }
+    idx[lang] = m;
+    return m;
+  }
+  function transplant(src, val, lang){
+    var nd = src.match(AR_G) || [];
+    var i = 0;
+    var out = val.replace(AR_G, function(all){
+      var d = nd[i++] || all;
+      return window.CF_DATESWAP ? window.CF_DATESWAP(d, lang) : d;
+    });
+    if (i < nd.length){
+      var mon = (window.CF_MONTHS || {})[lang] || [];
+      if (mon.length){
+        var esc = mon.map(function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }).join('|');
+        var re = new RegExp('(\\d{1,2})[.,]?\\s*(?:de\\s+|\\.\\s*)?(?:' + esc + ')[,\\s]*(?:de\\s+)?(\\d{4})','g');
+        out = out.replace(re, function(){
+          var d = nd[i++] || null;
+          return d ? window.CF_DATESWAP(d, lang) : arguments[0];
+        });
+      }
+    }
+    return out;
+  }
+  function look(src, lang){
+    if (!lang || lang === 'ar' || !AR_DATE.test(src)) return null;
+    var hit = indexFor(lang)[norm(src)];
+    if (!hit) return null;
+    var val = window.CF_CAT[lang][hit];
+    if (!val || val === hit) return null;
+    return transplant(src, val, lang);
+  }
+  var baseT = window.CF_T;
+  window.CF_T = function(ar, lang){
+    var v = baseT(ar, lang);
+    if (v !== ar || !lang || lang === 'ar') return v;
+    var l = look(ar, lang);
+    return l || v;
+  };
+  var prev = window.CF_FMT_APPLY;
+  window.CF_FMT_APPLY = function(txt, lang){
+    if (lang === 'ar') return null;
+    var t = txt.replace(/\s+$/,'');
+    var trail = txt.slice(t.length);
+    var m = t.match(/^تاريخ تحديث بيانات الموقع:\s*(.+?)\s*·?$/);
+    if (m){
+      var v = prev ? prev('آخر تحديث للبيانات: ' + m[1], lang) : null;
+      if (v) return v + (t.slice(-1)==='·' ? ' ·' : '') + trail;
+    }
+    var c = look(t, lang);
+    if (c) return c + trail;
+    var r = prev ? prev(txt, lang) : null;
+    if (r) return r;
     return null;
   };
 })();
