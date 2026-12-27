@@ -11,6 +11,7 @@ data.json جاي من KingOfSat (شوف scrape.js). لو عايز تحدّث ا�
   2) احفظ الناتج في data.json بنفس الشكل
   3) شغّل build.py تاني وارفع الملفات
 """
+import glob
 import json, os, re, html, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -620,6 +621,12 @@ def main():
         meta = POS_META[p["key"]]
         pages.append((meta["file"], satellite_page(p["key"], p, meta)))
         urls.append(meta["file"])
+
+    # صفحات القنوات بتتبني بـtools/chansync.py — لازم تفضل في السايت ماب
+    for _f in sorted(glob.glob(os.path.join(HERE, "channels", "*.html"))):
+        _rel = "channels/" + os.path.basename(_f)
+        if _rel not in urls:
+            urls.append(_rel)
 
     robots = "User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE_URL
 
