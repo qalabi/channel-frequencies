@@ -2677,3 +2677,44 @@ window.CF_FMT_APPLY = function(txt, lang){
     return prev ? prev(txt, lang) : null;
   };
 })();
+
+/* شرائح التصنيف: القيمة في الكود (data-cat="general") ما تتلمسش، والنص الظاهر يتترجم. */
+(function(){
+  var L = {
+    'عامة':['General','Général','General','Allgemein','Geral','Общие','综合','सामान्य','Umum','Genel','عام'],
+    'منوّعة':['Variety','Variétés','Variedades','Gemischt','Variedades','Разное','综合娱乐','विविध','Aneka','Çeşitli','متنوع'],
+    'أخبار':['News','Infos','Noticias','Nachrichten','Notícias','Новости','新闻','समाचार','Berita','Haber','خبریں'],
+    'رياضة':['Sports','Sport','Deportes','Sport','Desporto','Спорт','体育','खेल','Olahraga','Spor','کھیل'],
+    'أفلام':['Movies','Films','Películas','Filme','Filmes','Фильмы','电影','फ़िल्में','Film','Film','فلمیں'],
+    'دينية':['Religious','Religieux','Religioso','Religiös','Religioso','Религиозные','宗教','धार्मिक','Religi','Dini','مذہبی'],
+    'ترفيه':['Entertainment','Divertissement','Entretenimiento','Unterhaltung','Entretenimento','Развлечения','娱乐','मनोरंजन','Hiburan','Eğlence','تفریح'],
+    'أطفال':['Kids','Jeunesse','Infantil','Kinder','Infantil','Детские','儿童','बच्चे','Anak','Çocuk','بچے'],
+    'مسلسلات':['Series','Séries','Series','Serien','Séries','Сериалы','剧集','सीरीज़','Serial','Dizi','سیریز'],
+    'وثائقيات':['Documentaries','Documentaires','Documentales','Dokus','Documentários','Документальные','纪录片','डॉक्यूमेंट्री','Dokumenter','Belgesel','دستاویزی'],
+    'موسيقى':['Music','Musique','Música','Musik','Música','Музыка','音乐','संगीत','Musik','Müzik','موسیقی'],
+    'طبخ':['Cooking','Cuisine','Cocina','Kochen','Culinária','Кулинария','美食','खाना','Masakan','Yemek','کھانا'],
+    'ثقافية':['Culture','Culture','Cultura','Kultur','Cultura','Культура','文化','संस्कृति','Budaya','Kültür','ثقافت'],
+    'أعمال':['Business','Affaires','Negocios','Wirtschaft','Negócios','Бизнес','商业','कारोबार','Bisnis','İş','کاروبار'],
+    'أسلوب حياة':['Lifestyle','Art de vivre','Estilo de vida','Lifestyle','Estilo de vida','Стиль жизни','生活方式','लाइफ़स्टाइल','Gaya hidup','Yaşam','طرزِ زندگی'],
+    'عروض':['Shows','Émissions','Programas','Shows','Programas','Шоу','节目','शो','Acara','Program','پروگرام'],
+    'سياسة':['Politics','Politique','Política','Politik','Política','Политика','政治','राजनीति','Politik','Siyaset','سیاست'],
+    'ألعاب':['Games','Jeux','Juegos','Spiele','Jogos','Игры','游戏','गेम','Game','Oyun','گیمز'],
+    'كوميديا':['Comedy','Comédie','Comedia','Comedy','Comédia','Комедия','喜剧','कॉमेडी','Komedi','Komedi','مزاحیہ'],
+    'سباقات':['Racing','Courses','Carreras','Rennen','Corridas','Гонки','赛车','रेसिंग','Balap','Yarış','ریسنگ'],
+    'سفر':['Travel','Voyage','Viajes','Reisen','Viagens','Путешествия','旅行','यात्रा','Perjalanan','Seyahat','سفر'],
+    'تاريخ':['History','Histoire','Historia','Geschichte','História','История','历史','इतिहास','Sejarah','Tarih','تاریخ']
+  };
+  var IDX = ['en','fr','es','de','pt','ru','zh','hi','id','tr','ur'];
+  var prev = window.CF_FMT_APPLY;
+  window.CF_FMT_APPLY = function(txt, lang){
+    if (lang === 'ar') return null;
+    var k = IDX.indexOf(lang);
+    if (k < 0) return prev ? prev(txt, lang) : null;
+    var t = txt.replace(/\s+$/,'');
+    var trail = txt.slice(t.length);
+    if (L[t] && L[t][k]) return L[t][k] + trail;
+    var m = t.match(/^([^·]+?) · (.+)$/);
+    if (m && L[m[1].trim()] && L[m[1].trim()][k]) return L[m[1].trim()][k] + ' · ' + m[2] + trail;
+    return prev ? prev(txt, lang) : null;
+  };
+})();
