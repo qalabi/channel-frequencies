@@ -374,3 +374,37 @@ window.CF_FMT_APPLY = function(txt, lang){
   for (var i=0;i<rules.length;i++){ var m = txt.match(rules[i][0]); if (m) return rules[i][1](m); }
   return null;
 };
+
+/* أسماء الأقمار والاتجاهات: لاتينية في كل اللغات غير العربية، بنفس الشكل اللي
+   في en.html (Nilesat / Badr / Hotbird / Turksat / Eutelsat 8 · 7°W · 26°E).
+   البراند «تردد» بيفضل عربي. */
+(function(){
+  var N = [['نايل سات','Nilesat'],['هوت بيرد','Hotbird'],['يوتلسات 8','Eutelsat 8'],['تركسات','Turksat'],['بدر','Badr']];
+  function lat(s){
+    for (var i=0;i<N.length;i++) s = s.split(N[i][0]).join(N[i][1]);
+    return s.replace(/(\d+(?:\.\d+)?)°\s*غرب/g,'$1°W').replace(/(\d+(?:\.\d+)?)°\s*شرق/g,'$1°E')
+            .replace(/(\d+(?:\.\d+)?)°\s*شمال/g,'$1°N').replace(/(\d+(?:\.\d+)?)°\s*جنوب/g,'$1°S');
+  }
+  window.CF_SATLATIN = lat;
+  var old = window.CF_FMT_APPLY;
+  var AND = {en:'and', fr:'et', es:'y', de:'und', pt:'e', ru:'и', zh:'和', hi:'और', id:'dan', tr:'ve', ur:'اور'};
+  window.CF_FMT_APPLY = function(txt, lang){
+    if (lang === 'ar') return null;
+    if (/^(نايل سات|هوت بيرد|يوتلسات 8|تركسات|بدر)\s+[\d.]+°\s*(شرق|غرب)$/.test(txt)) return lat(txt);
+    var sum = txt.match(/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/);
+    if (sum){
+      var names = sum[4].replace(/\.$/,'').split(/[،]\s*|\s+و/).filter(function(x){return x.trim();}).map(function(x){return lat(x.trim());});
+      var list = names.length > 1 ? names.slice(0,-1).join(', ') + ' ' + (AND[lang]||'and') + ' ' + names[names.length-1] : names.join('');
+      if (lang === 'fr') return sum[1] + ' fréquences et ' + sum[2] + ' chaînes sur ' + sum[3] + ' satellites : ' + list + '.';
+      if (lang === 'en') return sum[1] + ' frequencies and ' + sum[2] + ' channels across ' + sum[3] + ' satellites: ' + list + '.';
+      return null;
+    }
+    var v = old ? old(txt, lang) : null;
+    return v ? lat(v) : null;
+  };
+  (window.CF_LANGS || []).forEach(function(l){
+    if (l === 'ar') return;
+    var c = window.CF_CAT[l]; if (!c) return;
+    for (var i=0;i<N.length;i++) if (!c[N[i][0]]) c[N[i][0]] = N[i][1];
+  });
+})();
