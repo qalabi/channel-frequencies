@@ -2575,3 +2575,50 @@ window.CF_FMT_APPLY = function(txt, lang){
     return prev ? prev(txt, lang) : null;
   };
 })();
+
+/* الفوتر المقطّع على أكتر من عقدة (حوالين لينكات KingOfSat و«تنبيهات الترددات»). */
+(function(){
+  var FROM = {en:'Data from the ', fr:'Données du catalogue ', es:'Datos del catálogo ', de:'Daten aus dem Katalog ',
+              pt:'Dados do catálogo ', ru:'Данные из каталога ', zh:'数据来自目录 ', hi:'डेटा कैटलॉग से ', id:'Data dari katalog ', tr:'Veriler katalogdan ', ur:'ڈیٹا کیٹلاگ سے '};
+  var AFTER = {
+    en:' (en.kingofsat.tv), taken on {d}. Frequencies change when broadcasters adjust their transmission, and the date shown for each frequency is the last change recorded at the source, not the date of a personal test.',
+    fr:" (en.kingofsat.tv), relevées le {d}. Les fréquences changent quand les chaînes modifient leur diffusion, et la date indiquée pour chaque fréquence est la dernière modification enregistrée à la source, pas la date d'un test personnel.",
+    es:' (en.kingofsat.tv), tomados el {d}. Las frecuencias cambian cuando los canales ajustan su emisión, y la fecha de cada frecuencia es el último cambio registrado en la fuente, no la fecha de una prueba personal.',
+    de:' (en.kingofsat.tv), Stand {d}. Frequenzen ändern sich, wenn Sender ihre Ausstrahlung anpassen, und das Datum an jeder Frequenz ist die zuletzt an der Quelle erfasste Änderung, nicht das Datum eines eigenen Tests.',
+    pt:' (en.kingofsat.tv), obtidos em {d}. As frequências mudam quando os canais ajustam a emissão, e a data de cada frequência é a última alteração registada na fonte, não a data de um teste pessoal.',
+    ru:' (en.kingofsat.tv), снято {d}. Частоты меняются, когда каналы меняют вещание, а дата у каждой частоты — последнее изменение у источника, а не дата личной проверки.',
+    zh:'（en.kingofsat.tv），获取于 {d}。频道调整播出时频率会变化，每条频率旁的日期是来源记录的最后一次改动，不是个人实测日期。',
+    hi:' (en.kingofsat.tv), {d} को लिए गए। चैनल प्रसारण बदलते हैं तो फ़्रीक्वेंसी बदलती हैं, और हर फ़्रीक्वेंसी पर तिथि स्रोत पर दर्ज आख़िरी बदलाव है, किसी निजी जाँच की तिथि नहीं।',
+    id:' (en.kingofsat.tv), diambil pada {d}. Frekuensi berubah saat kanal menyesuaikan siaran, dan tanggal di setiap frekuensi adalah perubahan terakhir yang tercatat di sumber, bukan tanggal uji pribadi.',
+    tr:' (en.kingofsat.tv), {d} tarihinde alındı. Kanallar yayınını değiştirdiğinde frekanslar değişir; her frekanstaki tarih kaynakta kayıtlı son değişikliktir, kişisel test tarihi değildir.',
+    ur:' (en.kingofsat.tv)، {d} کو لیے گئے۔ چینلز نشریات بدلتے ہیں تو فریکوئنسیاں بدلتی ہیں، اور ہر فریکوئنسی پر تاریخ ماخذ پر درج آخری تبدیلی ہے، کسی ذاتی جانچ کی تاریخ نہیں۔'};
+  var SNAP2 = {
+    en:'A fixed snapshot from {d} — this page does not update itself, and the frequencies written here are the ones we had that day. Current frequencies and later changes are in ',
+    fr:"Un instantané fixe du {d} — cette page ne se met pas à jour toute seule, et les fréquences inscrites sont celles que nous avions ce jour-là. Les fréquences actuelles et les changements ultérieurs sont dans ",
+    es:'Una captura fija del {d} — esta página no se actualiza sola, y las frecuencias escritas son las que teníamos ese día. Las frecuencias actuales y los cambios posteriores están en ',
+    de:'Eine feste Momentaufnahme vom {d} — diese Seite aktualisiert sich nicht selbst, und die Frequenzen hier sind die, die wir an dem Tag hatten. Aktuelle Frequenzen und spätere Änderungen stehen in ',
+    pt:'Uma captura fixa de {d} — esta página não se atualiza sozinha, e as frequências escritas são as que tínhamos nesse dia. As frequências atuais e as alterações posteriores estão em ',
+    ru:'Фиксированный снимок от {d} — страница не обновляется сама, а частоты здесь те, что были у нас в тот день. Актуальные частоты и позднейшие изменения — в разделе ',
+    zh:'{d} 的固定快照 — 本页不会自动更新，这里的频率是当天的数据。当前频率和之后的改动在',
+    hi:'{d} का स्थिर स्नैपशॉट — यह पेज खुद अपडेट नहीं होता, और यहाँ लिखी फ़्रीक्वेंसी उस दिन की हैं। मौजूदा फ़्रीक्वेंसी और बाद के बदलाव यहाँ हैं: ',
+    id:'Cuplikan tetap dari {d} — halaman ini tidak memperbarui sendiri, dan frekuensi di sini adalah yang kami miliki hari itu. Frekuensi terkini dan perubahan berikutnya ada di ',
+    tr:'{d} tarihli sabit bir anlık görüntü — bu sayfa kendini güncellemez ve buradaki frekanslar o gün elimizde olanlardır. Güncel frekanslar ve sonraki değişimler şurada: ',
+    ur:'{d} کا مستقل اسنیپ شاٹ — یہ صفحہ خود اپ ڈیٹ نہیں ہوتا، اور یہاں لکھی فریکوئنسیاں اُس دن کی ہیں۔ موجودہ فریکوئنسیاں اور بعد کی تبدیلیاں یہاں ہیں: '};
+  var prev = window.CF_FMT_APPLY;
+  window.CF_FMT_APPLY = function(txt, lang){
+    if (lang === 'ar') return null;
+    var t = txt.replace(/\s+$/,'');
+    var trail = txt.slice(t.length);
+    var m;
+    if (FROM[lang] && t === 'البيانات من كتالوج') return FROM[lang].trim() + ' ' + trail;
+    if (AFTER[lang] && (m = t.match(/^\(en\.kingofsat\.tv\)، مأخوذة بتاريخ (.+?)\. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر مش تاريخ تجربة شخصية\.$/))){
+      var d1 = window.CF_DATESWAP ? window.CF_DATESWAP(m[1], lang) : m[1];
+      return AFTER[lang].replace('{d}', d1) + trail;
+    }
+    if (SNAP2[lang] && (m = t.match(/^لقطة ثابتة من (.+?) — الصفحة دي مش بتتحدّث لوحدها، والترددات المكتوبة فيها هي اللي كانت عندنا يومها\. الترددات الحالية والتغييرات اللي حصلت بعد كده في$/))){
+      var d2 = window.CF_DATESWAP ? window.CF_DATESWAP(m[1], lang) : m[1];
+      return SNAP2[lang].replace('{d}', d2) + trail;
+    }
+    return prev ? prev(txt, lang) : null;
+  };
+})();
