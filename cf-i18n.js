@@ -2081,3 +2081,83 @@ window.CF_FMT_APPLY = function(txt, lang){
     return prev(txt, lang);
   };
 })();
+
+/* التواريخ وجُمل المصدر: الصفحات اللي بتبني محتواها من البيانات (التغييرات والتنبيهات)
+   فيها تواريخ عربية زي «25 ديسمبر 2026» مش موجودة في الكتالوج، فبتتحوّل هنا. */
+(function(){
+  var M = {
+    en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+    fr:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
+    es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
+    de:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
+    pt:['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],
+    ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+    zh:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+    hi:['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],
+    id:['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],
+    tr:['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],
+    ur:['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر']
+  };
+  var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function monthIndex(name){
+    for (var i=0;i<AR_MONTHS.length;i++) if (AR_MONTHS[i] === name) return i;
+    return -1;
+  }
+  function fmtDate(d, m, y, lang){
+    var name = (M[lang]||M.en)[m];
+    if (lang === 'zh') return y + '年' + name + d + '日';
+    if (lang === 'de') return d + '. ' + name + ' ' + y;
+    if (lang === 'pt') return d + ' de ' + name + ' de ' + y;
+    if (lang === 'fr') return d + ' ' + name + ' ' + y;
+    return d + ' ' + name + ' ' + y;
+  }
+  /* يستبدل أي تاريخ عربي جوه نص بأي لغة. */
+  function dateSwap(s, lang){
+    if (!s) return s;
+    return s.replace(/(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+(\d{4})/g, function(all, d, mo, y){
+      var i = monthIndex(mo);
+      return i < 0 ? all : fmtDate(d, i, y, lang);
+    });
+  }
+  window.CF_DATESWAP = dateSwap;
+  var UPD = {en:'site data updated: ', fr:'données mises à jour : ', es:'datos actualizados: ', de:'Daten aktualisiert: ', pt:'dados atualizados: ', ru:'данные обновлены: ', zh:'数据更新于 ', hi:'साइट डेटा अपडेट: ', id:'data situs diperbarui: ', tr:'site verisi güncellendi: ', ur:'سائٹ ڈیٹا اپ ڈیٹ: '};
+  function srcLine(a, b, lang){
+    var t = {
+      en:'Source date: {a} · detected {b} · Source:',
+      fr:'Date de la source : {a} · détecté le {b} · Source :',
+      es:'Fecha de la fuente: {a} · detectado el {b} · Fuente:',
+      de:'Quelldatum: {a} · erkannt am {b} · Quelle:',
+      pt:'Data da fonte: {a} · detetado em {b} · Fonte:',
+      ru:'Дата источника: {a} · обнаружено {b} · Источник:',
+      zh:'来源日期：{a} · 发现于 {b} · 来源：',
+      hi:'स्रोत तिथि: {a} · पता चला {b} · स्रोत:',
+      id:'Tanggal sumber: {a} · terdeteksi {b} · Sumber:',
+      tr:'Kaynak tarihi: {a} · bulunma {b} · Kaynak:',
+      ur:'ماخذ تاریخ: {a} · دریافت {b} · ماخذ:'
+    }[lang];
+    if (!t) return null;
+    return t.replace('{a}', a).replace('{b}', b);
+  }
+  var prev = window.CF_FMT_APPLY;
+  window.CF_FMT_APPLY = function(txt, lang){
+    if (lang === 'ar') return null;
+    var lat = window.CF_SATLATIN || function(x){return x;};
+    var t = txt.replace(/\s+$/,'').replace(/\s+·$/,' ·');
+    var trail = txt.slice(t.length);
+    /* لافتة مركّبة: قمر + اتجاه · تردد */
+    if (/^(نايل سات|هوت بيرد|يوتلسات 8|تركسات|بدر)\s*[\d.]+°\s*(شرق|غرب)\s*·/.test(t)) return lat(t) + trail;
+    /* تاريخ لوحده */
+    if (/^\d{1,2}\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+\d{4}$/.test(t)) return dateSwap(t, lang) + trail;
+    /* آخر تحديث للبيانات */
+    var u = t.match(/^آخر تحديث للبيانات:\s*(.+?)\s*·?$/);
+    if (u && UPD[lang]) return UPD[lang] + dateSwap(u[1], lang) + (t.slice(-1)==='·' ? ' ·' : '') + trail;
+    /* تاريخ المصدر · اكتُشف في · المصدر */
+    var s = t.match(/^تاريخ المصدر:\s*(.+?)\s*·\s*اكتُشف في\s*(.+?)\s*·\s*المصدر:$/);
+    if (s){ var line = srcLine(dateSwap(s[1],lang), dateSwap(s[2],lang), lang); if (line) return line + trail; }
+    var v = prev ? prev(txt, lang) : null;
+    if (v) return dateSwap(v, lang);
+    /* نص مختلط: أي تاريخ عربي جوه جملة اتحوّل */
+    if (/\d{1,2}\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+\d{4}/.test(txt)) return dateSwap(txt, lang);
+    return null;
+  };
+})();
