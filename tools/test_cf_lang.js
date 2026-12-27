@@ -20,7 +20,14 @@ function localeContext(extras = {}) {
   assert.strictEqual(window.CF_TERM('channel-count', 'es'), 'Canales');
   assert.strictEqual(window.CF_TERM('channel-count', 'de'), 'Sender');
   assert.strictEqual(window.CF_TERM('channel-count', 'zh'), '频道');
-  assert.strictEqual(window.CF_T('ابحث باسم القناة…', 'es'), 'Buscar por nombre de canal…');
+  assert.strictEqual(window.CF_T('ابحث باسم القناة…', 'es'), 'Buscar canal…');
+  assert.strictEqual(window.CF_T('ابحث باسم القناة…', 'de'), 'Sendernamen suchen…');
+  const englishPlaceholder = window.CF_T('ابحث باسم القناة…', 'en');
+  for (const lang of ['fr', 'es', 'de', 'pt', 'ru', 'zh', 'hi', 'id', 'tr', 'ur']) {
+    const translatedPlaceholder = window.CF_T('ابحث باسم القناة…', lang);
+    assert.ok([...translatedPlaceholder].length < [...englishPlaceholder].length,
+      `${lang} placeholder must be shorter than English`);
+  }
   assert.strictEqual(window.CF_T('ابحث داخل النتائج', 'de'), 'In den Ergebnissen suchen');
   assert.strictEqual(window.CF_NUMBER(2579, 'es'), '2.579');
   assert.strictEqual(window.CF_NUMBER(1536, 'es'), '1.536');
@@ -133,7 +140,7 @@ function localeContext(extras = {}) {
   assert.strictEqual(nodes[3].nodeValue, 'Todos', 'visible option text must translate');
   assert.strictEqual(nodes[4].nodeValue, 'Todos', 'visible option text must translate in every filter');
   assert.strictEqual(nodes[5].nodeValue, 'Todos los satélites', 'all-satellites option must translate');
-  assert.strictEqual(searchInput.getAttribute('placeholder'), 'Buscar por nombre de canal…');
+  assert.strictEqual(searchInput.getAttribute('placeholder'), 'Buscar canal…');
   assert.strictEqual(searchInput.getAttribute('aria-label'), 'Buscar en los resultados');
   assert.strictEqual(channelOption.value, 'all', 'option value must remain unchanged');
   assert.strictEqual(qualityOption.value, 'all', 'option value must remain unchanged');

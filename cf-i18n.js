@@ -2954,10 +2954,10 @@ window.CF_FMT_APPLY = function(txt, lang){
 (function(){
   var labels = {
     'ابحث باسم القناة…': {
-      en:'Search by channel name…', fr:'Rechercher par nom de chaîne…', es:'Buscar por nombre de canal…',
-      de:'Nach Sendernamen suchen…', pt:'Buscar pelo nome do canal…', ru:'Поиск по названию канала…',
-      zh:'搜索频道名称…', hi:'चैनल के नाम से खोजें…', id:'Cari berdasarkan nama saluran…',
-      tr:'Kanal adına göre ara…', ur:'چینل کے نام سے تلاش کریں…'
+      en:'Search by channel name…', fr:'Chercher une chaîne…', es:'Buscar canal…',
+      de:'Sendernamen suchen…', pt:'Buscar canal…', ru:'Поиск каналов…',
+      zh:'搜索频道名称…', hi:'चैनल के नाम से खोजें…', id:'Cari saluran…',
+      tr:'Kanal adına göre ara…', ur:'چینل تلاش کریں…'
     },
     'ابحث داخل النتائج': {
       en:'Search within results', fr:'Rechercher dans les résultats', es:'Buscar en los resultados',
