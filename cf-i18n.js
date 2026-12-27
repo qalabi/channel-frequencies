@@ -187,7 +187,8 @@ window.CF_CAT = {
     "فلترة": "Filters",
     "التصنيف": "Category",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "No channel matches this filter. Try removing a filter or changing the search word.",
-    "إزاي تضيف التردد على الرسيفر": "How to add the frequency on your receiver"
+    "إزاي تضيف التردد على الرسيفر": "How to add the frequency on your receiver",
+    "أضف لقنواتي": "Add to my channels"
   },
   fr: {
     "الرئيسية": "Accueil",
@@ -372,7 +373,8 @@ window.CF_CAT = {
     "فلترة": "Filtres",
     "التصنيف": "Catégorie",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Aucune chaîne ne correspond à ce filtre. Essayez de retirer un filtre ou de changer le mot recherché.",
-    "إزاي تضيف التردد على الرسيفر": "Comment ajouter la fréquence sur votre décodeur"
+    "إزاي تضيف التردد على الرسيفر": "Comment ajouter la fréquence sur votre décodeur",
+    "أضف لقنواتي": "Ajouter à mes chaînes"
   },
   es: {
     "الرئيسية": "Inicio",
@@ -558,7 +560,8 @@ window.CF_CAT = {
     "فلترة": "Filtros",
     "التصنيف": "Categoría",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Ningún canal coincide con este filtro. Prueba a quitar un filtro o cambiar la búsqueda.",
-    "إزاي تضيف التردد على الرسيفر": "Cómo añadir la frecuencia en tu receptor"
+    "إزاي تضيف التردد على الرسيفر": "Cómo añadir la frecuencia en tu receptor",
+    "أضف لقنواتي": "Añadir a mis canales"
   },
   de: {
     "الرئيسية": "Startseite",
@@ -743,7 +746,8 @@ window.CF_CAT = {
     "فلترة": "Filter",
     "التصنيف": "Kategorie",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Kein Sender passt zu diesem Filter. Entferne einen Filter oder ändere den Suchbegriff.",
-    "إزاي تضيف التردد على الرسيفر": "So trägst du die Frequenz im Receiver ein"
+    "إزاي تضيف التردد على الرسيفر": "So trägst du die Frequenz im Receiver ein",
+    "أضف لقنواتي": "Zu meinen Sendern"
   },
   pt: {
     "الرئيسية": "Início",
@@ -928,7 +932,8 @@ window.CF_CAT = {
     "فلترة": "Filtros",
     "التصنيف": "Categoria",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Nenhum canal corresponde a este filtro. Tenta remover um filtro ou mudar a palavra de pesquisa.",
-    "إزاي تضيف التردد على الرسيفر": "Como adicionar a frequência no recetor"
+    "إزاي تضيف التردد على الرسيفر": "Como adicionar a frequência no recetor",
+    "أضف لقنواتي": "Adicionar aos meus canais"
   },
   ru: {
     "الرئيسية": "Главная",
@@ -1113,7 +1118,8 @@ window.CF_CAT = {
     "فلترة": "Фильтры",
     "التصنيف": "Категория",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Ни один канал не подходит под этот фильтр. Уберите фильтр или измените запрос.",
-    "إزاي تضيف التردد على الرسيفر": "Как добавить частоту в ресивер"
+    "إزاي تضيف التردد على الرسيفر": "Как добавить частоту в ресивер",
+    "أضف لقنواتي": "Добавить в мои каналы"
   },
   zh: {
     "الرئيسية": "首页",
@@ -1298,7 +1304,8 @@ window.CF_CAT = {
     "فلترة": "筛选",
     "التصنيف": "分类",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "没有频道符合此筛选条件。试试去掉一个筛选条件或换个搜索词。",
-    "إزاي تضيف التردد على الرسيفر": "如何在接收机上添加频率"
+    "إزاي تضيف التردد على الرسيفر": "如何在接收机上添加频率",
+    "أضف لقنواتي": "加入我的频道"
   },
   hi: {
     "الرئيسية": "होम",
@@ -1483,7 +1490,8 @@ window.CF_CAT = {
     "فلترة": "फ़िल्टर",
     "التصنيف": "श्रेणी",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "इस फ़िल्टर से कोई चैनल नहीं मिला। कोई फ़िल्टर हटाएँ या खोज शब्द बदलें।",
-    "إزاي تضيف التردد على الرسيفر": "रीसीवर पर फ़्रीक्वेंसी कैसे जोड़ें"
+    "إزاي تضيف التردد على الرسيفر": "रीसीवर पर फ़्रीक्वेंसी कैसे जोड़ें",
+    "أضف لقنواتي": "मेरे चैनल में जोड़ें"
   },
   id: {
     "الرئيسية": "Beranda",
@@ -1668,7 +1676,8 @@ window.CF_CAT = {
     "فلترة": "Filter",
     "التصنيف": "Kategori",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Tidak ada kanal yang cocok dengan filter ini. Coba hapus filter atau ubah kata pencarian.",
-    "إزاي تضيف التردد على الرسيفر": "Cara menambah frekuensi di receiver"
+    "إزاي تضيف التردد على الرسيفر": "Cara menambah frekuensi di receiver",
+    "أضف لقنواتي": "Tambah ke kanal saya"
   },
   tr: {
     "الرئيسية": "Ana sayfa",
@@ -1853,7 +1862,8 @@ window.CF_CAT = {
     "فلترة": "Filtreler",
     "التصنيف": "Kategori",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Bu filtreye uyan kanal yok. Bir filtreyi kaldırın veya arama kelimesini değiştirin.",
-    "إزاي تضيف التردد على الرسيفر": "Frekansı uydu alıcısına nasıl eklersiniz"
+    "إزاي تضيف التردد على الرسيفر": "Frekansı uydu alıcısına nasıl eklersiniz",
+    "أضف لقنواتي": "Kanallarıma ekle"
   },
   ur: {
     "الرئيسية": "ہوم",
@@ -2038,7 +2048,8 @@ window.CF_CAT = {
     "فلترة": "فلٹر",
     "التصنيف": "زمرہ",
     "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "اس فلٹر سے کوئی چینل نہیں ملا۔ کوئی فلٹر ہٹائیں یا تلاش کا لفظ بدلیں۔",
-    "إزاي تضيف التردد على الرسيفر": "ریسیور پر فریکوئنسی کیسے شامل کریں"
+    "إزاي تضيف التردد على الرسيفر": "ریسیور پر فریکوئنسی کیسے شامل کریں",
+    "أضف لقنواتي": "میرے چینلز میں شامل کریں"
   }
 };
 window.CF_T = function(ar, lang){ var c = window.CF_CAT[(lang||'ar')]; return (c && c[ar]) || ar; };
@@ -2522,7 +2533,7 @@ window.CF_FMT_APPLY = function(txt, lang){
     var t = txt.replace(/\s+$/,'');
     var trail = txt.slice(t.length);
     var m;
-    if (UPD[lang] && (m = t.match(/^آخر تحديث: (.+)$/))){
+    if (UPD[lang] && (m = t.match(/^آخر تحديث: (.+)$/)) && /\d{1,2}\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+\d{4}/.test(m[1])){
       return UPD[lang] + (window.CF_DATESWAP ? window.CF_DATESWAP(m[1], lang) : m[1]) + trail;
     }
     if (SHOW[lang] && (m = t.match(/^عرض ([\d,]+)$/))) return SHOW[lang].replace('{n}', m[1]) + trail;
