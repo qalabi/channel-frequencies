@@ -41,6 +41,17 @@ function localeContext(extras = {}) {
   assert.strictEqual(window.CF_FMT_APPLY('178 تردد · 943 قناة', 'zh'), '178 个频率 · 943 个频道');
   assert.strictEqual(window.CF_FMT_APPLY('614 قناة · 178 تردد', 'es'), '614 canales · 178 frecuencias');
   assert.strictEqual(window.CF_FMT_APPLY('614 قناة · 2.579 تردد', 'es'), '614 canales · 2.579 frecuencias');
+  const dynamicCountKey = Object.keys(window.CF_CAT.en).find(key => /\(\d+\)$/.test(key) &&
+    window.CF_LANGS.filter(code => code !== 'ar').every(code => window.CF_CAT[code][key]));
+  assert.ok(dynamicCountKey, 'find a catalog entry with a parenthetical dynamic count');
+  const dynamicCountSource = dynamicCountKey.replace(/\d+(?=\))/, '1083');
+  for (const lang of window.CF_LANGS.filter(code => code !== 'ar')) {
+    const expected = window.CF_CAT[lang][dynamicCountKey].replace(/\d+(?=\))/, '1083');
+    assert.strictEqual(window.CF_FMT_APPLY(dynamicCountSource, lang), expected,
+      `dynamic parenthetical count should be translated for ${lang}`);
+    assert.strictEqual(window.CF_T(dynamicCountSource, lang), expected,
+      `CF_T should translate dynamic parenthetical count for ${lang}`);
+  }
   assert.strictEqual(window.CF_FMT_APPLY('614 تردد و2.579 قناة على 12 أقمار: نايل سات، هوت بيرد', 'es'), '614 frecuencias y 2.579 canales en 12 satélites: Nilesat y Hotbird.');
   assert.strictEqual(window.CF_FMT_APPLY('178 تردد و943 قناة على 12 أقمار: نايل سات، هوت بيرد', 'es'), '178 frecuencias y 943 canales en 12 satélites: Nilesat y Hotbird.');
   assert.strictEqual(window.CF_FMT_APPLY('178 تردد و943 قناة على 12 أقمار: نايل سات، هوت بيرد', 'de'), '178 Frequenzen und 943 Sender auf 12 Satelliten: Nilesat und Hotbird.');
@@ -82,7 +93,7 @@ function localeContext(extras = {}) {
   const satelliteOption = makeParent('OPTION', 'all-sats');
   const searchInput = makeParent('INPUT', undefined, [], { placeholder: 'ابحث باسم القناة…', 'aria-label': 'ابحث داخل النتائج' });
   const nodes = [
-    { nodeName: '#text', nodeValue: 'تردد', parentNode: brandParent },
+    { nodeName: '#text', nodeValue: 'نطاق', parentNode: brandParent },
     { nodeName: '#text', nodeValue: 'تردد', parentNode: frequencyParent },
     { nodeName: '#text', nodeValue: 'قناة', parentNode: channelParent },
     { nodeName: '#text', nodeValue: 'الكل', parentNode: channelOption },
@@ -134,7 +145,7 @@ function localeContext(extras = {}) {
   vm.runInContext(fs.readFileSync(path.join(root, 'cf-lang.js'), 'utf8'), context, { filename: 'cf-lang.js' });
 
   assert.strictEqual(window.CF_LANG, 'es');
-  assert.strictEqual(nodes[0].nodeValue, 'تردد', 'brand text in .brand must stay Arabic');
+  assert.strictEqual(nodes[0].nodeValue, 'نطاق', 'brand text in .brand must stay Arabic');
   assert.strictEqual(nodes[1].nodeValue, 'Frecuencias', 'marked ordinary frequency unit must use the catalog');
   assert.strictEqual(nodes[2].nodeValue, 'Canales', 'marked channel count must use the locale plural');
   assert.strictEqual(nodes[3].nodeValue, 'Todos', 'visible option text must translate');

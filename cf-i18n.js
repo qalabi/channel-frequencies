@@ -2591,11 +2591,25 @@ window.CF_FMT_APPLY = function(txt, lang){
     if (!val || val === hit) return null;
     return transplant(src, val, lang);
   }
+  function dynamicCount(src, lang){
+    var m = src.match(/^(.*\()([0-9٠-٩۰-۹,٬٫]+)\)$/);
+    if (!m || !lang || lang === 'ar') return null;
+    var normalized = src.replace(/[0-9٠-٩۰-۹,٬٫]+(?=\))/, '{N}');
+    var catalog = window.CF_CAT[lang] || {};
+    for (var key in catalog){
+      if (!/\([0-9٠-٩۰-۹,٬٫]+\)$/.test(key)) continue;
+      if (key.replace(/[0-9٠-٩۰-۹,٬٫]+(?=\))/, '{N}') !== normalized) continue;
+      var translated = catalog[key];
+      if (!translated || translated === key) return null;
+      return translated.replace(/[0-9٠-٩۰-۹,٬٫]+(?=\))/, m[2]);
+    }
+    return null;
+  }
   var baseT = window.CF_T;
   window.CF_T = function(ar, lang){
     var v = baseT(ar, lang);
     if (v !== ar || !lang || lang === 'ar') return v;
-    var l = look(ar, lang);
+    var l = look(ar, lang) || dynamicCount(ar, lang);
     return l || v;
   };
   var prev = window.CF_FMT_APPLY;
@@ -2603,6 +2617,8 @@ window.CF_FMT_APPLY = function(txt, lang){
     if (lang === 'ar') return null;
     var t = txt.replace(/\s+$/,'');
     var trail = txt.slice(t.length);
+    var dynamic = dynamicCount(t, lang);
+    if (dynamic) return dynamic + trail;
     var m = t.match(/^تاريخ تحديث بيانات الموقع:\s*(.+?)\s*·?$/);
     if (m){
       var v = prev ? prev('آخر تحديث للبيانات: ' + m[1], lang) : null;
