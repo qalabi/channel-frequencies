@@ -2213,16 +2213,16 @@ window.CF_RTL = function(lang){ return lang === 'ar' || lang === 'ur'; };
    ما ينفعش تبقى مفاتيح كتالوج، فبتتحوّل هنا بقواعد بسيطة والأرقام تفضل زي ما هي. */
 window.CF_FMT = {
   en: [
-    [/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' channels · ' + m[2] + ' frequencies'; }],
-    [/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' FTA · ' + m[2] + ' HD'; }],
-    [/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/, function(m){ return m[1] + ' frequencies and ' + m[2] + ' channels across ' + m[3] + ' satellites: ' + m[4]; }],
-    [/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' channels · ' + m[2] + ' frequencies · site data updated: ' + m[3]; }]
+    [/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد$/, function(m){ return m[1] + ' channels · ' + m[2] + ' frequencies'; }],
+    [/^([\d.,\u00A0\u202F]+) مفتوحة · ([\d.,\u00A0\u202F]+) HD$/, function(m){ return m[1] + ' FTA · ' + m[2] + ' HD'; }],
+    [/^([\d.,\u00A0\u202F]+) تردد و([\d.,\u00A0\u202F]+) قناة على (\d+) أقمار: (.+)$/, function(m){ return m[1] + ' frequencies and ' + m[2] + ' channels across ' + m[3] + ' satellites: ' + m[4]; }],
+    [/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' channels · ' + m[2] + ' frequencies · site data updated: ' + m[3]; }]
   ],
   fr: [
-    [/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' chaînes · ' + m[2] + ' fréquences'; }],
-    [/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' en clair · ' + m[2] + ' HD'; }],
-    [/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/, function(m){ return m[1] + ' fréquences et ' + m[2] + ' chaînes sur ' + m[3] + ' satellites : ' + m[4]; }],
-    [/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' chaînes · ' + m[2] + ' fréquences · données mises à jour : ' + m[3]; }]
+    [/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد$/, function(m){ return m[1] + ' chaînes · ' + m[2] + ' fréquences'; }],
+    [/^([\d.,\u00A0\u202F]+) مفتوحة · ([\d.,\u00A0\u202F]+) HD$/, function(m){ return m[1] + ' en clair · ' + m[2] + ' HD'; }],
+    [/^([\d.,\u00A0\u202F]+) تردد و([\d.,\u00A0\u202F]+) قناة على (\d+) أقمار: (.+)$/, function(m){ return m[1] + ' fréquences et ' + m[2] + ' chaînes sur ' + m[3] + ' satellites : ' + m[4]; }],
+    [/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' chaînes · ' + m[2] + ' fréquences · données mises à jour : ' + m[3]; }]
   ]
 };
 /* يرجّع الترجمة الجاهزة أو null لو مفيش قاعدة مطابقة. */
@@ -2251,7 +2251,7 @@ window.CF_FMT_APPLY = function(txt, lang){
     if (lang === 'ar') return null;
     if (/^(نايل سات|هوت بيرد|يوتلسات 8|تركسات|بدر)\s+[\d.]+°\s*(شرق|غرب)$/.test(txt)) return lat(txt);
     if (/^(نايل سات|هوت بيرد|يوتلسات 8|تركسات|بدر)°\s*(شرق|غرب)$/.test(txt)) return lat(txt);
-    var sum = txt.match(/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/);
+    var sum = txt.match(/^([\d.,\u00A0\u202F]+) تردد و([\d.,\u00A0\u202F]+) قناة على (\d+) أقمار: (.+)$/);
     if (sum){
       var names = sum[4].replace(/\.$/,'').split(/[،]\s*|\s+و/).filter(function(x){return x.trim();}).map(function(x){return lat(x.trim());});
       var list = names.length > 1 ? names.slice(0,-1).join(', ') + ' ' + (AND[lang]||'and') + ' ' + names[names.length-1] : names.join('');
@@ -2273,13 +2273,13 @@ window.CF_FMT_APPLY = function(txt, lang){
 (function(){
   var F = window.CF_FMT;
   F.es = F.es || [];
-  F.es.push([/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' canales · ' + m[2] + ' frecuencias'; }]);
-  F.es.push([/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' en abierto · ' + m[2] + ' HD'; }]);
-  F.es.push([/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' canales · ' + m[2] + ' frecuencias · datos actualizados: ' + m[3]; }]);
+  F.es.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد$/, function(m){ return m[1] + ' canales · ' + m[2] + ' frecuencias'; }]);
+  F.es.push([/^([\d.,\u00A0\u202F]+) مفتوحة · ([\d.,\u00A0\u202F]+) HD$/, function(m){ return m[1] + ' en abierto · ' + m[2] + ' HD'; }]);
+  F.es.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' canales · ' + m[2] + ' frecuencias · datos actualizados: ' + m[3]; }]);
   var prev = window.CF_FMT_APPLY;
   window.CF_FMT_APPLY = function(txt, lang){
     if (lang === 'es'){
-      var s = txt.match(/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/);
+      var s = txt.match(/^([\d.,\u00A0\u202F]+) تردد و([\d.,\u00A0\u202F]+) قناة على (\d+) أقمار: (.+)$/);
       if (s){
         var lat = window.CF_SATLATIN || function(x){return x;};
         var names = s[4].replace(/\.$/,'').split(/[،]\s*|\s+و/).filter(function(x){return x.trim();}).map(function(x){return lat(x.trim());});
@@ -2295,13 +2295,13 @@ window.CF_FMT_APPLY = function(txt, lang){
 (function(){
   var F = window.CF_FMT;
   F.de = F.de || [];
-  F.de.push([/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' Sender · ' + m[2] + ' Frequenzen'; }]);
-  F.de.push([/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' Free-TV · ' + m[2] + ' HD'; }]);
-  F.de.push([/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' Sender · ' + m[2] + ' Frequenzen · Seitendaten aktualisiert: ' + m[3]; }]);
+  F.de.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد$/, function(m){ return m[1] + ' Sender · ' + m[2] + ' Frequenzen'; }]);
+  F.de.push([/^([\d.,\u00A0\u202F]+) مفتوحة · ([\d.,\u00A0\u202F]+) HD$/, function(m){ return m[1] + ' Free-TV · ' + m[2] + ' HD'; }]);
+  F.de.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' Sender · ' + m[2] + ' Frequenzen · Seitendaten aktualisiert: ' + m[3]; }]);
   var prev = window.CF_FMT_APPLY;
   window.CF_FMT_APPLY = function(txt, lang){
     if (lang === 'de'){
-      var s = txt.match(/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/);
+      var s = txt.match(/^([\d.,\u00A0\u202F]+) تردد و([\d.,\u00A0\u202F]+) قناة على (\d+) أقمار: (.+)$/);
       if (s){
         var lat = window.CF_SATLATIN || function(x){return x;};
         var names = s[4].replace(/\.$/,'').split(/[،]\s*|\s+و/).filter(function(x){return x.trim();}).map(function(x){return lat(x.trim());});
@@ -2317,13 +2317,13 @@ window.CF_FMT_APPLY = function(txt, lang){
 (function(){
   var F = window.CF_FMT;
   F.pt = F.pt || [];
-  F.pt.push([/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' canais · ' + m[2] + ' frequências'; }]);
-  F.pt.push([/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' em aberto · ' + m[2] + ' HD'; }]);
-  F.pt.push([/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' canais · ' + m[2] + ' frequências · dados atualizados: ' + m[3]; }]);
+  F.pt.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد$/, function(m){ return m[1] + ' canais · ' + m[2] + ' frequências'; }]);
+  F.pt.push([/^([\d.,\u00A0\u202F]+) مفتوحة · ([\d.,\u00A0\u202F]+) HD$/, function(m){ return m[1] + ' em aberto · ' + m[2] + ' HD'; }]);
+  F.pt.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' canais · ' + m[2] + ' frequências · dados atualizados: ' + m[3]; }]);
   var prev = window.CF_FMT_APPLY;
   window.CF_FMT_APPLY = function(txt, lang){
     if (lang === 'pt'){
-      var s = txt.match(/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/);
+      var s = txt.match(/^([\d.,\u00A0\u202F]+) تردد و([\d.,\u00A0\u202F]+) قناة على (\d+) أقمار: (.+)$/);
       if (s){
         var lat = window.CF_SATLATIN || function(x){return x;};
         var names = s[4].replace(/\.$/,'').split(/[،]\s*|\s+و/).filter(function(x){return x.trim();}).map(function(x){return lat(x.trim());});
@@ -2339,13 +2339,13 @@ window.CF_FMT_APPLY = function(txt, lang){
 (function(){
   var F = window.CF_FMT;
   F.ru = F.ru || [];
-  F.ru.push([/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' каналов · ' + m[2] + ' частот'; }]);
-  F.ru.push([/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' открытых · ' + m[2] + ' HD'; }]);
-  F.ru.push([/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' каналов · ' + m[2] + ' частот · данные обновлены: ' + m[3]; }]);
+  F.ru.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد$/, function(m){ return m[1] + ' каналов · ' + m[2] + ' частот'; }]);
+  F.ru.push([/^([\d.,\u00A0\u202F]+) مفتوحة · ([\d.,\u00A0\u202F]+) HD$/, function(m){ return m[1] + ' открытых · ' + m[2] + ' HD'; }]);
+  F.ru.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' каналов · ' + m[2] + ' частот · данные обновлены: ' + m[3]; }]);
   var prev = window.CF_FMT_APPLY;
   window.CF_FMT_APPLY = function(txt, lang){
     if (lang === 'ru'){
-      var s = txt.match(/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/);
+      var s = txt.match(/^([\d.,\u00A0\u202F]+) تردد و([\d.,\u00A0\u202F]+) قناة على (\d+) أقمار: (.+)$/);
       if (s){
         var lat = window.CF_SATLATIN || function(x){return x;};
         var names = s[4].replace(/\.$/,'').split(/[،]\s*|\s+و/).filter(function(x){return x.trim();}).map(function(x){return lat(x.trim());});
@@ -2361,13 +2361,13 @@ window.CF_FMT_APPLY = function(txt, lang){
 (function(){
   var F = window.CF_FMT;
   F.zh = F.zh || [];
-  F.zh.push([/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' 个频道 · ' + m[2] + ' 个频率'; }]);
-  F.zh.push([/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' 个免费 · ' + m[2] + ' 个高清'; }]);
-  F.zh.push([/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' 个频道 · ' + m[2] + ' 个频率 · 数据更新于 ' + m[3]; }]);
+  F.zh.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد$/, function(m){ return m[1] + ' 个频道 · ' + m[2] + ' 个频率'; }]);
+  F.zh.push([/^([\d.,\u00A0\u202F]+) مفتوحة · ([\d.,\u00A0\u202F]+) HD$/, function(m){ return m[1] + ' 个免费 · ' + m[2] + ' 个高清'; }]);
+  F.zh.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' 个频道 · ' + m[2] + ' 个频率 · 数据更新于 ' + m[3]; }]);
   var prev = window.CF_FMT_APPLY;
   window.CF_FMT_APPLY = function(txt, lang){
     if (lang === 'zh'){
-      var s = txt.match(/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/);
+      var s = txt.match(/^([\d.,\u00A0\u202F]+) تردد و([\d.,\u00A0\u202F]+) قناة على (\d+) أقمار: (.+)$/);
       if (s){
         var lat = window.CF_SATLATIN || function(x){return x;};
         var names = s[4].replace(/\.$/,'').split(/[،]\s*|\s+و/).filter(function(x){return x.trim();}).map(function(x){return lat(x.trim());});
@@ -2383,13 +2383,13 @@ window.CF_FMT_APPLY = function(txt, lang){
 (function(){
   var F = window.CF_FMT;
   F.hi = F.hi || [];
-  F.hi.push([/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' चैनल · ' + m[2] + ' फ़्रीक्वेंसी'; }]);
-  F.hi.push([/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' फ्री · ' + m[2] + ' HD'; }]);
-  F.hi.push([/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' चैनल · ' + m[2] + ' फ़्रीक्वेंसी · साइट डेटा अपडेट: ' + m[3]; }]);
+  F.hi.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد$/, function(m){ return m[1] + ' चैनल · ' + m[2] + ' फ़्रीक्वेंसी'; }]);
+  F.hi.push([/^([\d.,\u00A0\u202F]+) مفتوحة · ([\d.,\u00A0\u202F]+) HD$/, function(m){ return m[1] + ' फ्री · ' + m[2] + ' HD'; }]);
+  F.hi.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' चैनल · ' + m[2] + ' फ़्रीक्वेंसी · साइट डेटा अपडेट: ' + m[3]; }]);
   var prev = window.CF_FMT_APPLY;
   window.CF_FMT_APPLY = function(txt, lang){
     if (lang === 'hi'){
-      var s = txt.match(/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/);
+      var s = txt.match(/^([\d.,\u00A0\u202F]+) تردد و([\d.,\u00A0\u202F]+) قناة على (\d+) أقمار: (.+)$/);
       if (s){
         var lat = window.CF_SATLATIN || function(x){return x;};
         var names = s[4].replace(/\.$/,'').split(/[،]\s*|\s+و/).filter(function(x){return x.trim();}).map(function(x){return lat(x.trim());});
@@ -2405,13 +2405,13 @@ window.CF_FMT_APPLY = function(txt, lang){
 (function(){
   var F = window.CF_FMT;
   F.id = F.id || [];
-  F.id.push([/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' saluran · ' + m[2] + ' frekuensi'; }]);
-  F.id.push([/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' gratis · ' + m[2] + ' HD'; }]);
-  F.id.push([/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' saluran · ' + m[2] + ' frekuensi · data situs diperbarui: ' + m[3]; }]);
+  F.id.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد$/, function(m){ return m[1] + ' saluran · ' + m[2] + ' frekuensi'; }]);
+  F.id.push([/^([\d.,\u00A0\u202F]+) مفتوحة · ([\d.,\u00A0\u202F]+) HD$/, function(m){ return m[1] + ' gratis · ' + m[2] + ' HD'; }]);
+  F.id.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' saluran · ' + m[2] + ' frekuensi · data situs diperbarui: ' + m[3]; }]);
   var prev = window.CF_FMT_APPLY;
   window.CF_FMT_APPLY = function(txt, lang){
     if (lang === 'id'){
-      var s = txt.match(/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/);
+      var s = txt.match(/^([\d.,\u00A0\u202F]+) تردد و([\d.,\u00A0\u202F]+) قناة على (\d+) أقمار: (.+)$/);
       if (s){
         var lat = window.CF_SATLATIN || function(x){return x;};
         var names = s[4].replace(/\.$/,'').split(/[،]\s*|\s+و/).filter(function(x){return x.trim();}).map(function(x){return lat(x.trim());});
@@ -2427,13 +2427,13 @@ window.CF_FMT_APPLY = function(txt, lang){
 (function(){
   var F = window.CF_FMT;
   F.tr = F.tr || [];
-  F.tr.push([/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' kanal · ' + m[2] + ' frekans'; }]);
-  F.tr.push([/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' şifresiz · ' + m[2] + ' HD'; }]);
-  F.tr.push([/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' kanal · ' + m[2] + ' frekans · site verileri güncellendi: ' + m[3]; }]);
+  F.tr.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد$/, function(m){ return m[1] + ' kanal · ' + m[2] + ' frekans'; }]);
+  F.tr.push([/^([\d.,\u00A0\u202F]+) مفتوحة · ([\d.,\u00A0\u202F]+) HD$/, function(m){ return m[1] + ' şifresiz · ' + m[2] + ' HD'; }]);
+  F.tr.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' kanal · ' + m[2] + ' frekans · site verileri güncellendi: ' + m[3]; }]);
   var prev = window.CF_FMT_APPLY;
   window.CF_FMT_APPLY = function(txt, lang){
     if (lang === 'tr'){
-      var s = txt.match(/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/);
+      var s = txt.match(/^([\d.,\u00A0\u202F]+) تردد و([\d.,\u00A0\u202F]+) قناة على (\d+) أقمار: (.+)$/);
       if (s){
         var lat = window.CF_SATLATIN || function(x){return x;};
         var names = s[4].replace(/\.$/,'').split(/[،]\s*|\s+و/).filter(function(x){return x.trim();}).map(function(x){return lat(x.trim());});
@@ -2449,13 +2449,13 @@ window.CF_FMT_APPLY = function(txt, lang){
 (function(){
   var F = window.CF_FMT;
   F.ur = F.ur || [];
-  F.ur.push([/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' چینل · ' + m[2] + ' فریکوئنسی'; }]);
-  F.ur.push([/^([\d,]+) مفتوحة · ([\d,]+) HD$/, function(m){ return m[1] + ' مفتوح · ' + m[2] + ' HD'; }]);
-  F.ur.push([/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' چینل · ' + m[2] + ' فریکوئنسی · سائٹ ڈیٹا اپ ڈیٹ: ' + m[3]; }]);
+  F.ur.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد$/, function(m){ return m[1] + ' چینل · ' + m[2] + ' فریکوئنسی'; }]);
+  F.ur.push([/^([\d.,\u00A0\u202F]+) مفتوحة · ([\d.,\u00A0\u202F]+) HD$/, function(m){ return m[1] + ' مفتوح · ' + m[2] + ' HD'; }]);
+  F.ur.push([/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){ return m[1] + ' چینل · ' + m[2] + ' فریکوئنسی · سائٹ ڈیٹا اپ ڈیٹ: ' + m[3]; }]);
   var prev = window.CF_FMT_APPLY;
   window.CF_FMT_APPLY = function(txt, lang){
     if (lang === 'ur'){
-      var s = txt.match(/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/);
+      var s = txt.match(/^([\d.,\u00A0\u202F]+) تردد و([\d.,\u00A0\u202F]+) قناة على (\d+) أقمار: (.+)$/);
       if (s){
         var lat = window.CF_SATLATIN || function(x){return x;};
         var names = s[4].replace(/\.$/,'').split(/[،]\s*|\s+و/).filter(function(x){return x.trim();}).map(function(x){return lat(x.trim());});
@@ -2690,7 +2690,7 @@ window.CF_FMT_APPLY = function(txt, lang){
     if (UPD[lang] && (m = t.match(/^آخر تحديث: (.+)$/)) && /\d{1,2}\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+\d{4}/.test(m[1])){
       return UPD[lang] + (window.CF_DATESWAP ? window.CF_DATESWAP(m[1], lang) : m[1]) + trail;
     }
-    if (SHOW[lang] && (m = t.match(/^عرض ([\d,]+)$/))) return SHOW[lang].replace('{n}', m[1]) + trail;
+    if (SHOW[lang] && (m = t.match(/^عرض ([\d.,\u00A0\u202F]+)$/))) return SHOW[lang].replace('{n}', m[1]) + trail;
     if (DET[lang] && (m = t.match(/^تفاصيل الترددات \((\d+) تردد\) — معدل الترميز و FEC والنظام$/))) return DET[lang].replace('{n}', m[1]) + trail;
     if (RECENT[lang] && t === 'تردد اتحدّث خلال 7 أيام') return RECENT[lang] + trail;
     if (NOTE[lang] && t === 'تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي. الأرقام دي عدد اللي في الكتالوج.') return NOTE[lang] + trail;
@@ -2725,7 +2725,7 @@ window.CF_FMT_APPLY = function(txt, lang){
       var d = window.CF_DATESWAP ? window.CF_DATESWAP(m[1], lang) : m[1];
       return SNAP[lang].replace('{d}', d) + trail;
     }
-    if (SHOWOF[lang] && (m = t.match(/^عرض ([\d,]+) من ([\d,]+)$/))) return SHOWOF[lang].replace('{a}', m[1]).replace('{b}', m[2]) + trail;
+    if (SHOWOF[lang] && (m = t.match(/^عرض ([\d.,\u00A0\u202F]+) من ([\d.,\u00A0\u202F]+)$/))) return SHOWOF[lang].replace('{a}', m[1]).replace('{b}', m[2]) + trail;
     return prev ? prev(txt, lang) : null;
   };
 })();
@@ -2895,8 +2895,14 @@ window.CF_FMT_APPLY = function(txt, lang){
     if (!window.CF_CAT[lang]) window.CF_CAT[lang] = {};
     window.CF_CAT[lang][word] = terms[lang];
   });
+  var channelWords = {
+    ar:'قناة', en:'Channels', fr:'Chaînes', es:'Canales', de:'Sender', pt:'Canais',
+    ru:'Каналы', zh:'频道', hi:'चैनल', id:'Saluran', tr:'Kanallar', ur:'چینلز'
+  };
   window.CF_TERM = function(key, lang){
-    return key === 'frequency-unit' ? window.CF_T(word, lang) : key;
+    if (key === 'frequency-unit') return window.CF_T(word, lang);
+    if (key === 'channel-count') return channelWords[lang] || 'قناة';
+    return key;
   };
 })();
 
@@ -2926,9 +2932,9 @@ window.CF_FMT_APPLY = function(txt, lang){
   Object.keys(locale).forEach(function(lang){
     var d = locale[lang];
     var rules = [
-      [/^([\d,]+) تردد · ([\d,]+) قناة$/, function(m){ return m[1] + ' ' + d.freq + ' · ' + m[2] + ' ' + d.channel; }],
-      [/^([\d,]+) قناة · ([\d,]+) تردد$/, function(m){ return m[1] + ' ' + d.channel + ' · ' + m[2] + ' ' + d.freq; }],
-      [/^([\d,]+) تردد و([\d,]+) قناة على (\d+) أقمار: (.+)$/, function(m){
+      [/^([\d.,\u00A0\u202F]+) تردد · ([\d.,\u00A0\u202F]+) قناة$/, function(m){ return m[1] + ' ' + d.freq + ' · ' + m[2] + ' ' + d.channel; }],
+      [/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد$/, function(m){ return m[1] + ' ' + d.channel + ' · ' + m[2] + ' ' + d.freq; }],
+      [/^([\d.,\u00A0\u202F]+) تردد و([\d.,\u00A0\u202F]+) قناة على (\d+) أقمار: (.+)$/, function(m){
         var list = names(m[4], lang);
         if (lang === 'zh') return '覆盖 ' + m[3] + ' 颗卫星，含 ' + m[1] + ' 个频率和 ' + m[2] + ' 个频道：' + list + d.period;
         if (lang === 'tr') return m[3] + ' uyduda ' + m[1] + ' ' + d.freq + ' ' + d.and + ' ' + m[2] + ' ' + d.channel + ': ' + list + d.period;
@@ -2936,7 +2942,7 @@ window.CF_FMT_APPLY = function(txt, lang){
         if (lang === 'hi') return m[1] + ' ' + d.freq + ' ' + d.and + ' ' + m[2] + ' ' + d.channel + ', ' + m[3] + ' ' + d.sat + ' ' + d.across + ': ' + list + d.period;
         return m[1] + ' ' + d.freq + ' ' + d.and + ' ' + m[2] + ' ' + d.channel + ' ' + d.across + ' ' + m[3] + ' ' + d.sat + ': ' + list + d.period;
       }],
-      [/^([\d,]+) قناة · ([\d,]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){
+      [/^([\d.,\u00A0\u202F]+) قناة · ([\d.,\u00A0\u202F]+) تردد · آخر تحديث للبيانات: (.+)$/, function(m){
         var date = window.CF_DATESWAP ? window.CF_DATESWAP(m[3], lang) : m[3];
         return m[1] + ' ' + d.channel + ' · ' + m[2] + ' ' + d.freq + ' · ' + d.updated + date;
       }]
@@ -2944,3 +2950,35 @@ window.CF_FMT_APPLY = function(txt, lang){
     window.CF_FMT[lang] = (window.CF_FMT[lang] || []).concat(rules);
   });
 })();
+/* Search fields on satellite pages use translated placeholders and accessible labels. */
+(function(){
+  var labels = {
+    'ابحث باسم القناة…': {
+      en:'Search by channel name…', fr:'Rechercher par nom de chaîne…', es:'Buscar por nombre de canal…',
+      de:'Nach Sendernamen suchen…', pt:'Buscar pelo nome do canal…', ru:'Поиск по названию канала…',
+      zh:'搜索频道名称…', hi:'चैनल के नाम से खोजें…', id:'Cari berdasarkan nama saluran…',
+      tr:'Kanal adına göre ara…', ur:'چینل کے نام سے تلاش کریں…'
+    },
+    'ابحث داخل النتائج': {
+      en:'Search within results', fr:'Rechercher dans les résultats', es:'Buscar en los resultados',
+      de:'In den Ergebnissen suchen', pt:'Pesquisar nos resultados', ru:'Поиск в результатах',
+      zh:'在结果中搜索', hi:'नतीजों में खोजें', id:'Cari dalam hasil',
+      tr:'Sonuçlarda ara', ur:'نتائج میں تلاش کریں'
+    }
+  };
+  Object.keys(labels).forEach(function(source){
+    Object.keys(labels[source]).forEach(function(lang){
+      if (!window.CF_CAT[lang]) window.CF_CAT[lang] = {};
+      window.CF_CAT[lang][source] = labels[source][lang];
+    });
+  });
+})();
+
+/* Format counts with the page language's grouping separator and Latin digits. */
+window.CF_NUMBER = function(value, lang){
+  var n = Number(value);
+  if (!isFinite(n)) return String(value);
+  var locale = (!lang || lang === 'ar') ? 'en-US' : lang + '-u-nu-latn';
+  try { return new Intl.NumberFormat(locale, {useGrouping:true, maximumFractionDigits:0}).format(n); }
+  catch(e) { return n.toLocaleString('en-US'); }
+};

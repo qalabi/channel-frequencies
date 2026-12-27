@@ -377,8 +377,9 @@ def update_counts(page, position, channel_count, tp_count, open_count, hd_count)
     if n != 1:
         raise BuildError("could not update page title channel count")
     for label, value in (("تردد", tp_count), ("قناة", channel_count), ("مفتوحة", open_count), ("HD", hd_count)):
-        term_attr = ' data-cf-term="frequency-unit"' if label == "تردد" else ""
-        optional_term_attr = r'(?:\s+data-cf-term="frequency-unit")?' if label == "تردد" else ""
+        term_key = {"تردد": "frequency-unit", "قناة": "channel-count"}.get(label)
+        term_attr = ' data-cf-term="%s"' % term_key if term_key else ""
+        optional_term_attr = r'(?:\s+data-cf-term="' + re.escape(term_key) + r'")?' if term_key else ""
         pattern = r'(<div\b[^>]*class\s*=\s*(["\'])[^"\']*\bkpi\b[^"\']*\2[^>]*>\s*<b>)\d+(</b>\s*)<span' + optional_term_attr + r'>\s*' + re.escape(label) + r'\s*</span>'
         page, n = re.subn(pattern, lambda m: m.group(1) + str(value) + m.group(3) + '<span' + term_attr + '>' + label + '</span>', page, count=1, flags=re.I)
         if n != 1:
@@ -405,7 +406,7 @@ def update_counts(page, position, channel_count, tp_count, open_count, hd_count)
 def validate_channel_counts(page, key, source_count):
     _, _, _, grid = get_grid(page)
     tile_count = len(card_open_tags(grid))
-    kpis = re.findall(r'<div\b[^>]*class="[^"]*\bkpi\b[^"]*"[^>]*>\s*<b>(\d+)</b>\s*<span>\s*قناة\s*</span>', page, re.I)
+    kpis = re.findall(r'<div\b[^>]*class="[^"]*\bkpi\b[^"]*"[^>]*>\s*<b>(\d+)</b>\s*<span(?:\s+data-cf-term="channel-count")?>\s*قناة\s*</span>', page, re.I)
     kpi_count = int(kpis[0]) if len(kpis) == 1 else None
     v = re.search(r'<span\b[^>]*\bid="vcount"[^>]*>\s*عرض\s*(\d+)', page, re.I)
     vcount = int(v.group(1)) if v else None

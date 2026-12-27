@@ -17,12 +17,24 @@ function localeContext(extras = {}) {
   assert.strictEqual(window.CF_TERM('frequency-unit', 'es'), 'Frecuencias');
   assert.strictEqual(window.CF_TERM('frequency-unit', 'de'), 'Frequenzen');
   assert.strictEqual(window.CF_TERM('frequency-unit', 'zh'), '频率');
+  assert.strictEqual(window.CF_TERM('channel-count', 'es'), 'Canales');
+  assert.strictEqual(window.CF_TERM('channel-count', 'de'), 'Sender');
+  assert.strictEqual(window.CF_TERM('channel-count', 'zh'), '频道');
+  assert.strictEqual(window.CF_T('ابحث باسم القناة…', 'es'), 'Buscar por nombre de canal…');
+  assert.strictEqual(window.CF_T('ابحث داخل النتائج', 'de'), 'In den Ergebnissen suchen');
+  assert.strictEqual(window.CF_NUMBER(2579, 'es'), '2.579');
+  assert.strictEqual(window.CF_NUMBER(1536, 'es'), '1.536');
+  assert.strictEqual(window.CF_NUMBER(2579, 'de'), '2.579');
+  assert.strictEqual(window.CF_NUMBER(2579, 'zh'), '2,579');
+  assert.strictEqual(window.CF_NUMBER(2579, 'ar'), '2,579');
   assert.strictEqual(window.CF_T('الكل', 'es'), 'Todos');
   assert.strictEqual(window.CF_T('كل الأقمار', 'es'), 'Todos los satélites');
   assert.strictEqual(window.CF_FMT_APPLY('178 تردد · 943 قناة', 'es'), '178 frecuencias · 943 canales');
   assert.strictEqual(window.CF_FMT_APPLY('178 تردد · 943 قناة', 'de'), '178 Frequenzen · 943 Sender');
   assert.strictEqual(window.CF_FMT_APPLY('178 تردد · 943 قناة', 'zh'), '178 个频率 · 943 个频道');
   assert.strictEqual(window.CF_FMT_APPLY('614 قناة · 178 تردد', 'es'), '614 canales · 178 frecuencias');
+  assert.strictEqual(window.CF_FMT_APPLY('614 قناة · 2.579 تردد', 'es'), '614 canales · 2.579 frecuencias');
+  assert.strictEqual(window.CF_FMT_APPLY('614 تردد و2.579 قناة على 12 أقمار: نايل سات، هوت بيرد', 'es'), '614 frecuencias y 2.579 canales en 12 satélites: Nilesat y Hotbird.');
   assert.strictEqual(window.CF_FMT_APPLY('178 تردد و943 قناة على 12 أقمار: نايل سات، هوت بيرد', 'es'), '178 frecuencias y 943 canales en 12 satélites: Nilesat y Hotbird.');
   assert.strictEqual(window.CF_FMT_APPLY('178 تردد و943 قناة على 12 أقمار: نايل سات، هوت بيرد', 'de'), '178 Frequenzen und 943 Sender auf 12 Satelliten: Nilesat und Hotbird.');
   assert.strictEqual(window.CF_FMT_APPLY('178 تردد و943 قناة على 12 أقمار: نايل سات، هوت بيرد', 'zh'), '178 个频率和 943 个频道，覆盖 12 颗卫星：Nilesat、Hotbird。');
@@ -48,6 +60,7 @@ function localeContext(extras = {}) {
     value,
     textContent: '',
     getAttribute(name) { return attrs[name] ?? null; },
+    setAttribute(name, next) { attrs[name] = next; },
     closest(selector) {
       if (selector === 'a.brand, .brand' && classes.includes('brand')) return this;
       if (selector === '[data-cf-term]' && attrs['data-cf-term']) return this;
@@ -56,12 +69,15 @@ function localeContext(extras = {}) {
   });
   const brandParent = makeParent('A', undefined, ['brand']);
   const frequencyParent = makeParent('SPAN', undefined, [], { 'data-cf-term': 'frequency-unit' });
+  const channelParent = makeParent('SPAN', undefined, [], { 'data-cf-term': 'channel-count' });
   const channelOption = makeParent('OPTION', 'all');
   const qualityOption = makeParent('OPTION', 'all');
   const satelliteOption = makeParent('OPTION', 'all-sats');
+  const searchInput = makeParent('INPUT', undefined, [], { placeholder: 'ابحث باسم القناة…', 'aria-label': 'ابحث داخل النتائج' });
   const nodes = [
     { nodeName: '#text', nodeValue: 'تردد', parentNode: brandParent },
     { nodeName: '#text', nodeValue: 'تردد', parentNode: frequencyParent },
+    { nodeName: '#text', nodeValue: 'قناة', parentNode: channelParent },
     { nodeName: '#text', nodeValue: 'الكل', parentNode: channelOption },
     { nodeName: '#text', nodeValue: 'الكل', parentNode: qualityOption },
     { nodeName: '#text', nodeValue: 'كل الأقمار', parentNode: satelliteOption }
@@ -70,13 +86,18 @@ function localeContext(extras = {}) {
     get() { return nodes[1].nodeValue; },
     set(value) { nodes[1].nodeValue = value; }
   });
+  Object.defineProperty(channelParent, 'textContent', {
+    get() { return nodes[2].nodeValue; },
+    set(value) { nodes[2].nodeValue = value; }
+  });
   const document = {
     readyState: 'complete',
     body: {},
     documentElement: {},
     querySelector() { return null; },
     querySelectorAll(selector) {
-      if (selector === '[data-cf-term]') return [frequencyParent];
+      if (selector === '[data-cf-term]') return [frequencyParent, channelParent];
+      if (selector === '[placeholder]' || selector === '[aria-label]') return [searchInput];
       return [];
     },
     createTreeWalker(_root, _whatToShow, filter) {
@@ -107,10 +128,13 @@ function localeContext(extras = {}) {
 
   assert.strictEqual(window.CF_LANG, 'es');
   assert.strictEqual(nodes[0].nodeValue, 'تردد', 'brand text in .brand must stay Arabic');
-  assert.strictEqual(nodes[1].nodeValue, 'Frecuencias', 'marked ordinary unit must use the catalog');
-  assert.strictEqual(nodes[2].nodeValue, 'Todos', 'visible option text must translate');
-  assert.strictEqual(nodes[3].nodeValue, 'Todos', 'visible option text must translate in every filter');
-  assert.strictEqual(nodes[4].nodeValue, 'Todos los satélites', 'all-satellites option must translate');
+  assert.strictEqual(nodes[1].nodeValue, 'Frecuencias', 'marked ordinary frequency unit must use the catalog');
+  assert.strictEqual(nodes[2].nodeValue, 'Canales', 'marked channel count must use the locale plural');
+  assert.strictEqual(nodes[3].nodeValue, 'Todos', 'visible option text must translate');
+  assert.strictEqual(nodes[4].nodeValue, 'Todos', 'visible option text must translate in every filter');
+  assert.strictEqual(nodes[5].nodeValue, 'Todos los satélites', 'all-satellites option must translate');
+  assert.strictEqual(searchInput.getAttribute('placeholder'), 'Buscar por nombre de canal…');
+  assert.strictEqual(searchInput.getAttribute('aria-label'), 'Buscar en los resultados');
   assert.strictEqual(channelOption.value, 'all', 'option value must remain unchanged');
   assert.strictEqual(qualityOption.value, 'all', 'option value must remain unchanged');
   assert.strictEqual(satelliteOption.value, 'all-sats', 'option value must remain unchanged');

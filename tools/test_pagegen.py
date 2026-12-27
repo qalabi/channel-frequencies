@@ -90,13 +90,14 @@ class PagegenTests(unittest.TestCase):
         for key in pagegen.PAGES:
             page = self.outputs[key + ".html"]
             self.assertIn('<span data-cf-term="frequency-unit">تردد</span>', page, key)
+            self.assertIn('<span data-cf-term="channel-count">قناة</span>', page, key)
             self.assertRegex(page, r'<span class="psub-counts" data-cf-format="frequency-channel-counts">\d+ تردد · \d+ قناة</span>', key)
 
     def test_count_validator_reports_source_tiles_kpi_and_vcount(self):
         position = next(p for p in DATA["positions"] if p["key"] == "badr-26e")
         expected = sum(len(tp.get("ch", [])) for tp in position["transponders"])
         page = self.outputs["badr-26e.html"]
-        damaged, n = re.subn(r'(<div class="kpi"><b>)%d(</b><span>قناة</span></div>)' % expected, r'\g<1>%d\g<2>' % (expected - 1), page, count=1)
+        damaged, n = re.subn(r'(<div class="kpi"><b>)%d(</b><span(?: data-cf-term="channel-count")?>قناة</span></div>)' % expected, r'\g<1>%d\g<2>' % (expected - 1), page, count=1)
         self.assertEqual(n, 1)
         with self.assertRaisesRegex(pagegen.BuildError, r"source=%d, tiles=%d, KPI=%d" % (expected, expected, expected - 1)):
             pagegen.validate_channel_counts(damaged, "badr-26e", expected)

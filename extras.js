@@ -5,7 +5,10 @@
   'use strict';
 
   /* أرقام لاتينية: الرقم العربي ٥ بيبان زي دايرة وبيتقرا غلط كصفر على الشاشات الصغيرة */
-  var num = function (n) { return Number(n).toLocaleString('en-US'); };
+  var num = function (n) {
+    var lang = window.CF_LANG || (document.documentElement && document.documentElement.lang) || 'ar';
+    return window.CF_NUMBER ? window.CF_NUMBER(n, lang) : Number(n).toLocaleString('en-US');
+  };
 
   function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
 
