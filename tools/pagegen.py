@@ -121,23 +121,39 @@ def close_freq(a, b, tolerance=0.05):
 def match_channel_records(page_cards, records, satellite_key):
     unused = set(range(len(page_cards)))
     missing = []
-    source_name_counts = Counter(norm(record["channel"].get("n")) for record in records)
     for record in records:
-        name = norm(record["channel"].get("n"))
+        source_label = record["channel"].get("n")
+        name = norm(source_label)
         key = (round(float(record["tp"]["f"]), 2), str(record["tp"]["pol"]))
-        candidates = [i for i in unused if page_cards[i]["sat"] == satellite_key and name and channel_name_in_search(record["channel"].get("n"), page_cards[i]["q"])]
+        eligible = [i for i in unused if page_cards[i]["sat"] == satellite_key and name]
+        # Exact normalized labels first, so short names such as BG+ cannot
+        # consume a similarly named but different card such as BG Music.
+        candidates = [i for i in eligible if norm(page_cards[i]["q"]) == name]
+        if not candidates:
+            candidates = [i for i in eligible if channel_name_in_search(source_label, page_cards[i]["q"])]
         exact = [i for i in candidates if close_freq(page_cards[i]["freq"], key)]
         if exact:
-            chosen = exact[0]
-        elif source_name_counts[name] == 1 and len(candidates) == 1:
-            # A single channel record may have moved. For duplicated names,
-            # never let a new frequency steal a template card from another TP.
-            chosen = candidates[0]
+            unused.remove(exact[0])
         else:
+            # A name-only match at another frequency is stale, not a valid
+            # tile. Leave it unmatched so the daily diagnostic blocks only
+            # this satellite page instead of silently retaining old data.
             missing.append(record)
-            continue
-        unused.remove(chosen)
     return missing, sorted(unused)
+
+
+def stale_tile_diagnostics(page_cards, records, stale):
+    details = []
+    for i in stale:
+        card = page_cards[i]
+        label = card["q"].strip() or "unnamed tile"
+        exact_records = [r for r in records if norm(r["channel"].get("n")) == norm(label)]
+        candidates = exact_records or [r for r in records if channel_name_in_search(r["channel"].get("n"), label)]
+        old = "%s %s" % card["freq"] if card["freq"] else "unknown frequency"
+        targets = sorted({"%s %s" % (fmt_freq(r["tp"]["f"]), r["tp"]["pol"]) for r in candidates})
+        target = ", ".join(targets) if targets else "no source record"
+        details.append("%s: page %s, source %s" % (label, old, target))
+    return details
 
 
 def article_matches(page):
@@ -221,12 +237,19 @@ def channel_row_mapping(article_html, channels):
     for channel in channels:
         need = re.findall(r"[a-z0-9]+", str(channel.get("n", "")).lower())
         found = None
-        for i, hay in enumerate(token_lists):
-            if i in used or not need:
-                continue
-            if any(hay[j:j + len(need)] == need for j in range(len(hay) - len(need) + 1)):
-                found = i
-                break
+        if need:
+            # Prefer an exact full label before substring aliases. This avoids
+            # mapping short names such as "BG+" onto "BG Music Channel".
+            exact = [i for i, hay in enumerate(token_lists) if i not in used and hay == need]
+            if exact:
+                found = exact[0]
+        if found is None:
+            for i, hay in enumerate(token_lists):
+                if i in used or not need:
+                    continue
+                if any(hay[j:j + len(need)] == need for j in range(len(hay) - len(need) + 1)):
+                    found = i
+                    break
         if found is None:
             mapped.append(None)
         else:
@@ -386,7 +409,11 @@ def build_one(template, position, generated):
     cards = get_page_cards(grid)
     missing, stale = match_channel_records(cards, records, key)
     if stale:
-        raise BuildError("%s template has %d channel tiles with no matching data record; preserve/review them before generation" % (key, len(stale)))
+        details = stale_tile_diagnostics(cards, records, stale)
+        preview = "; ".join(details[:12])
+        if len(details) > 12:
+            preview += "; and %d more" % (len(details) - 12)
+        raise BuildError("%s template has %d channel tiles with no exact matching data record; preserve/review them before generation. Mismatches: %s" % (key, len(stale), preview))
     cat_labels = categories_in_sidebar(template)
     additions = []
     for row in missing:
@@ -414,14 +441,20 @@ def build_one(template, position, generated):
 
 
 def build_all(data, template_dir):
-    output, stats = {}, {}
+    output, stats, issues = {}, {}, {}
     positions = {p.get("key"): p for p in data.get("positions", [])}
     for key in PAGES:
         if key not in positions:
-            raise BuildError("data.json missing position %s" % key)
-        source = (Path(template_dir) / (key + ".html")).read_text(encoding="utf-8")
-        output[key + ".html"], stats[key] = build_one(source, positions[key], data.get("generated", ""))
-    return output, stats
+            issues[key] = "data.json missing position %s" % key
+            continue
+        try:
+            source = (Path(template_dir) / (key + ".html")).read_text(encoding="utf-8")
+            output[key + ".html"], stats[key] = build_one(source, positions[key], data.get("generated", ""))
+        except (OSError, BuildError) as exc:
+            # Keep a mismatch local to its satellite. A blocked page is never
+            # emitted or written, while independently valid pages can proceed.
+            issues[key] = str(exc)
+    return output, stats, issues
 
 
 def main(argv=None):
@@ -433,7 +466,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     try:
         data = json.loads(args.data.read_text(encoding="utf-8"))
-        outputs, stats = build_all(data, args.template_dir)
+        outputs, stats, issues = build_all(data, args.template_dir)
         if args.write:
             args.output_dir.mkdir(parents=True, exist_ok=True)
             for name, text in outputs.items():
@@ -443,8 +476,14 @@ def main(argv=None):
                     f.write(text)
                 os.replace(tmp, dest)
         mode = "Wrote" if args.write else "Validated (dry run)"
-        for key, s in stats.items():
-            print("%s %s: %d tiles/%d channels, %d added, %d transponder cards" % (mode, key, s["tiles"], s["channels"], s["added_tiles"], s["transponders"]))
+        for key in PAGES:
+            if key in stats:
+                s = stats[key]
+                print("%s %s: %d tiles/%d channels, %d added, %d transponder cards" % (mode, key, s["tiles"], s["channels"], s["added_tiles"], s["transponders"]))
+            else:
+                print("BLOCKED %s: %s" % (key, issues.get(key, "no result")))
+        if issues:
+            print("Skipped %d satellite page(s); only validated pages were emitted." % len(issues))
     except (OSError, ValueError, BuildError) as exc:
         ap.error(str(exc))
 

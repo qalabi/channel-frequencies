@@ -2,6 +2,7 @@
 import copy
 import json
 import re
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -27,9 +28,10 @@ def article_for(page, frequency, polarity):
 class PagegenTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.outputs, cls.stats = pagegen.build_all(DATA, ROOT)
+        cls.outputs, cls.stats, cls.issues = pagegen.build_all(DATA, ROOT)
 
     def test_all_pages_have_source_count_kpi_vcount_and_title_match(self):
+        self.assertEqual(self.issues, {})
         for position in DATA["positions"]:
             key = position["key"]
             expected = sum(len(tp.get("ch", [])) for tp in position["transponders"])
@@ -93,14 +95,41 @@ class PagegenTests(unittest.TestCase):
         with self.assertRaisesRegex(pagegen.BuildError, r"source=%d, tiles=%d, KPI=%d" % (expected, expected, expected - 1)):
             pagegen.validate_channel_counts(damaged, "badr-26e", expected)
 
+    def test_build_all_reports_a_blocked_page_and_keeps_valid_pages(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            for key in pagegen.PAGES:
+                page = (ROOT / (key + ".html")).read_text(encoding="utf-8")
+                if key == "badr-26e":
+                    page = re.sub(r'data-q="[^"]*"', 'data-q="orphan pagegen test tile"', page, count=1)
+                (Path(temp_dir) / (key + ".html")).write_text(page, encoding="utf-8")
+            outputs, stats, issues = pagegen.build_all(DATA, Path(temp_dir))
+        self.assertIn("badr-26e", issues)
+        self.assertNotIn("badr-26e.html", outputs)
+        self.assertNotIn("badr-26e", stats)
+        self.assertEqual(set(outputs), {key + ".html" for key in pagegen.PAGES if key != "badr-26e"})
+
     def test_unmatched_existing_channel_tile_fails_closed(self):
         position = copy.deepcopy(next(p for p in DATA["positions"] if p["key"] == "badr-26e"))
         names = [pagegen.norm(c.get("n")) for tp in position["transponders"] for c in tp.get("ch", [])]
         unique = next((tp, c) for tp in position["transponders"] for c in tp.get("ch", []) if names.count(pagegen.norm(c.get("n"))) == 1)
         unique[0]["ch"].remove(unique[1])
         template = (ROOT / "badr-26e.html").read_text(encoding="utf-8")
-        with self.assertRaisesRegex(pagegen.BuildError, "no matching data record"):
+        with self.assertRaisesRegex(pagegen.BuildError, "no exact matching data record"):
             pagegen.build_one(template, position, DATA["generated"])
+
+    def test_stale_frequency_is_reported_not_matched_by_name_only(self):
+        position = copy.deepcopy(next(p for p in DATA["positions"] if p["key"] == "badr-26e"))
+        template = (ROOT / "badr-26e.html").read_text(encoding="utf-8")
+        # Move one tile's displayed frequency away from its source while keeping its name.
+        template = re.sub(r'(class="sub">[^<]*·\s*)\d{3,5}(?:\.\d+)?([ \t]*[HVLR]</span>)', r'\g<1>12713\2', template, count=1)
+        with self.assertRaisesRegex(pagegen.BuildError, "page 12713"):
+            pagegen.build_one(template, position, DATA["generated"])
+
+    def test_channel_mapping_prefers_exact_label_over_short_alias(self):
+        article = '<ul class="chans"><li>BG Music Channel</li><li>BG+</li></ul>'
+        mapped, old_count = pagegen.channel_row_mapping(article, [{"n": "BG+"}, {"n": "BG Music Channel"}])
+        self.assertEqual(old_count, 2)
+        self.assertEqual(mapped, ["BG+", "BG Music Channel"])
 
     def test_new_channel_markup_escapes_source_html(self):
         position = copy.deepcopy(next(p for p in DATA["positions"] if p["key"] == "badr-26e"))
