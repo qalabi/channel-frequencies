@@ -2718,3 +2718,26 @@ window.CF_FMT_APPLY = function(txt, lang){
     return prev ? prev(txt, lang) : null;
   };
 })();
+
+/* تصنيفات زيادة ظهرت على صفحات ترددات + لافتات حالة. */
+(function(){
+  var MORE = {
+    'برامج حوارية':['Talk shows','Débats','Programas de debate','Talk-Shows','Programas de conversa','Ток-шоу','访谈节目','टॉक शो','Program bincang','Sohbet programı','ٹاک شو'],
+    'محلية':['Local','Local','Local','Lokal','Local','Местные','本地','स्थानीय','Lokal','Yerel','مقامی'],
+    'دفع مقابل المشاهدة':['Pay-per-view','Paiement à la séance','Pago por visión','Pay-per-View','Pago por visualização','Оплата за просмотр','付费点播','पे-पर-व्यू','Bayar per tonton','İzle-öde','فی منظر ادائیگی'],
+    'دردشة':['Chat','Tchat','Tertulia','Talk','Conversa','Чат','聊天','चैट','Obrolan','Sohbet','گفتگو'],
+    'مش في تحديث المصدر':['Not in the source update','Absent de la mise à jour source','No está en la actualización de la fuente','Nicht im Quellen-Update','Não está na atualização da fonte','Нет в обновлении источника','不在来源更新中','स्रोत अपडेट में नहीं','Tidak ada di pembaruan sumber','Kaynak güncellemesinde yok','ماخذ اپ ڈیٹ میں نہیں'],
+    'دائري شمال L':['Circular north L','Circulaire nord L','Circular norte L','Zirkular Nord L','Circular norte L','Круговая север L','圆极化 北 L','सर्कुलर उत्तर L','Sirkular utara L','Dairesel kuzey L','گرد شمالی L']
+  };
+  var IDX = ['en','fr','es','de','pt','ru','zh','hi','id','tr','ur'];
+  var prev = window.CF_FMT_APPLY;
+  window.CF_FMT_APPLY = function(txt, lang){
+    if (lang === 'ar') return null;
+    var k = IDX.indexOf(lang);
+    if (k < 0) return prev ? prev(txt, lang) : null;
+    var t = txt.replace(/\s+$/,'');
+    var trail = txt.slice(t.length);
+    if (MORE[t] && MORE[t][k]) return MORE[t][k] + trail;
+    return prev ? prev(txt, lang) : null;
+  };
+})();
