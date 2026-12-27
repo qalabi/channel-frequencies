@@ -175,7 +175,19 @@ window.CF_CAT = {
     "قنوات على نفس التردد": "Channels on the same frequency",
     "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "The update date is the last change recorded at the source, not proof that the channel is broadcasting right now.",
     "التنبيهات": "Alerts",
-    "ترددات": "Frequencies"
+    "ترددات": "Frequencies",
+    "🔒 مشفّرة": "🔒 Encrypted",
+    "نسخ": "Copy",
+    "بلّغ إن التردد مش شغال": "Report this frequency as not working",
+    "رأسي V": "Vertical V",
+    "أفقي H": "Horizontal H",
+    "محتاج مراجعة": "Needs review",
+    "تاريخ غير مسجّل": "Date not recorded",
+    "آخر تحديث: غير مسجّل": "Updated: not recorded",
+    "فلترة": "Filters",
+    "التصنيف": "Category",
+    "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "No channel matches this filter. Try removing a filter or changing the search word.",
+    "إزاي تضيف التردد على الرسيفر": "How to add the frequency on your receiver"
   },
   fr: {
     "الرئيسية": "Accueil",
@@ -348,7 +360,19 @@ window.CF_CAT = {
     "قنوات على نفس التردد": "Chaînes sur la même fréquence",
     "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "La date de mise à jour est la dernière modification enregistrée à la source, pas une preuve que la chaîne émet en ce moment.",
     "التنبيهات": "Alertes",
-    "ترددات": "Fréquences"
+    "ترددات": "Fréquences",
+    "🔒 مشفّرة": "🔒 Cryptée",
+    "نسخ": "Copier",
+    "بلّغ إن التردد مش شغال": "Signaler cette fréquence comme hors service",
+    "رأسي V": "Vertical V",
+    "أفقي H": "Horizontal H",
+    "محتاج مراجعة": "À vérifier",
+    "تاريخ غير مسجّل": "Date non enregistrée",
+    "آخر تحديث: غير مسجّل": "Mise à jour : non enregistrée",
+    "فلترة": "Filtres",
+    "التصنيف": "Catégorie",
+    "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Aucune chaîne ne correspond à ce filtre. Essayez de retirer un filtre ou de changer le mot recherché.",
+    "إزاي تضيف التردد على الرسيفر": "Comment ajouter la fréquence sur votre décodeur"
   },
   es: {
     "الرئيسية": "Inicio",
@@ -522,7 +546,19 @@ window.CF_CAT = {
     "قنوات على نفس التردد": "Canales en la misma frecuencia",
     "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "La fecha de actualización es el último cambio registrado en la fuente, no una prueba de que el canal emita ahora.",
     "التنبيهات": "Alertas",
-    "ترددات": "Frecuencias"
+    "ترددات": "Frecuencias",
+    "🔒 مشفّرة": "🔒 Codificada",
+    "نسخ": "Copiar",
+    "بلّغ إن التردد مش شغال": "Informar de que esta frecuencia no funciona",
+    "رأسي V": "Vertical V",
+    "أفقي H": "Horizontal H",
+    "محتاج مراجعة": "Necesita revisión",
+    "تاريخ غير مسجّل": "Fecha no registrada",
+    "آخر تحديث: غير مسجّل": "Actualizado: no registrado",
+    "فلترة": "Filtros",
+    "التصنيف": "Categoría",
+    "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Ningún canal coincide con este filtro. Prueba a quitar un filtro o cambiar la búsqueda.",
+    "إزاي تضيف التردد على الرسيفر": "Cómo añadir la frecuencia en tu receptor"
   },
   de: {
     "الرئيسية": "Startseite",
@@ -695,7 +731,19 @@ window.CF_CAT = {
     "قنوات على نفس التردد": "Sender auf derselben Frequenz",
     "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "Das Aktualisierungsdatum ist die zuletzt an der Quelle erfasste Änderung, kein Beweis, dass der Sender gerade sendet.",
     "التنبيهات": "Hinweise",
-    "ترددات": "Frequenzen"
+    "ترددات": "Frequenzen",
+    "🔒 مشفّرة": "🔒 Verschlüsselt",
+    "نسخ": "Kopieren",
+    "بلّغ إن التردد مش شغال": "Melden, dass diese Frequenz nicht funktioniert",
+    "رأسي V": "Vertikal V",
+    "أفقي H": "Horizontal H",
+    "محتاج مراجعة": "Prüfung nötig",
+    "تاريخ غير مسجّل": "Datum nicht erfasst",
+    "آخر تحديث: غير مسجّل": "Aktualisiert: nicht erfasst",
+    "فلترة": "Filter",
+    "التصنيف": "Kategorie",
+    "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Kein Sender passt zu diesem Filter. Entferne einen Filter oder ändere den Suchbegriff.",
+    "إزاي تضيف التردد على الرسيفر": "So trägst du die Frequenz im Receiver ein"
   },
   pt: {
     "الرئيسية": "Início",
@@ -868,7 +916,19 @@ window.CF_CAT = {
     "قنوات على نفس التردد": "Canais na mesma frequência",
     "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "A data de atualização é a última alteração registada na fonte, não uma prova de que o canal esteja a emitir agora.",
     "التنبيهات": "Alertas",
-    "ترددات": "Frequências"
+    "ترددات": "Frequências",
+    "🔒 مشفّرة": "🔒 Codificado",
+    "نسخ": "Copiar",
+    "بلّغ إن التردد مش شغال": "Informar que esta frequência não funciona",
+    "رأسي V": "Vertical V",
+    "أفقي H": "Horizontal H",
+    "محتاج مراجعة": "Precisa de revisão",
+    "تاريخ غير مسجّل": "Data não registada",
+    "آخر تحديث: غير مسجّل": "Atualizado: não registado",
+    "فلترة": "Filtros",
+    "التصنيف": "Categoria",
+    "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Nenhum canal corresponde a este filtro. Tenta remover um filtro ou mudar a palavra de pesquisa.",
+    "إزاي تضيف التردد على الرسيفر": "Como adicionar a frequência no recetor"
   },
   ru: {
     "الرئيسية": "Главная",
@@ -1041,7 +1101,19 @@ window.CF_CAT = {
     "قنوات على نفس التردد": "Каналы на той же частоте",
     "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "Дата обновления — это последнее изменение, зафиксированное у источника, а не доказательство, что канал вещает сейчас.",
     "التنبيهات": "Уведомления",
-    "ترددات": "Частоты"
+    "ترددات": "Частоты",
+    "🔒 مشفّرة": "🔒 Зашифрован",
+    "نسخ": "Копировать",
+    "بلّغ إن التردد مش شغال": "Сообщить, что частота не работает",
+    "رأسي V": "Вертикальная V",
+    "أفقي H": "Горизонтальная H",
+    "محتاج مراجعة": "Нужно проверить",
+    "تاريخ غير مسجّل": "Дата не записана",
+    "آخر تحديث: غير مسجّل": "Обновлено: не записано",
+    "فلترة": "Фильтры",
+    "التصنيف": "Категория",
+    "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Ни один канал не подходит под этот фильтр. Уберите фильтр или измените запрос.",
+    "إزاي تضيف التردد على الرسيفر": "Как добавить частоту в ресивер"
   },
   zh: {
     "الرئيسية": "首页",
@@ -1214,7 +1286,19 @@ window.CF_CAT = {
     "قنوات على نفس التردد": "同一频率上的频道",
     "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "更新日期是来源记录的最后一次改动，并不代表该频道此刻正在播出。",
     "التنبيهات": "提醒",
-    "ترددات": "频率"
+    "ترددات": "频率",
+    "🔒 مشفّرة": "🔒 加密",
+    "نسخ": "复制",
+    "بلّغ إن التردد مش شغال": "报告此频率无法使用",
+    "رأسي V": "垂直 V",
+    "أفقي H": "水平 H",
+    "محتاج مراجعة": "需要核对",
+    "تاريخ غير مسجّل": "未记录日期",
+    "آخر تحديث: غير مسجّل": "更新：未记录",
+    "فلترة": "筛选",
+    "التصنيف": "分类",
+    "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "没有频道符合此筛选条件。试试去掉一个筛选条件或换个搜索词。",
+    "إزاي تضيف التردد على الرسيفر": "如何在接收机上添加频率"
   },
   hi: {
     "الرئيسية": "होम",
@@ -1387,7 +1471,19 @@ window.CF_CAT = {
     "قنوات على نفس التردد": "एक ही फ़्रीक्वेंसी पर चैनल",
     "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "अपडेट तिथि स्रोत पर दर्ज आख़िरी बदलाव है, यह सबूत नहीं कि चैनल अभी प्रसारित हो रहा है।",
     "التنبيهات": "अलर्ट",
-    "ترددات": "फ़्रीक्वेंसी"
+    "ترددات": "फ़्रीक्वेंसी",
+    "🔒 مشفّرة": "🔒 एन्क्रिप्टेड",
+    "نسخ": "कॉपी",
+    "بلّغ إن التردد مش شغال": "इस फ़्रीक्वेंसी के काम न करने की शिकायत करें",
+    "رأسي V": "वर्टिकल V",
+    "أفقي H": "हॉरिज़ॉन्टल H",
+    "محتاج مراجعة": "जाँच चाहिए",
+    "تاريخ غير مسجّل": "तिथि दर्ज नहीं",
+    "آخر تحديث: غير مسجّل": "अपडेट: दर्ज नहीं",
+    "فلترة": "फ़िल्टर",
+    "التصنيف": "श्रेणी",
+    "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "इस फ़िल्टर से कोई चैनल नहीं मिला। कोई फ़िल्टर हटाएँ या खोज शब्द बदलें।",
+    "إزاي تضيف التردد على الرسيفر": "रीसीवर पर फ़्रीक्वेंसी कैसे जोड़ें"
   },
   id: {
     "الرئيسية": "Beranda",
@@ -1560,7 +1656,19 @@ window.CF_CAT = {
     "قنوات على نفس التردد": "Kanal di frekuensi yang sama",
     "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "Tanggal pembaruan adalah perubahan terakhir yang tercatat di sumber, bukan bukti kanal sedang mengudara sekarang.",
     "التنبيهات": "Peringatan",
-    "ترددات": "Frekuensi"
+    "ترددات": "Frekuensi",
+    "🔒 مشفّرة": "🔒 Terenkripsi",
+    "نسخ": "Salin",
+    "بلّغ إن التردد مش شغال": "Laporkan frekuensi ini tidak berfungsi",
+    "رأسي V": "Vertikal V",
+    "أفقي H": "Horizontal H",
+    "محتاج مراجعة": "Perlu ditinjau",
+    "تاريخ غير مسجّل": "Tanggal tidak tercatat",
+    "آخر تحديث: غير مسجّل": "Diperbarui: tidak tercatat",
+    "فلترة": "Filter",
+    "التصنيف": "Kategori",
+    "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Tidak ada kanal yang cocok dengan filter ini. Coba hapus filter atau ubah kata pencarian.",
+    "إزاي تضيف التردد على الرسيفر": "Cara menambah frekuensi di receiver"
   },
   tr: {
     "الرئيسية": "Ana sayfa",
@@ -1733,7 +1841,19 @@ window.CF_CAT = {
     "قنوات على نفس التردد": "Aynı frekanstaki kanallar",
     "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "Güncelleme tarihi kaynakta kayıtlı son değişikliktir; kanalın şu anda yayında olduğunun kanıtı değildir.",
     "التنبيهات": "Uyarılar",
-    "ترددات": "Frekanslar"
+    "ترددات": "Frekanslar",
+    "🔒 مشفّرة": "🔒 Şifreli",
+    "نسخ": "Kopyala",
+    "بلّغ إن التردد مش شغال": "Bu frekansın çalışmadığını bildir",
+    "رأسي V": "Dikey V",
+    "أفقي H": "Yatay H",
+    "محتاج مراجعة": "Kontrol gerekli",
+    "تاريخ غير مسجّل": "Tarih kayıtlı değil",
+    "آخر تحديث: غير مسجّل": "Güncelleme: kayıtlı değil",
+    "فلترة": "Filtreler",
+    "التصنيف": "Kategori",
+    "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "Bu filtreye uyan kanal yok. Bir filtreyi kaldırın veya arama kelimesini değiştirin.",
+    "إزاي تضيف التردد على الرسيفر": "Frekansı uydu alıcısına nasıl eklersiniz"
   },
   ur: {
     "الرئيسية": "ہوم",
@@ -1906,7 +2026,19 @@ window.CF_CAT = {
     "قنوات على نفس التردد": "اسی فریکوئنسی پر چینلز",
     "تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي.": "اپ ڈیٹ کی تاریخ ماخذ پر درج آخری تبدیلی ہے، یہ ثبوت نہیں کہ چینل ابھی نشر ہو رہا ہے۔",
     "التنبيهات": "انتباہات",
-    "ترددات": "فریکوئنسیاں"
+    "ترددات": "فریکوئنسیاں",
+    "🔒 مشفّرة": "🔒 خفیہ",
+    "نسخ": "نقل کریں",
+    "بلّغ إن التردد مش شغال": "اطلاع دیں کہ یہ فریکوئنسی کام نہیں کر رہی",
+    "رأسي V": "عمودی V",
+    "أفقي H": "افقی H",
+    "محتاج مراجعة": "نظرثانی درکار",
+    "تاريخ غير مسجّل": "تاریخ درج نہیں",
+    "آخر تحديث: غير مسجّل": "اپ ڈیٹ: درج نہیں",
+    "فلترة": "فلٹر",
+    "التصنيف": "زمرہ",
+    "مفيش قناة مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.": "اس فلٹر سے کوئی چینل نہیں ملا۔ کوئی فلٹر ہٹائیں یا تلاش کا لفظ بدلیں۔",
+    "إزاي تضيف التردد على الرسيفر": "ریسیور پر فریکوئنسی کیسے شامل کریں"
   }
 };
 window.CF_T = function(ar, lang){ var c = window.CF_CAT[(lang||'ar')]; return (c && c[ar]) || ar; };
@@ -2345,6 +2477,59 @@ window.CF_FMT_APPLY = function(txt, lang){
       if (SUF[lang]) return nm2 + FREQ[lang] + trail;
       return FREQ[lang].trim() + ' ' + nm2 + trail;
     }
+    return prev ? prev(txt, lang) : null;
+  };
+})();
+
+/* قوالب صفحات الأقمار: «آخر تحديث: <تاريخ>»، «عرض 567»، «تفاصيل الترددات (83 تردد)»،
+   و«تردد اتحدّث خلال 7 أيام». */
+(function(){
+  var UPD = {en:'Updated: ', fr:'Mise à jour : ', es:'Actualizado: ', de:'Aktualisiert: ', pt:'Atualizado: ',
+             ru:'Обновлено: ', zh:'更新：', hi:'अपडेट: ', id:'Diperbarui: ', tr:'Güncelleme: ', ur:'اپ ڈیٹ: '};
+  var SHOW = {en:'Showing {n}', fr:'{n} affichées', es:'Mostrando {n}', de:'{n} angezeigt', pt:'A mostrar {n}',
+              ru:'Показано {n}', zh:'显示 {n}', hi:'{n} दिखा रहे हैं', id:'Menampilkan {n}', tr:'{n} gösteriliyor', ur:'{n} دکھا رہے ہیں'};
+  var DET = {en:'Frequency details ({n} frequencies) — symbol rate, FEC and system',
+             fr:'Détails des fréquences ({n} fréquences) — débit symbole, FEC et système',
+             es:'Detalles de las frecuencias ({n} frecuencias) — tasa de símbolos, FEC y sistema',
+             de:'Frequenzdetails ({n} Frequenzen) — Symbolrate, FEC und System',
+             pt:'Detalhes das frequências ({n} frequências) — taxa de símbolos, FEC e sistema',
+             ru:'Подробности частот ({n} частот) — символьная скорость, FEC и система',
+             zh:'频率详情（{n} 个频率）— 符号率、FEC 和系统',
+             hi:'फ़्रीक्वेंसी विवरण ({n} फ़्रीक्वेंसी) — सिंबल रेट, FEC और सिस्टम',
+             id:'Detail frekuensi ({n} frekuensi) — laju simbol, FEC dan sistem',
+             tr:'Frekans ayrıntıları ({n} frekans) — sembol hızı, FEC ve sistem',
+             ur:'فریکوئنسی تفصیلات ({n} فریکوئنسی) — سمبل ریٹ، FEC اور نظام'};
+  var RECENT = {en:'Frequencies updated within 7 days', fr:'Fréquences mises à jour sous 7 jours',
+                es:'Frecuencias actualizadas en 7 días', de:'Frequenzen in 7 Tagen aktualisiert',
+                pt:'Frequências atualizadas em 7 dias', ru:'Частоты, обновлённые за 7 дней',
+                zh:'7 天内更新的频率', hi:'7 दिनों में अपडेट फ़्रीक्वेंसी', id:'Frekuensi diperbarui dalam 7 hari',
+                tr:'7 gün içinde güncellenen frekanslar', ur:'7 دن میں اپ ڈیٹ فریکوئنسیاں'};
+  var NOTE = {en:'The update date is the last change recorded at the source, not proof that the channel is broadcasting right now. These numbers are the catalogue count.',
+              fr:"La date de mise à jour est la dernière modification enregistrée à la source, pas une preuve que la chaîne émet en ce moment. Ces chiffres correspondent au catalogue.",
+              es:'La fecha de actualización es el último cambio registrado en la fuente, no una prueba de que el canal emita ahora. Estas cifras son las del catálogo.',
+              de:'Das Aktualisierungsdatum ist die zuletzt an der Quelle erfasste Änderung, kein Beweis, dass der Sender gerade sendet. Diese Zahlen sind der Katalogstand.',
+              pt:'A data de atualização é a última alteração registada na fonte, não uma prova de que o canal esteja a emitir agora. Estes números são os do catálogo.',
+              ru:'Дата обновления — это последнее изменение, зафиксированное у источника, а не доказательство, что канал вещает сейчас. Эти числа отражают каталог.',
+              zh:'更新日期是来源记录的最后一次改动，并不代表该频道此刻正在播出。这些数字来自目录。',
+              hi:'अपडेट तिथि स्रोत पर दर्ज आख़िरी बदलाव है, यह सबूत नहीं कि चैनल अभी प्रसारित हो रहा है। ये संख्याएँ कैटलॉग की हैं।',
+              id:'Tanggal pembaruan adalah perubahan terakhir yang tercatat di sumber, bukan bukti kanal sedang mengudara sekarang. Angka ini berasal dari katalog.',
+              tr:'Güncelleme tarihi kaynakta kayıtlı son değişikliktir; kanalın şu anda yayında olduğunun kanıtı değildir. Bu sayılar katalogdan gelir.',
+              ur:'اپ ڈیٹ کی تاریخ ماخذ پر درج آخری تبدیلی ہے، یہ ثبوت نہیں کہ چینل ابھی نشر ہو رہا ہے۔ یہ اعداد کیٹلاگ کے ہیں۔'};
+  var PRESS = {en:'Press', fr:'Appuyez sur', es:'Pulsa', de:'Drücke', pt:'Carrega em', ru:'Нажмите', zh:'按', hi:'दबाएँ', id:'Tekan', tr:'Basın', ur:'دبائیں'};
+  var prev = window.CF_FMT_APPLY;
+  window.CF_FMT_APPLY = function(txt, lang){
+    if (lang === 'ar') return null;
+    var t = txt.replace(/\s+$/,'');
+    var trail = txt.slice(t.length);
+    var m;
+    if (UPD[lang] && (m = t.match(/^آخر تحديث: (.+)$/))){
+      return UPD[lang] + (window.CF_DATESWAP ? window.CF_DATESWAP(m[1], lang) : m[1]) + trail;
+    }
+    if (SHOW[lang] && (m = t.match(/^عرض ([\d,]+)$/))) return SHOW[lang].replace('{n}', m[1]) + trail;
+    if (DET[lang] && (m = t.match(/^تفاصيل الترددات \((\d+) تردد\) — معدل الترميز و FEC والنظام$/))) return DET[lang].replace('{n}', m[1]) + trail;
+    if (RECENT[lang] && t === 'تردد اتحدّث خلال 7 أيام') return RECENT[lang] + trail;
+    if (NOTE[lang] && t === 'تاريخ التحديث هو تاريخ آخر تعديل مسجّل عند المصدر، مش دليل إن القناة بتبثّ دلوقتي. الأرقام دي عدد اللي في الكتالوج.') return NOTE[lang] + trail;
+    if (PRESS[lang] && t === 'اضغط') return PRESS[lang] + trail;
     return prev ? prev(txt, lang) : null;
   };
 })();
