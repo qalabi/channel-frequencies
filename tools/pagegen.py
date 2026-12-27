@@ -362,6 +362,16 @@ def replace_sidebar_counts(page):
     return re.sub(r"<label\b[^>]*>[\s\S]*?</label>", update_label, page, flags=re.I)
 
 
+def update_snapshot_note_date(page, generated):
+    date = ar_date(generated)
+    if date == "غير مسجّل":
+        return page
+    return re.sub(
+        r'(<p\b[^>]*class="[^"]*\bnote\b[^"]*"[^>]*>الصفحة دي لقطة من )[^،]+(،)',
+        lambda m: m.group(1) + esc(date) + m.group(2),
+        page, count=1, flags=re.I)
+
+
 def update_counts(page, position, channel_count, tp_count, open_count, hd_count):
     page, n = re.subn(r"(<title>[\s\S]*?—\s*)\d+(\s+قناة مع فلترة</title>)", r"\g<1>%d\g<2>" % channel_count, page, count=1, flags=re.I)
     if n != 1:
@@ -428,6 +438,7 @@ def build_one(template, position, generated):
         updated = grid[:close_at] + "".join(additions) + grid[close_at:]
         template = template[:gopen_end] + updated + template[gend:]
     template, tp_count = sync_articles(template, position, generated)
+    template = update_snapshot_note_date(template, generated)
     _, _, _, final_grid = get_grid(template)
     final_tags = [m.group(0) for m in card_open_tags(final_grid)]
     open_count = sum(attr(tag, "data-enc") == "open" for tag in final_tags)

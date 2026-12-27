@@ -125,6 +125,11 @@ class PagegenTests(unittest.TestCase):
         with self.assertRaisesRegex(pagegen.BuildError, "page 12713"):
             pagegen.build_one(template, position, DATA["generated"])
 
+    def test_snapshot_note_uses_generated_data_date(self):
+        expected = "الصفحة دي لقطة من " + pagegen.ar_date(DATA["generated"])
+        for key in pagegen.PAGES:
+            self.assertIn(expected, self.outputs[key + ".html"], key)
+
     def test_channel_mapping_prefers_exact_label_over_short_alias(self):
         article = '<ul class="chans"><li>BG Music Channel</li><li>BG+</li></ul>'
         mapped, old_count = pagegen.channel_row_mapping(article, [{"n": "BG+"}, {"n": "BG Music Channel"}])
