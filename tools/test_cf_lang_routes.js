@@ -36,6 +36,7 @@ function load(path, search = '', stored = null, options = {}) {
     },
     querySelectorAll(selector) {
       if (selector === '.brand .brand-name') return options.brandLabels || [];
+      if (selector === 'a .alias, a .lat') return [...(options.aliasNodes || []), ...(options.latinNodes || [])];
       return selector === 'a[href]' ? (options.anchors || []) : [];
     },
     getElementById() { return null; },
@@ -100,6 +101,34 @@ function load(path, search = '', stored = null, options = {}) {
   assert.strictEqual(page.redirected, null);
   assert.strictEqual(new URL(page.location.href).searchParams.has('lang'), false);
   assert.strictEqual(page.window.CF_LANG, 'de');
+}
+
+{
+  const makeAliasPair = () => {
+    const arabic = {hidden: false};
+    const alias = {hidden: false};
+    const latin = {hidden: false};
+    const link = {querySelector(selector) { return selector === 'b' ? arabic : null; }};
+    alias.closest = latin.closest = (selector) => selector === 'a' ? link : null;
+    return {arabic, alias, latin};
+  };
+  for (const lang of ['en','fr','es','de','pt','ru','zh','hi','id','tr']) {
+    const pair = makeAliasPair();
+    load('/' + lang + '/', '', null, {boot: true, aliasNodes: [pair.alias], latinNodes: [pair.latin]});
+    assert.strictEqual(pair.arabic.hidden, true, `${lang} should prefer the stored Latin form`);
+    assert.strictEqual(pair.alias.hidden, false, `${lang} should show static aliases`);
+    assert.strictEqual(pair.latin.hidden, false, `${lang} should show generated Latin aliases`);
+  }
+  for (const path of ['/', '/ur/']) {
+    const pair = makeAliasPair();
+    load(path, '', null, {boot: true, aliasNodes: [pair.alias], latinNodes: [pair.latin]});
+    assert.strictEqual(pair.arabic.hidden, false, `${path} should keep the Arabic name`);
+    assert.strictEqual(pair.alias.hidden, true, `${path} should hide static aliases`);
+    assert.strictEqual(pair.latin.hidden, true, `${path} should hide generated Latin aliases`);
+  }
+  const noAlias = {hidden: false};
+  load('/fr/', '', null, {boot: true, latinNodes: []});
+  assert.strictEqual(noAlias.hidden, false, 'names without a stored alias remain unchanged');
 }
 
 {

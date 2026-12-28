@@ -115,6 +115,18 @@
       if (shouldObserve && activeObserver) activeObserver.observe(document.body, {childList:true, subtree:true});
     }
   }
+  function applyChannelAliases(){
+    var latin = lang !== 'ar' && lang !== 'ur';
+    var aliases = document.querySelectorAll('a .alias, a .lat');
+    for (var i=0;i<aliases.length;i++){
+      var alias = aliases[i];
+      var link = alias.closest && alias.closest('a');
+      var arabic = link && link.querySelector ? link.querySelector('b') : null;
+      if (!arabic) continue;
+      arabic.hidden = latin;
+      alias.hidden = !latin;
+    }
+  }
   function applyMarkedTerms(){
     if (!window.CF_TERM) return;
     var els = document.querySelectorAll('[data-cf-term]');
@@ -183,6 +195,7 @@
     setDir();
     applyBrand();
     rewriteInternalLinks();
+    applyChannelAliases();
     if (lang === 'ar') return;
     joinInline();
     applyMarkedTerms();
