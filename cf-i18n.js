@@ -3003,3 +3003,21 @@ window.CF_NUMBER = function(value, lang){
   try { return new Intl.NumberFormat(locale, {useGrouping:true, maximumFractionDigits:0}).format(n); }
   catch(e) { return n.toLocaleString('en-US'); }
 };
+
+/* Prefer the stored Eutelsat alias where the source includes both forms. */
+(function(){
+  var prev = window.CF_FMT_APPLY;
+  window.CF_FMT_APPLY = function(txt, lang){
+    if (lang === 'ar' || lang === 'ur') return prev ? prev(txt, lang) : null;
+    var lat = window.CF_SATLATIN || function(s){ return s; };
+    var normalized = lat(txt);
+    if (normalized !== txt){
+      var parts = normalized.split(/\s+·\s+/);
+      if (parts.length > 1 && /^Eutelsat\s+8\b/i.test(parts[0]) && /^Eutelsat\b/i.test(parts[1])) {
+        if (lang === 'ar' || lang === 'ur') return null;
+        return parts.slice(1).join(' · ');
+      }
+    }
+    return prev ? prev(txt, lang) : null;
+  };
+})();

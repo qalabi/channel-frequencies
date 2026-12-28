@@ -57,6 +57,29 @@ function localeContext(extras = {}) {
     assert.ok(localizedSub.endsWith(sourceSuffix), `channel metadata should be preserved in ${lang}`);
   }
   assert.strictEqual(categoryWindow.CF_FMT_APPLY(sourceSub, 'ar'), null, 'Arabic locale keeps the original label');
+  const eutelsatHtml = fs.readFileSync(path.join(root, 'eutelsat-8w.html'), 'utf8');
+  const summaryMatch = eutelsatHtml.match(/<p class="psub">([\s\S]*?)<\/p>/);
+  assert.ok(summaryMatch, 'find the Eutelsat page subtitle source');
+  const eutelsatSummary = summaryMatch[1].replace(/<[^>]+>/g, '').trim();
+  const summaryParts = eutelsatSummary.split(/\s*·\s*/);
+  assert.ok(summaryParts.length >= 2 && /Eutelsat/i.test(summaryParts[1]), 'the source contains a Latin Eutelsat alias');
+  const dishHtml = fs.readFileSync(path.join(root, 'dish.html'), 'utf8');
+  const dishSatMatch = dishHtml.match(/\[\s*'([^']+)'\s*,\s*-8\.0\s*\]/);
+  assert.ok(dishSatMatch, 'find the Eutelsat option source in the dish calculator');
+  const dishSat = dishSatMatch[1];
+  const dishSatParts = dishSat.split(/\s*·\s*/);
+  for (const lang of window.CF_LANGS.filter(code => !['ar','ur'].includes(code))) {
+    const summary = window.CF_FMT_APPLY(eutelsatSummary, lang);
+    assert.ok(summary, `Eutelsat subtitle should format in ${lang}`);
+    assert.ok(summary.startsWith(summaryParts[1]), `stored Eutelsat alias should lead in ${lang}`);
+    assert.ok(!/[\u0600-\u06FF]/.test(summary.split(' · ')[0]), `Eutelsat name should be Latin in ${lang}`);
+    assert.ok(summary.endsWith(summaryParts.slice(2).join(' · ')), `Eutelsat subtitle remainder should be preserved in ${lang}`);
+    assert.strictEqual(window.CF_FMT_APPLY(dishSat, lang), dishSatParts[1], `dish option should prefer the stored alias in ${lang}`);
+  }
+  for (const lang of ['ar','ur']) {
+    assert.strictEqual(window.CF_FMT_APPLY(eutelsatSummary, lang), null, `${lang} keeps the original Eutelsat text`);
+    assert.strictEqual(window.CF_FMT_APPLY(dishSat, lang), null, `${lang} keeps the original dish option`);
+  }
   const dynamicCountKey = Object.keys(window.CF_CAT.en).find(key => /\(\d+\)$/.test(key) &&
     window.CF_LANGS.filter(code => code !== 'ar').every(code => window.CF_CAT[code][key]));
   assert.ok(dynamicCountKey, 'find a catalog entry with a parenthetical dynamic count');
