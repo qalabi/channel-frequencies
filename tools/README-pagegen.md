@@ -2,7 +2,7 @@
 
 `pagegen.py` is a manual, template-preserving generator for the five Arabic satellite pages. It uses the current committed satellite HTML as the layout source, so the site's styles and page structure stay intact. Matching channel cards and transponder-list markup are preserved; missing channel cards and missing non-empty transponder cards can be generated from `data.json`.
 
-It is a local generator only. It does not publish files, does not run from `refresh.py`, and is not wired into the separate daily publisher. Do not change that task split without the site owner's explicit approval.
+It is a local generator only. It does not publish files, does not run from `refresh.py`, and is not wired into the separate daily publisher. Do not change that task split without the site owner's explicit approval. When `badr-quarantine.json` is active, the daily refresh writes the held prior Badr position into the effective `data.json`; pagegen then validates the same input as every other satellite, without a special bypass.
 
 ## Safe use
 

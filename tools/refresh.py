@@ -21,6 +21,11 @@ import sys
 import time
 import urllib.request
 
+from badr_quarantine import (
+    append_source_updates, apply_to_snapshot, filter_existing_changes,
+    load_manifest, save_manifest, split_fresh_changes,
+)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data.json")
@@ -347,6 +352,28 @@ def telegram_block():
         return disabled
 
 
+def merge_partial_snapshot(current, update):
+    """Merge a scoped satellite fetch into the existing full snapshot."""
+    if not isinstance(current, dict) or not isinstance(current.get("positions"), list):
+        raise RuntimeError("cannot apply --only without a complete current data.json")
+    incoming = {p.get("key"): p for p in update.get("positions", [])}
+    if not incoming:
+        raise RuntimeError("--only fetch returned no satellite position")
+    merged = dict(current)
+    positions = []
+    seen = set()
+    for position in current["positions"]:
+        key = position.get("key")
+        positions.append(incoming.get(key, position))
+        seen.add(key)
+    for position in update["positions"]:
+        if position.get("key") not in seen:
+            positions.append(position)
+    merged.update({k: update[k] for k in ("generated", "source", "source_url") if k in update})
+    merged["positions"] = positions
+    return merged
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
@@ -355,22 +382,46 @@ def main():
                     help="ما بيحدّثش النسخة الثابتة من index.html بعد التحديث")
     args = ap.parse_args()
 
+    valid_keys = {p[0] for p in POSITIONS}
+    if args.only and args.only not in valid_keys:
+        ap.error("unknown satellite key: %s" % args.only)
     only = [p for p in POSITIONS if p[0] == args.only] if args.only else POSITIONS
-    old_freqs = load_baseline()
+    baseline_freqs = load_baseline()
+    comparison_freqs = (baseline_freqs if not args.only
+                        else {args.only: baseline_freqs[args.only]})
+    quarantine = load_manifest()
     print("بنجيب من KingOfSat…")
-    snap = build_snapshot(only)
-    new_freqs = snapshot_freqs(snap)
-    ar_names = {p["key"]: p["ar"] for p in snap["positions"]}
+    raw_partial = build_snapshot(only)
+    source_freqs = snapshot_freqs(raw_partial)
+    ar_names = {p["key"]: p["ar"] for p in raw_partial["positions"]}
 
-    fresh = diff(old_freqs, new_freqs, snapshot_dates(snap), ar_names,
-                 snap["generated"])
-    print("تغيّرات جديدة: %d" % len(fresh))
-    for c in fresh[:20]:
-        print("  %-30s %s → %s  (%s)" % (c["ch"], c["from"], c["to"], ar_date(c["date"])))
+    raw_fresh = diff(comparison_freqs, source_freqs, snapshot_dates(raw_partial), ar_names,
+                     raw_partial["generated"])
+    fresh, held_fresh = split_fresh_changes(raw_fresh, quarantine)
+    if args.only:
+        with open(DATA, encoding="utf-8") as f:
+            existing_data = json.load(f)
+        raw_snap = merge_partial_snapshot(existing_data, raw_partial)
+    else:
+        raw_snap = raw_partial
+    snap = apply_to_snapshot(raw_snap, quarantine)
+    new_freqs = snapshot_freqs(snap)
+    if quarantine:
+        quarantine = json.loads(json.dumps(quarantine))
+        append_source_updates(quarantine, held_fresh)
+    print("تغيّرات المصدر: %d · للنشر: %d · محجوبة في سجل بدر: %d"
+          % (len(raw_fresh), len(fresh), len(held_fresh)))
+    for c in raw_fresh[:20]:
+        suffix = " [محجوب: بدر]" if c in held_fresh else ""
+        print("  %-30s %s → %s  (%s)%s"
+              % (c["ch"], c["from"], c["to"], ar_date(c["date"]), suffix))
 
     if args.dry:
         print("--dry: مفيش أي ملف اتكتب")
         return 0
+
+    if quarantine and held_fresh:
+        save_manifest(quarantine)
 
     old_feed = []
     if os.path.exists(CHANGES):
@@ -379,11 +430,14 @@ def main():
                 old_feed = json.load(f).get("changes", [])
         except Exception:  # noqa: BLE001
             old_feed = []
+    old_feed = filter_existing_changes(old_feed, quarantine)
     changes = merge_feed(old_feed, fresh, snap["generated"])
 
     feed = {"generated": snap["generated"], "source": snap["source"],
             "source_url": snap["source_url"], "telegram": telegram_block(),
             "count": len(changes), "changes": changes}
+    if quarantine:
+        feed["quarantine_log"] = "badr-quarantine.json"
 
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(snap, f, ensure_ascii=False, separators=(",", ":"))
@@ -396,14 +450,16 @@ def main():
                            for p in snap["positions"]]}
     with open(FREQS, "w", encoding="utf-8") as f:
         json.dump(light, f, ensure_ascii=False, separators=(",", ":"))
-    merged_seen = dict(old_freqs)
-    for k, v in new_freqs.items():
+    merged_seen = dict(baseline_freqs)
+    for k, v in source_freqs.items():
         merged_seen[k] = v
     with open(SEEN, "w", encoding="utf-8") as f:
-        json.dump({"generated": snap["generated"], "channels": merged_seen},
-                  f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"generated": raw_snap["generated"], "channels": merged_seen}, f,
+                  ensure_ascii=False, separators=(",", ":"))
     print("اتكتب: data.json · freqs.json · changes.json · last-seen.json")
-    if not fresh:
+    if quarantine:
+        print("بدر على لقطة سابقة لحد مسح SatBase مطابق في نفس اليوم")
+    if not raw_fresh:
         print("مفيش تغيير في الترددات — الخلاصة زي ما هي، وتاريخ البيانات اتحدّث بس")
 
     # النسخة الثابتة من index.html (بيانات البحث المدمجة والميتا وكروت الأقمار)
@@ -416,7 +472,6 @@ def main():
             print("تحذير: pagesync.py رجع بكود %d — data.json اتكتب عادي" % rc,
                   file=sys.stderr)
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
