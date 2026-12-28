@@ -36,6 +36,25 @@ function localeContext(extras = {}) {
   assert.strictEqual(window.CF_NUMBER(2579, 'ar'), '2,579');
   assert.strictEqual(window.CF_T('الكل', 'es'), 'Todos');
   assert.strictEqual(window.CF_T('كل الأقمار', 'es'), 'Todos los satélites');
+  const hiddenAttributeTranslations = {
+    en: ['Copy frequency', 'Encrypted channel'],
+    fr: ['Copier la fréquence', 'Chaîne cryptée'],
+    es: ['Copiar frecuencia', 'Canal cifrado'],
+    de: ['Frequenz kopieren', 'Verschlüsselter Sender'],
+    pt: ['Copiar frequência', 'Canal criptografado'],
+    ru: ['Скопировать частоту', 'Зашифрованный канал'],
+    zh: ['复制频率', '加密频道'],
+    hi: ['आवृत्ति कॉपी करें', 'एन्क्रिप्टेड चैनल'],
+    id: ['Salin frekuensi', 'Saluran terenkripsi'],
+    tr: ['Frekansı kopyala', 'Şifreli kanal'],
+    ur: ['فریکوئنسی کاپی کریں', 'انکرپٹڈ چینل']
+  };
+  for (const [lang, expected] of Object.entries(hiddenAttributeTranslations)) {
+    assert.strictEqual(window.CF_T('انسخ التردد', lang), expected[0], `${lang} copy-frequency accessibility text`);
+    assert.strictEqual(window.CF_T('قناة مشفّرة', lang), expected[1], `${lang} encrypted-channel tooltip`);
+  }
+  assert.strictEqual(window.CF_T('انسخ التردد', 'ar'), 'انسخ التردد');
+  assert.strictEqual(window.CF_T('قناة مشفّرة', 'ar'), 'قناة مشفّرة');
   assert.strictEqual(window.CF_FMT_APPLY('178 تردد · 943 قناة', 'es'), '178 frecuencias · 943 canales');
   assert.strictEqual(window.CF_FMT_APPLY('178 تردد · 943 قناة', 'de'), '178 Frequenzen · 943 Sender');
   assert.strictEqual(window.CF_FMT_APPLY('178 تردد · 943 قناة', 'zh'), '178 个频率 · 943 个频道');
@@ -131,6 +150,8 @@ function localeContext(extras = {}) {
   const qualityOption = makeParent('OPTION', 'all');
   const satelliteOption = makeParent('OPTION', 'all-sats');
   const searchInput = makeParent('INPUT', undefined, [], { placeholder: 'ابحث باسم القناة…', 'aria-label': 'ابحث داخل النتائج' });
+  const copyButton = makeParent('BUTTON', undefined, [], { 'aria-label': 'انسخ التردد' });
+  const encryptedTitle = makeParent('SPAN', undefined, [], { title: 'قناة مشفّرة' });
   const nodes = [
     { nodeName: '#text', nodeValue: 'نطاق', parentNode: brandParent },
     { nodeName: '#text', nodeValue: 'تردد', parentNode: frequencyParent },
@@ -154,7 +175,9 @@ function localeContext(extras = {}) {
     querySelector() { return null; },
     querySelectorAll(selector) {
       if (selector === '[data-cf-term]') return [frequencyParent, channelParent];
-      if (selector === '[placeholder]' || selector === '[aria-label]') return [searchInput];
+      if (selector === '[placeholder]') return [searchInput];
+      if (selector === '[aria-label]') return [searchInput, copyButton];
+      if (selector === '[title]') return [encryptedTitle];
       return [];
     },
     createTreeWalker(_root, _whatToShow, filter) {
@@ -192,6 +215,8 @@ function localeContext(extras = {}) {
   assert.strictEqual(nodes[5].nodeValue, 'Todos los satélites', 'all-satellites option must translate');
   assert.strictEqual(searchInput.getAttribute('placeholder'), 'Buscar canal…');
   assert.strictEqual(searchInput.getAttribute('aria-label'), 'Buscar en los resultados');
+  assert.strictEqual(copyButton.getAttribute('aria-label'), 'Copiar frecuencia');
+  assert.strictEqual(encryptedTitle.getAttribute('title'), 'Canal cifrado');
   assert.strictEqual(channelOption.value, 'all', 'option value must remain unchanged');
   assert.strictEqual(qualityOption.value, 'all', 'option value must remain unchanged');
   assert.strictEqual(satelliteOption.value, 'all-sats', 'option value must remain unchanged');
