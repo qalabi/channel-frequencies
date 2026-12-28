@@ -143,13 +143,16 @@
       if (b2) b2.textContent = fresh;
     }
 
-    /* 4) الملاحظة اللي فوق: تعرض مصدر البيانات وتحديثها اليومي */
+    /* 4) الملاحظة اللي فوق: التاريخ العام، مع توضيح العزل على بدر فقط */
     var note = document.querySelector('p.note');
     if (note && data.generated) {
-      note.innerHTML = 'بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث: <b>'
-        + arDate(data.generated) + '</b>)، واللي اتغيّر بتلاقيه في '
-        + '<a href="alerts.html">تنبيهات الترددات</a>.'
-        + ' قايمة القنوات نفسها وعددها لسه من لقطة الصفحة الأصلية.';
+      var noteText = 'آخر تحديث لبيانات الترددات على KingOfSat هو <b>'
+        + arDate(data.generated) + '</b>';
+      var quarantine = data.quarantined_positions && data.quarantined_positions[POS];
+      if (POS === 'badr-26e' && quarantine && quarantine.status === 'quarantined') {
+        noteText += '، ونُبقي بيانات بدر من اللقطة السابقة لأن تغييرات تردداته لم تتأكد بعد';
+      }
+      note.innerHTML = noteText + '.';
     }
 
     /* 5) الفوتر: يعرض تاريخ التحديث اليومي */
