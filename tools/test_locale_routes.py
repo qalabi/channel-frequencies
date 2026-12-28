@@ -38,7 +38,7 @@ class LocaleRouteBuildTests(unittest.TestCase):
         self.assertIn('hreflang="ar" href="' + routes.BASE + 'hotbird-13e.html"', out)
         self.assertIn('hreflang="x-default" href="' + routes.BASE + 'hotbird-13e.html"', out)
         self.assertIn('href="' + routes.BASE + 'en/"', out)
-        self.assertIn('cf-lang.js?v=9', out)
+        self.assertIn('cf-lang.js?v=10', out)
         self.assertIn('cf-i18n.js?v=36', out)
         title, description = routes.SEO_META["de"]["hotbird-13e.html"]
         self.assertIn('<title>' + title + '</title>', out)

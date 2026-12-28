@@ -34,7 +34,7 @@ ROUTED_PAGES = {
 }
 SLUG_TO_PAGE = {slug: page for page, slug in ROUTED_PAGES.items() if slug}
 RTL_LANGS = {"ar", "ur"}
-CF_LANG_VERSION = "9"
+CF_LANG_VERSION = "10"
 CF_I18N_VERSION = "36"
 OG_LOCALES = {
     "ar": "ar_AR", "en": "en_US", "fr": "fr_FR", "es": "es_ES",

@@ -198,4 +198,82 @@ function localeContext(extras = {}) {
   assert.strictEqual(document.documentElement.dir, 'ltr');
 }
 
+// Dish presets: Latin-script routes show only the Latin alias; Arabic and Urdu routes keep the Arabic source.
+{
+  const langs = ['ar','en','fr','es','de','pt','ru','zh','hi','id','tr','ur'];
+  const dishHtml = fs.readFileSync(path.join(root, 'dish.html'), 'utf8');
+  const citiesBlock = dishHtml.match(/var CITIES = \[([\s\S]*?)\n  \];/);
+  const satellitesBlock = dishHtml.match(/var SATS = \[([\s\S]*?)\n  \];/);
+  assert.ok(citiesBlock && satellitesBlock, 'find the dish preset source arrays');
+  const cityLabels = [...citiesBlock[1].matchAll(/\['([^']+)',\s*-?\d+\.\d+,\s*-?\d+\.\d+\]/g)].map(match => match[1]);
+  const satelliteLabels = [...satellitesBlock[1].matchAll(/\['([^']+)',\s*-?\d+\.\d+\]/g)].map(match => match[1]);
+  assert.strictEqual(cityLabels.length, 19, 'all preset cities are covered');
+  assert.strictEqual(satelliteLabels.length, 5, 'all dish satellites are covered');
+  for (const lang of langs) {
+    const { window, context } = localeContext();
+    const nodes = [];
+    function makeOption(text, value) {
+      const option = { nodeName: 'OPTION', value, __cfFixedSelectLabel: false };
+      const node = { nodeName: '#text', nodeValue: text, parentNode: option };
+      Object.defineProperty(option, 'textContent', {
+        get() { return node.nodeValue; },
+        set(next) { node.nodeValue = next; }
+      });
+      nodes.push(node);
+      return option;
+    }
+    const cities = cityLabels.map((text, i) => makeOption(text, String(i)));
+    const satellites = satelliteLabels.map(text => makeOption(text, text.split(' · ')[0]));
+    const citySelect = { id: 'city', options: cities };
+    const satelliteSelect = { id: 'sat', options: satellites };
+    const document = {
+      readyState: 'complete', body: {}, documentElement: {},
+      querySelector() { return null; },
+      querySelectorAll(selector) {
+        return selector === 'select#city, select#sat' ? [citySelect, satelliteSelect] : [];
+      },
+      createTreeWalker(_root, _whatToShow, filter) {
+        let index = -1;
+        return {
+          currentNode: null,
+          nextNode() {
+            while (++index < nodes.length) {
+              const candidate = nodes[index];
+              if (filter.acceptNode(candidate) === context.NodeFilter.FILTER_ACCEPT) {
+                this.currentNode = candidate;
+                return true;
+              }
+            }
+            return false;
+          }
+        };
+      }
+    };
+    context.document = document;
+    context.location = {
+      search: '', pathname: `/channel-frequencies/${lang}/dish/`,
+      href: `https://example.test/channel-frequencies/${lang}/dish/`, origin: 'https://example.test'
+    };
+    context.history = { replaceState() {} };
+    context.URL = URL;
+    context.URLSearchParams = URLSearchParams;
+    context.NodeFilter = { SHOW_TEXT: 4, FILTER_REJECT: 2, FILTER_ACCEPT: 1 };
+    context.setTimeout = function() {};
+    vm.runInContext(fs.readFileSync(path.join(root, 'cf-lang.js'), 'utf8'), context, { filename: 'cf-lang.js' });
+    const keepArabic = lang === 'ar' || lang === 'ur';
+    cityLabels.forEach((source, i) => {
+      const [arabic, latin] = source.split(' · ');
+      assert.strictEqual(cities[i].textContent, keepArabic ? arabic : latin, `${lang} city option ${i} should use one name only`);
+      assert.strictEqual(cities[i].value, String(i), `${lang} city option value ${i} must not change`);
+      if (!keepArabic) assert.ok(!/[\u0600-\u06FF]/.test(cities[i].textContent), `${lang} city option ${i} should not leak Arabic`);
+    });
+    satelliteLabels.forEach((source, i) => {
+      const [arabic, latin] = source.split(' · ');
+      assert.strictEqual(satellites[i].textContent, keepArabic ? arabic : latin, `${lang} satellite option ${i} should use one name only`);
+      assert.strictEqual(satellites[i].value, arabic, `${lang} satellite option value ${i} must not change`);
+      if (!keepArabic) assert.ok(!/[\u0600-\u06FF]/.test(satellites[i].textContent), `${lang} satellite option ${i} should not leak Arabic`);
+    });
+  }
+}
+
 console.log('cf-lang catalog, format, option, and brand-boundary checks passed');

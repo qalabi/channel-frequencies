@@ -127,6 +127,24 @@
       alias.hidden = !latin;
     }
   }
+  function applyDishOptionNames(){
+    var selects = document.querySelectorAll('select#city, select#sat');
+    var keepArabic = lang === 'ar' || lang === 'ur';
+    for (var i=0;i<selects.length;i++){
+      var options = selects[i].options || [];
+      for (var j=0;j<options.length;j++){
+        var option = options[j];
+        if (!Object.prototype.hasOwnProperty.call(option, '__cfOriginalDishOption')) {
+          option.__cfOriginalDishOption = option.textContent;
+        }
+        option.__cfFixedSelectLabel = true;
+        var pair = String(option.__cfOriginalDishOption || '').match(/^(.+?)\s+·\s+(.+)$/);
+        if (!pair) continue;
+        var label = keepArabic ? pair[1] : pair[2];
+        if (option.textContent !== label) option.textContent = label;
+      }
+    }
+  }
   function applyMarkedTerms(){
     if (!window.CF_TERM) return;
     var els = document.querySelectorAll('[data-cf-term]');
@@ -196,12 +214,14 @@
     applyBrand();
     rewriteInternalLinks();
     applyChannelAliases();
+    applyDishOptionNames();
     if (lang === 'ar') return;
     joinInline();
     applyMarkedTerms();
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
       var p = n.parentNode && n.parentNode.nodeName;
       if (SKIP[p]) return NodeFilter.FILTER_REJECT;
+      if (n.parentNode && n.parentNode.__cfFixedSelectLabel) return NodeFilter.FILTER_REJECT;
       if (isBrand(n.parentNode)) return NodeFilter.FILTER_REJECT;
       if (n.parentNode && n.parentNode.closest && n.parentNode.closest('[data-cf-term]')) return NodeFilter.FILTER_REJECT;
       return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
