@@ -2,7 +2,9 @@ import copy
 import json
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from badr_quarantine import (
     QuarantineError,
@@ -96,7 +98,7 @@ class BadrQuarantineTests(unittest.TestCase):
         data = json.loads((root / "data.json").read_text(encoding="utf-8"))
         badr = next(p for p in data["positions"] if p["key"] == "badr-26e")
         self.assertEqual(badr, manifest["previous_position"])
-        self.assertEqual(data["generated"], "2026-12-28")
+        self.assertEqual(data["generated"], datetime.now(ZoneInfo("Africa/Cairo")).date().isoformat())
         jeem = [(tp["f"], tp["pol"]) for tp in badr["transponders"]
                 for channel in tp.get("ch", []) if channel.get("sid") == "40301"]
         self.assertEqual(jeem, [(11390.0, "H")])

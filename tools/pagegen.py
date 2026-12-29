@@ -156,8 +156,29 @@ def stale_tile_diagnostics(page_cards, records, stale):
     return details
 
 
-def article_matches(page):
-    return list(re.finditer(r"<article\b[^>]*\bclass\s*=\s*([\"'])[^\"']*\btp\b[^\"']*\1[^>]*>[\s\S]*?</article>", page, re.I))
+def article_matches(page, include_archived=False):
+    matches = list(re.finditer(r"<article\b[^>]*\bclass\s*=\s*([\"'])[^\"']*\btp\b[^\"']*\1[^>]*>[\s\S]*?</article>", page, re.I))
+    if include_archived:
+        return matches
+    return [m for m in matches if attr(m.group(0).split(">", 1)[0] + ">", "data-tp-archive") != "1"]
+
+
+def archive_article_matches(page):
+    return [m for m in article_matches(page, include_archived=True)
+            if attr(m.group(0).split(">", 1)[0] + ">", "data-tp-archive") == "1"]
+
+
+def tp_sig_from_article(article):
+    f = re.search(r"<span\b[^>]*\bclass\s*=\s*([\"'])[^\"']*\bfnum\b[^\"']*\1[^>]*>([\s\S]*?)</span>", article, re.I)
+    p = re.search(r"<span\b[^>]*\bclass\s*=\s*([\"'])[^\"']*\bpol\b[^\"']*\1[^>]*>([\s\S]*?)</span>", article, re.I)
+    if not f or not p:
+        return None
+    try:
+        frequency = round(float(html.unescape(re.sub(r"<[^>]+>", "", f.group(2))).strip()), 2)
+    except ValueError:
+        return None
+    polarity = re.search(r"([HVLR])\s*$", html.unescape(re.sub(r"<[^>]+>", "", p.group(2))).strip())
+    return (frequency, polarity.group(1)) if polarity else None
 
 
 def tp_sig_from_tag(tag):
@@ -166,7 +187,6 @@ def tp_sig_from_tag(tag):
     if not m:
         return None
     return (round(float(m.group(1)), 2), m.group(2))
-
 
 def tp_prefix(page):
     for m in article_matches(page):
@@ -189,9 +209,9 @@ def tp_channel_list(channels):
     return '<ul class="chans">' + "".join("<li>%s</li>" % esc(c.get("n", "")) for c in sorted(channels, key=lambda c: str(c.get("n", "")).lower())) + "</ul>"
 
 
-def render_tp(tp, prefix, generated):
+def render_tp(tp, prefix, generated, ident=None):
     f, pol = fmt_freq(tp["f"]), str(tp["pol"])
-    ident = "%s-%s-%s" % (prefix, f, pol)
+    ident = ident or "%s-%s-%s" % (prefix, f, pol)
     channels = tp.get("ch") or []
     names = " ".join(str(c.get("n", "")).lower() for c in channels)
     encrypted = bool(channels) and all(bool(c.get("enc")) for c in channels)
@@ -208,19 +228,19 @@ def render_tp(tp, prefix, generated):
         badge_class, badge = "fresh", "محدّث حديثًا"
     else:
         badge_class, badge = "old", "محتاج مراجعة"
+    empty_badge = '<span class="badge no-channels">بدون قنوات</span>' if not channels else ""
     sr = str(tp.get("sr") or "")
     fec = str(tp.get("fec") or "")
     system = " ".join(x for x in (str(tp.get("std") or ""), str(tp.get("mod") or "")) if x)
     return ('<article class="tp" data-enc="%d" data-hd="%d" data-q="%s" id="tp-%s">'
             '<div class="tp-head"><div class="tp-freq"><span class="fnum">%s</span> <span class="pol">%s</span></div>'
             '<button class="copy" data-copy="%s · %s · %s" aria-label="انسخ التردد">نسخ</button></div>'
-            '<div class="tp-meta"><span>آخر تحديث: %s</span><span class="badge %s">%s</span>'
+            '<div class="tp-meta"><span>آخر تحديث: %s</span><span class="badge %s">%s</span>%s'
             '<button class="report" data-tp="%s">بلّغ إن التردد مش شغال</button></div>'
             '<ul class="tp-specs"><li><b>الاستقطاب</b> %s</li><li><b>معدل الترميز</b> %s</li>'
             '<li><b>FEC</b> %s</li><li><b>النظام</b> %s</li><li><b>القمر</b> %s</li></ul>%s</article>') % (
                 1 if encrypted else 0, 1 if hd else 0, esc(names), esc(ident), esc(f), esc(pol), esc(f), esc(pol), esc(sr),
-                esc(dtext), badge_class, badge, esc(ident), esc(POL_AR.get(pol, pol)), esc(sr), esc(fec), esc(system), esc(tp.get("sat", "")), tp_channel_list(channels))
-
+                esc(dtext), badge_class, badge, empty_badge, esc(ident), esc(POL_AR.get(pol, pol)), esc(sr), esc(fec), esc(system), esc(tp.get("sat", "")), tp_channel_list(channels))
 
 def channel_row_mapping(article_html, channels):
     block = re.search(r"<ul\b[^>]*\bclass\s*=\s*([\"'])[^\"']*\bchans\b[^\"']*\1[^>]*>([\s\S]*?)</ul>", article_html, re.I)
@@ -280,69 +300,196 @@ def tp_channel_list(channels, mapped=None):
     rows = sorted(zip(channels, mapped), key=lambda pair: str(pair[0].get("n", "")).lower())
     return '<ul class="chans">' + "".join(render_channel_li(channel, row) for channel, row in rows) + "</ul>"
 
+def tp_signature(tp):
+    try:
+        frequency = round(float(tp["f"]), 2)
+    except (KeyError, TypeError, ValueError):
+        raise BuildError("source transponder has an invalid frequency")
+    polarity = str(tp.get("pol", ""))
+    if polarity not in ("H", "V", "L", "R"):
+        raise BuildError("source transponder has an invalid polarization")
+    return (frequency, polarity)
+
+
+def source_tp_counter(position):
+    return Counter(tp_signature(tp) for tp in position.get("transponders", []))
+
+
+def validate_transponder_cards(page, key, position):
+    expected = source_tp_counter(position)
+    actual = Counter(tp_sig_from_article(m.group(0)) for m in article_matches(page))
+    actual.pop(None, None)
+    if actual != expected:
+        missing = list((expected - actual).elements())
+        extra = list((actual - expected).elements())
+        raise BuildError("%s transponder signature mismatch: missing=%s, extra=%s" % (key, missing[:8], extra[:8]))
+    return sum(actual.values())
+
+
+def page_tpwrap_bounds(page):
+    opening = None
+    for m in re.finditer(r"<div\b[^>]*>", page, re.I):
+        if "tpwrap" in attr(m.group(0), "class").split():
+            opening = m
+            break
+    if not opening:
+        raise BuildError("missing .tpwrap container")
+    closing = re.search(r"</div>\s*</details>", page[opening.end():], re.I)
+    if not closing:
+        raise BuildError("missing .tpwrap/details closing marker")
+    content_start = opening.end()
+    content_end = content_start + closing.start()
+    after_details = content_start + closing.end()
+    inner = page[content_start:content_end]
+    for m in article_matches(inner, include_archived=True):
+        if attr(m.group(0).split(">", 1)[0] + ">", "data-tp-archive") == "1":
+            raise BuildError("archived transponder is inside the main .tpwrap")
+    residue = re.sub(r"<article\b[^>]*\bclass\s*=\s*([\"'])[^\"']*\btp\b[^\"']*\1[^>]*>[\s\S]*?</article>", "", inner, flags=re.I)
+    if residue.strip():
+        raise BuildError("unexpected non-transponder markup inside .tpwrap")
+    return content_start, content_end, after_details
+
+
+def remove_archive_section(page):
+    sections = []
+    for m in re.finditer(r"<section\b[^>]*>[\s\S]*?</section>", page, re.I):
+        tag = re.match(r"<section\b[^>]*>", m.group(0), re.I).group(0)
+        if "tp-archive" in attr(tag, "class").split():
+            sections.append(m)
+    if len(sections) > 1:
+        raise BuildError("multiple stale-transponder archive sections")
+    if not sections:
+        return page, []
+    section = sections[0].group(0)
+    archived = [m.group(0) for m in archive_article_matches(section)]
+    return page[:sections[0].start()] + page[sections[0].end():], archived
+
+
+def mark_archived_article(article):
+    tag_match = re.match(r"<article\b[^>]*>", article, re.I)
+    if not tag_match:
+        raise BuildError("cannot archive a malformed transponder card")
+    tag = tag_match.group(0)
+    if attr(tag, "data-tp-archive") != "1":
+        tag = tag[:-1] + ' data-tp-archive="1">'
+        article = tag + article[tag_match.end():]
+    article = re.sub(r"(<span\b[^>]*>)\s*آخر تحديث\s*:\s*", r"\1آخر ظهور في المصدر: ", article, count=1, flags=re.I)
+    return article
+
+
+def make_archive_section(articles):
+    if not articles:
+        return ""
+    return ('<section class="block tp-archive" aria-labelledby="tp-archive-title">'
+            '<h2 id="tp-archive-title">ترددات مش في آخر قراءة للمصدر</h2>'
+            '<p class="note">هذه الترددات محفوظة للمراجعة فقط؛ وجودها هنا لا يؤكد أنها ما زالت في المصدر أو تعمل.</p>'
+            '<div class="tps tp-archive-grid">' + "".join(articles) + '</div></section>')
+
+
+def sync_article_channels(article, tp):
+    channels = tp.get("ch") or []
+    mapped, old_count = channel_row_mapping(article, channels)
+    if mapped is None:
+        raise BuildError("transponder card has no channel-list container")
+    if not (old_count == len(channels) and all(row is not None for row in mapped)):
+        replacement = tp_channel_list(channels, mapped)
+        article, n = re.subn(r"<ul\b[^>]*\bclass\s*=\s*([\"'])[^\"']*\bchans\b[^\"']*\1[^>]*>[\s\S]*?</ul>", replacement, article, count=1, flags=re.I)
+        if n != 1:
+            raise BuildError("could not update transponder channel list")
+    empty_badges = list(re.finditer(r"<span\b[^>]*\bclass\s*=\s*([\"'])[^\"']*\bno-channels\b[^\"']*\1[^>]*>[\s\S]*?</span>", article, re.I))
+    if channels:
+        for m in reversed(empty_badges):
+            article = article[:m.start()] + article[m.end():]
+    elif not empty_badges:
+        report = re.search(r"<button\b[^>]*\bclass\s*=\s*([\"'])[^\"']*\breport\b[^\"']*\1", article, re.I)
+        if not report:
+            raise BuildError("cannot add empty-channel badge without a report button")
+        article = article[:report.start()] + '<span class="badge no-channels">بدون قنوات</span>' + article[report.start():]
+    return article
+
+
+def unique_tp_id(tp, prefix, used_ids):
+    base = "%s-%s-%s" % (prefix, fmt_freq(tp["f"]), tp["pol"])
+    ident = base
+    suffix = 2
+    while ident in used_ids:
+        ident = base + "-%d" % suffix
+        suffix += 1
+    used_ids.add(ident)
+    return ident
+
+
+def insert_main_article(page, article):
+    new_sig = tp_sig_from_article(article)
+    if new_sig is None:
+        raise BuildError("new transponder card has no readable frequency/polarization")
+    content_start, content_end, _ = page_tpwrap_bounds(page)
+    inner = page[content_start:content_end]
+    target = None
+    for m in article_matches(inner):
+        sig = tp_sig_from_article(m.group(0))
+        if sig and sig > new_sig:
+            target = m.start()
+            break
+    if target is not None:
+        at = content_start + target
+        return page[:at] + article + "\n    " + page[at:]
+    return page[:content_end] + "\n    " + article + "\n  " + page[content_end:]
+
+
 def sync_articles(page, position, generated):
-    matches = article_matches(page)
-    existing = {}
+    page, old_archive = remove_archive_section(page)
+    main = [m.group(0) for m in article_matches(page)]
+    if not main:
+        raise BuildError("template has no main transponder cards")
     prefix = tp_prefix(page)
-    for m in matches:
-        sig = tp_sig_from_tag(m.group(0).split(">", 1)[0] + ">")
-        if sig:
-            existing.setdefault(sig, []).append(m.group(0))
-    data_tps = {}
-    for tp in position.get("transponders", []):
-        sig = (round(float(tp["f"]), 2), str(tp["pol"]))
-        if sig not in data_tps:
-            data_tps[sig] = dict(tp, ch=list(tp.get("ch") or []))
-        else:
-            merged = data_tps[sig]
-            known = {(c.get("n"), c.get("sid"), bool(c.get("enc")), bool(c.get("hd"))) for c in merged["ch"]}
-            for c in tp.get("ch") or []:
-                ck = (c.get("n"), c.get("sid"), bool(c.get("enc")), bool(c.get("hd")))
-                if ck not in known:
-                    merged["ch"].append(c)
-                    known.add(ck)
-    assigned = set()
-    missing = []
-    for key, tp in data_tps.items():
-        candidates = [sig for sig in existing if sig not in assigned and sig[1] == key[1] and abs(sig[0] - key[0]) <= 0.05]
-        exact = [sig for sig in candidates if abs(sig[0] - key[0]) < 0.005]
-        if exact:
-            chosen = exact[0]
-        elif len(candidates) == 1:
-            chosen = candidates[0]
-        elif len(candidates) > 1:
-            raise BuildError("ambiguous template transponder near %s %s" % key)
-        else:
-            chosen = None
-        if chosen is None:
-            if tp.get("ch"):
-                missing.append(tp)
+    used_main = set()
+    used_archive = set()
+    used_ids = {attr(m.group(0).split(">", 1)[0] + ">", "id").removeprefix("tp-")
+                for m in article_matches(page, include_archived=True)}
+    new_articles = []
+
+    ordered_source = sorted(enumerate(position.get("transponders", [])),
+                            key=lambda item: (float(item[1]["f"]), str(item[1]["pol"]), item[0]))
+    for _, tp in ordered_source:
+        sig = tp_signature(tp)
+        match_index = next((i for i, article in enumerate(main)
+                            if i not in used_main and tp_sig_from_article(article) == sig), None)
+        if match_index is not None:
+            old = main[match_index]
+            updated = sync_article_channels(old, tp)
+            if updated != old:
+                page = page.replace(old, updated, 1)
+            used_main.add(match_index)
             continue
-        assigned.add(chosen)
-        for old in existing[chosen]:
-            mapped, old_count = channel_row_mapping(old, tp.get("ch") or [])
-            if mapped is not None and old_count == len(tp.get("ch") or []) and all(row is not None for row in mapped):
-                continue
-            replacement = tp_channel_list(tp.get("ch") or [], mapped)
-            newer, n = re.subn(r"<ul\b[^>]*\bclass\s*=\s*([\"'])[^\"]*\bchans\b[^\"]*\1[^>]*>[\s\S]*?</ul>", replacement, old, count=1, flags=re.I)
-            if n:
-                page = page.replace(old, newer, 1)
-    for tp in sorted(missing, key=lambda x: (float(x["f"]), x["pol"])):
-        new = render_tp(tp, prefix, generated)
-        sig = (round(float(tp["f"]), 2), str(tp["pol"]))
-        at = None
-        for m in article_matches(page):
-            old_sig = tp_sig_from_tag(m.group(0).split(">", 1)[0] + ">")
-            if old_sig and old_sig[0] > sig[0]:
-                at = m.start()
-                break
-        if at is None:
-            closing = re.search(r"</div>\s*</details>", page, re.I)
-            if not closing:
-                raise BuildError("missing .tpwrap/details closing marker")
-            at = closing.start()
-        page = page[:at] + new + page[at:]
-    return page, len(article_matches(page))
+
+        archived_index = next((i for i, article in enumerate(old_archive)
+                               if i not in used_archive and tp_sig_from_article(article) == sig), None)
+        if archived_index is not None:
+            used_archive.add(archived_index)
+
+        ident = unique_tp_id(tp, prefix, used_ids)
+        new_articles.append((sig, render_tp(tp, prefix, generated, ident=ident)))
+
+    stale_main = [article for i, article in enumerate(main) if i not in used_main]
+    for article in stale_main:
+        page = page.replace(article, "", 1)
+
+    for _, article in sorted(new_articles, key=lambda item: item[0]):
+        page = insert_main_article(page, article)
+
+    archived = [mark_archived_article(article) for article in stale_main]
+    archived.extend(mark_archived_article(article) for i, article in enumerate(old_archive) if i not in used_archive)
+    archived.sort(key=lambda article: tp_sig_from_article(article) or (float("inf"), ""))
+    section = make_archive_section(archived)
+    if section:
+        _, _, after_details = page_tpwrap_bounds(page)
+        prefix = page[:after_details].rstrip()
+        suffix = page[after_details:].lstrip("\r\n")
+        page = prefix + "\n" + section + "\n" + suffix
+
+    count = validate_transponder_cards(page, position.get("key", "unknown"), position)
+    return page, count
 
 def replace_sidebar_counts(page):
     _, _, _, grid = get_grid(page)
@@ -460,19 +607,39 @@ def build_one(template, position, generated):
 def build_all(data, template_dir):
     output, stats, issues = {}, {}, {}
     positions = {p.get("key"): p for p in data.get("positions", [])}
+    quarantine = data.get("quarantined_positions", {}).get("badr-26e", {})
     for key in PAGES:
         if key not in positions:
             issues[key] = "data.json missing position %s" % key
             continue
         try:
             source = (Path(template_dir) / (key + ".html")).read_text(encoding="utf-8")
-            output[key + ".html"], stats[key] = build_one(source, positions[key], data.get("generated", ""))
+            position = positions[key]
+            if key == "badr-26e" and quarantine.get("status") == "quarantined":
+                expected_channels = sum(len(tp.get("ch", [])) for tp in position.get("transponders", []))
+                tiles = validate_channel_counts(source, key, expected_channels)
+                held_tps = len(article_matches(source))
+                source_tps = len(position.get("transponders", []))
+                if source_tps - held_tps != 1:
+                    raise BuildError("Badr quarantine page-count exception changed: source=%d, held page=%d, expected exception=1" % (source_tps, held_tps))
+                _, _, _, grid = get_grid(source)
+                tags = [m.group(0) for m in card_open_tags(grid)]
+                output[key + ".html"] = source
+                stats[key] = {
+                    "channels": expected_channels,
+                    "tiles": tiles,
+                    "added_tiles": 0,
+                    "transponders": held_tps,
+                    "open": sum(attr(tag, "data-enc") == "open" for tag in tags),
+                    "hd": sum(attr(tag, "data-hd") == "hd" for tag in tags),
+                }
+                continue
+            output[key + ".html"], stats[key] = build_one(source, position, data.get("generated", ""))
         except (OSError, BuildError) as exc:
             # Keep a mismatch local to its satellite. A blocked page is never
             # emitted or written, while independently valid pages can proceed.
             issues[key] = str(exc)
     return output, stats, issues
-
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)

@@ -1,6 +1,6 @@
 # Satellite HTML generator
 
-`pagegen.py` is a manual, template-preserving generator for the five Arabic satellite pages. It uses the current committed satellite HTML as the layout source, so the site's styles and page structure stay intact. Matching channel cards and transponder-list markup are preserved; missing channel cards and missing non-empty transponder cards can be generated from `data.json`.
+`pagegen.py` is a manual, template-preserving generator for the five Arabic satellite pages. It uses the current committed satellite HTML as the layout source, so the site's styles and page structure stay intact. Matching channel cards and transponder-list markup are preserved; missing channel cards and missing source transponder cards, including empty ones, can be generated from `data.json`.
 
 It is a local generator only. It does not publish files, does not run from `refresh.py`, and is not wired into the separate daily publisher. Do not change that task split without the site owner's explicit approval. When `badr-quarantine.json` is active, the daily refresh writes the held prior Badr position into the effective `data.json`; pagegen then validates the same input as every other satellite, without a special bypass.
 
@@ -17,7 +17,7 @@ The first command is a dry run and writes no pages. To inspect output elsewhere,
 
 Before any upload, count the literal `class="chcard"` entries in each output and confirm they match `data.json`, the channel KPI, the page title, and `#vcount`. The generator enforces this invariant before it writes. On a mismatch it fails with the source, tile, KPI, `#vcount`, and title counts. It also fails closed when template tiles cannot be reconciled with the data or a new channel category has no matching sidebar category. Unmatched channel tiles cause a hard failure instead of deletion. Existing page-only frequency cards are preserved; channel rows inside a frequency card matched to source data are synchronized from that source.
 
-Empty source transponders do not create new frequency cards. Existing page-only frequency cards are preserved for separate review. When source channel rows already match a page's transponder list, their labels, badges, aliases, locks, and links are left unchanged; new rows are escaped and use the current page's classes.
+Every source transponder must have a main-list card, including empty source records, which are labeled “بدون قنوات”. The main-list transponder count describes source records only. Existing page-only frequency cards are moved into a visible “ترددات مش في آخر قراءة للمصدر” review section with their last-seen date; that section is not included in the source count. An active Badr quarantine keeps its held page unchanged and records the named one-transponder count exception. When source channel rows already match a page's transponder list, their labels, badges, aliases, locks, and links are left unchanged; new rows are escaped and use the current page's classes.
 
 ## Do not use `build.py`
 
