@@ -19,6 +19,16 @@ Before any upload, count the literal `class="chcard"` entries in each output and
 
 Every source transponder must have a main-list card, including empty source records, which are labeled “بدون قنوات”. The main-list transponder count describes source records only. Existing page-only frequency cards are moved into a visible “ترددات مش في آخر قراءة للمصدر” review section with their last-seen date; that section is not included in the source count. An active Badr quarantine keeps its held page unchanged and records the named one-transponder count exception. When source channel rows already match a page's transponder list, their labels, badges, aliases, locks, and links are left unchanged; new rows are escaped and use the current page's classes.
 
+## After publishing
+
+After the daily publisher's reviewed commit reaches the published branch, run this read-only check from the repository root:
+
+```sh
+python tools/verify_published_pagegen.py
+```
+
+It compares each satellite HTML file in `git HEAD` with `pagegen.py` output built from `data.json` and the same committed page templates. A mismatch or pagegen validation error exits nonzero and names the page; it does not write files. This check supplements the pre-write tests, which intentionally validate generated output so they pass when checked-in HTML still reflects the prior day's data.
+
 ## Do not use `build.py`
 
 **`build.py` is forbidden for satellite page generation. Do not run it or wire it into refresh or publishing.** It is an outdated renderer: on current data it regenerates the old incomplete design, with an approximately 10,500-line diff, and can overwrite the live site's current layout and footer. The committed satellite HTML is the current template; use `tools/pagegen.py` instead.
