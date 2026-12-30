@@ -4,8 +4,8 @@
   "position_label": "Badr 26E / Es'hail 2",
   "created_date": "2026-12-28",
   "created_at": "2026-12-28T09:52:00+02:00",
-  "policy": "Keep the previous Badr 26E position snapshot until a current-date SatBase scan confirms Jeem SID 40301 at the new KingOfSat value. Do not infer confirmation from a repeat KingOfSat read.",
-  "reason": "No 2026-12-28 SatBase scan was available. The latest scan is 2026-12-27 22:58 and reports Jeem SID 40301 at 11390 H, while the 2026-12-28 KingOfSat snapshot records 11378.9 H with transponder source date 2026-12-27. Hold the Badr position update; other satellite positions may use the 2026-12-28 snapshot.",
+  "policy": "For channel frequency conflicts, use the channel broadcaster's own official published frequency ahead of frequency directories. The 2026-12-28 Badr discrepancy was resolved on 2026-12-30. Keep the historical quarantine records and do not restore held rows to the applied-change feed.",
+  "reason": "The 2026-12-28 KingOfSat snapshot listed Jeem SID 40301 at 11378.9 H instead of the published 11390 H. On 2026-12-30, the current SatBase scan, beIN official frequency listing, and live KingOfSat entry all showed 11390 H. The evidence disagreement is resolved; the published page and feed remain unchanged, and all held records remain preserved.",
   "source_urls": {
     "kingofsat_position": "https://en.kingofsat.net/pos-26E",
     "kingofsat_frequency_table": "https://en.kingofsat.net/freqs.php?pos=26E",
@@ -15197,5 +15197,123 @@
       "source": "KingOfSat"
     }
   ],
-  "source_feed_events_held_count": 170
+  "source_feed_events_held_count": 170,
+  "status": "resolved",
+  "resolved_date": "2026-12-30",
+  "resolution": {
+    "frequency_mhz": 11390.0,
+    "polarization": "H",
+    "channel": "JEEM",
+    "sid": "40301",
+    "confirmed_by": [
+      {
+        "source": "SatBase independent receiver scan",
+        "date": "2026-12-30",
+        "time": "02:33",
+        "timezone": "not stated",
+        "receivers": 29,
+        "url": "https://satbase.hdsatelit.com/en/sateliti/26e/"
+      },
+      {
+        "source": "beIN official frequency listing",
+        "date_checked": "2026-12-30",
+        "url": "https://www.bein.com/en/frequencies/"
+      },
+      {
+        "source": "KingOfSat live 26E frequency table",
+        "date_checked": "2026-12-30",
+        "transponder_source_date": "2026-12-16",
+        "jeem_row_date": "2026-03-18",
+        "url": "https://en.kingofsat.net/freqs.php?pos=26E"
+      }
+    ],
+    "published_page_changed": false,
+    "applied_change_feed_changed": false,
+    "held_records_deleted": false,
+    "held_records_restored_to_feed": false
+  },
+  "evidence_timeline": [
+    {
+      "date": "2026-12-28",
+      "source": "KingOfSat position snapshot",
+      "jeem_sid": "40301",
+      "jeem_frequency_mhz": 11378.9,
+      "jeem_polarization": "H",
+      "separate_transponder_observation": "Other Badr service changes included 11418.9 V, distinct from Jeem.",
+      "transponder_source_date": "2026-12-27",
+      "conflict": "The Jeem value differed from the then-published 11390 H.",
+      "url": "https://en.kingofsat.net/pos-26E"
+    },
+    {
+      "date": "2026-12-28",
+      "source": "SatBase listing available that day",
+      "page_data_updated": "2026-12-28",
+      "last_scan_date": "2026-12-27",
+      "last_scan_time": "22:58",
+      "timezone": "not stated",
+      "jeem_sid": "40301",
+      "frequency_mhz": 11390.0,
+      "polarization": "H",
+      "receivers": 25,
+      "url": "https://satbase.hdsatelit.com/en/sateliti/26e/"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "SatBase independent receiver scan",
+      "last_scan_time": "02:33",
+      "timezone": "not stated",
+      "jeem_sid": "40301",
+      "frequency_mhz": 11390.0,
+      "polarization": "H",
+      "receivers": 29,
+      "also_observed": "11378.9 H was absent from the current 26E listing.",
+      "url": "https://satbase.hdsatelit.com/en/sateliti/26e/"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "beIN official frequency listing",
+      "jeem_group_frequency_mhz": 11390.0,
+      "polarization": "H",
+      "url": "https://www.bein.com/en/frequencies/"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "KingOfSat live 26E frequency table",
+      "jeem_sid": "40301",
+      "frequency_mhz": 11390.0,
+      "polarization": "H",
+      "transponder_source_date": "2026-12-16",
+      "jeem_row_date": "2026-03-18",
+      "url": "https://en.kingofsat.net/freqs.php?pos=26E"
+    }
+  ],
+  "source_precedence": {
+    "rule": "When the channel itself publishes a frequency, its official broadcaster listing takes precedence over any frequency directory.",
+    "official_channel_source": "beIN",
+    "official_url": "https://www.bein.com/en/frequencies/"
+  },
+  "latest_satbase_scan": {
+    "data_updated": "2026-12-30",
+    "last_scan_date": "2026-12-30",
+    "last_scan_time": "02:33",
+    "scan_timezone": "not stated",
+    "receivers_at_11390_h": 29,
+    "frequency_mhz": 11390.0,
+    "polarization": "H",
+    "channel": "JEEM",
+    "sid": "40301",
+    "absent_frequency_mhz": 11378.9,
+    "scan_age": "same-day scan",
+    "source_url": "https://satbase.hdsatelit.com/en/sateliti/26e/"
+  },
+  "latest_kingofsat_jeem": {
+    "channel": "Jeem",
+    "sid": "40301",
+    "frequency_mhz": 11390.0,
+    "polarization": "H",
+    "transponder_source_date": "2026-12-16",
+    "channel_update_date": "2026-03-18",
+    "snapshot_checked": "2026-12-30",
+    "source_url": "https://en.kingofsat.net/freqs.php?pos=26E"
+  }
 }
