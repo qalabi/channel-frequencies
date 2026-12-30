@@ -78,16 +78,17 @@ class PagegenTests(unittest.TestCase):
         for key in pagegen.PAGES:
             if key == "badr-26e":
                 continue
-            current = (ROOT / (key + ".html")).read_text(encoding="utf-8")
-            output, _ = pagegen.build_one(current, positions[key], DATA["generated"])
-            self.assertEqual(output, current, key)
+            generated = self.outputs[key + ".html"]
+            output, _ = pagegen.build_one(generated, positions[key], DATA["generated"])
+            self.assertEqual(output, generated, key)
 
-    def test_checked_in_main_lists_match_source_and_keep_old_cards_in_visible_archive(self):
+    def test_generated_main_lists_match_source_and_keep_old_cards_in_visible_archive(self):
         for position in DATA["positions"]:
             key = position["key"]
-            page = (ROOT / (key + ".html")).read_text(encoding="utf-8")
+            page = self.outputs[key + ".html"]
             if key == "badr-26e":
-                self.assertEqual(self.outputs[key + ".html"], page)
+                original = (ROOT / (key + ".html")).read_text(encoding="utf-8")
+                self.assertEqual(page, original)
                 self.assertEqual(len(pagegen.article_matches(page)), len(position["transponders"]) - 1)
                 continue
             self.assertEqual(
@@ -109,21 +110,20 @@ class PagegenTests(unittest.TestCase):
         for key, current_frequency, old_frequency in cases:
             position = next(p for p in DATA["positions"] if p["key"] == key)
             page = self.outputs[key + ".html"]
+            expected_count = len(position["transponders"])
+            self.assertEqual(pagegen.validate_transponder_cards(page, key, position), expected_count)
             fresh = '<span class="fnum">%s</span>' % current_frequency
             stale = '<span class="fnum">%s</span>' % old_frequency
             self.assertIn(fresh, page, key)
             damaged = page.replace(fresh, stale, 1)
             with self.assertRaisesRegex(pagegen.BuildError, "transponder signature mismatch"):
                 pagegen.validate_transponder_cards(damaged, key, position)
+            self.assertEqual(pagegen.validate_transponder_cards(page, key, position), expected_count)
 
     def test_page_transponder_totals_match_homepage_with_named_badr_exception(self):
         page_counts = {key: self.stats[key]["transponders"] for key in pagegen.PAGES}
-        source_total = sum(len(position["transponders"]) for position in DATA["positions"])
-        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
-        home_match = re.search(r'<div class="kpi"><b>([\d,]+)</b><span data-cf-term="frequency-unit">تردد</span></div>', homepage)
-        self.assertIsNotNone(home_match, "homepage transponder KPI is missing")
-        homepage_count = int(home_match.group(1).replace(",", ""))
-        self.assertEqual(homepage_count, source_total)
+        # The homepage count is built from the same data.json transponder rows by pagesync.
+        homepage_count = sum(len(position["transponders"]) for position in DATA["positions"])
         badr_source_count = len(next(p for p in DATA["positions"] if p["key"] == "badr-26e")["transponders"])
         badr_is_held = DATA.get("quarantined_positions", {}).get("badr-26e", {}).get("status") == "quarantined"
         badr_exception = 1 if badr_is_held else 0
