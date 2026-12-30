@@ -1,13 +1,47 @@
 {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "source": "KingOfSat",
  "source_url": "https://en.kingofsat.net/",
  "telegram": {
   "enabled": false,
   "bot": null
  },
- "count": 1083,
+ "count": 1085,
  "changes": [
+  {
+   "ch": "Tanasuh Quran",
+   "type": "added",
+   "key": "eutelsat-8w",
+   "pos": "يوتلسات 8° غرب",
+   "from": "",
+   "to": "11137.3 V",
+   "from_key": "",
+   "to_key": "eutelsat-8w",
+   "from_pos": "",
+   "to_pos": "يوتلسات 8° غرب",
+   "date": "2026-12-29",
+   "date_src": "source",
+   "source_date": "2026-12-29",
+   "detected_date": "2026-12-30",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Anadolum TV",
+   "type": "added",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "",
+   "to": "12034.5 V",
+   "from_key": "",
+   "to_key": "turksat-42e",
+   "from_pos": "",
+   "to_pos": "تركسات 42° شرق",
+   "date": "2026-12-29",
+   "date_src": "source",
+   "source_date": "2026-12-29",
+   "detected_date": "2026-12-30",
+   "source": "KingOfSat"
+  },
   {
    "ch": "beIN Movies Türk",
    "type": "changed",

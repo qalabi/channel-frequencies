@@ -12160,6 +12160,149 @@
       "detected_date": "2026-12-29",
       "date": "2026-12-28",
       "date_src": "source"
+    },
+    {
+      "ch": "Télé Liban",
+      "type": "changed",
+      "from": "11976.8 V",
+      "to": "11976.9 V",
+      "source": "KingOfSat",
+      "source_date": "2026-12-29",
+      "detected_date": "2026-12-30",
+      "date": "2026-12-29",
+      "date_src": "source"
+    },
+    {
+      "ch": "Red TV HD",
+      "type": "changed",
+      "from": "11976.8 V",
+      "to": "11976.9 V",
+      "source": "KingOfSat",
+      "source_date": "2026-12-29",
+      "detected_date": "2026-12-30",
+      "date": "2026-12-29",
+      "date_src": "source"
+    },
+    {
+      "ch": "Pixetra TV",
+      "type": "added",
+      "from": "",
+      "to": "12092.8 V",
+      "source": "KingOfSat",
+      "source_date": "2026-12-29",
+      "detected_date": "2026-12-30",
+      "date": "2026-12-29",
+      "date_src": "source"
+    },
+    {
+      "ch": "One HD Channel",
+      "type": "changed",
+      "from": "11976.8 V",
+      "to": "11976.9 V",
+      "source": "KingOfSat",
+      "source_date": "2026-12-29",
+      "detected_date": "2026-12-30",
+      "date": "2026-12-29",
+      "date_src": "source"
+    },
+    {
+      "ch": "OTV Lebanon",
+      "type": "changed",
+      "from": "11976.8 V",
+      "to": "11976.9 V",
+      "source": "KingOfSat",
+      "source_date": "2026-12-29",
+      "detected_date": "2026-12-30",
+      "date": "2026-12-29",
+      "date_src": "source"
+    },
+    {
+      "ch": "NBN",
+      "type": "changed",
+      "from": "11976.8 V",
+      "to": "11976.9 V",
+      "source": "KingOfSat",
+      "source_date": "2026-12-29",
+      "detected_date": "2026-12-30",
+      "date": "2026-12-29",
+      "date_src": "source"
+    },
+    {
+      "ch": "MTV Lebanon HD",
+      "type": "changed",
+      "from": "11976.8 V",
+      "to": "11976.9 V",
+      "source": "KingOfSat",
+      "source_date": "2026-12-29",
+      "detected_date": "2026-12-30",
+      "date": "2026-12-29",
+      "date_src": "source"
+    },
+    {
+      "ch": "LBCI International HD",
+      "type": "changed",
+      "from": "11976.8 V",
+      "to": "11976.9 V",
+      "source": "KingOfSat",
+      "source_date": "2026-12-29",
+      "detected_date": "2026-12-30",
+      "date": "2026-12-29",
+      "date_src": "source"
+    },
+    {
+      "ch": "DamasRadio FM",
+      "type": "changed",
+      "from": "11538.9 V",
+      "to": "11546.6 V",
+      "source": "KingOfSat",
+      "source_date": "2026-12-29",
+      "detected_date": "2026-12-30",
+      "date": "2026-12-29",
+      "date_src": "source"
+    },
+    {
+      "ch": "Arabica TV",
+      "type": "changed",
+      "from": "11976.8 V",
+      "to": "11976.9 V",
+      "source": "KingOfSat",
+      "source_date": "2026-12-29",
+      "detected_date": "2026-12-30",
+      "date": "2026-12-29",
+      "date_src": "source"
+    },
+    {
+      "ch": "Alsouriya TV",
+      "type": "changed",
+      "from": "11538.9 V",
+      "to": "11546.6 V",
+      "source": "KingOfSat",
+      "source_date": "2026-12-29",
+      "detected_date": "2026-12-30",
+      "date": "2026-12-29",
+      "date_src": "source"
+    },
+    {
+      "ch": "Al Jadeed HD",
+      "type": "changed",
+      "from": "11976.8 V",
+      "to": "11976.9 V",
+      "source": "KingOfSat",
+      "source_date": "2026-12-29",
+      "detected_date": "2026-12-30",
+      "date": "2026-12-29",
+      "date_src": "source"
+    },
+    {
+      "ch": "Aghani TV",
+      "type": "changed",
+      "from": "11976.8 V",
+      "to": "11976.9 V",
+      "source": "KingOfSat",
+      "source_date": "2026-12-29",
+      "detected_date": "2026-12-30",
+      "date": "2026-12-29",
+      "date_src": "source"
     }
   ],
   "source_feed_events_held": [
