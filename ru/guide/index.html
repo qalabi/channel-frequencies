@@ -251,9 +251,9 @@ small,.note,.muted{font-size:13px}
   <section class="block">
     <h2>الخطوات</h2>
     <ol class="steps">
-      <li>اختار القمر من قائمة الأقمار في الرسيفر. لو القمر مش موجود في القائمة، ضيفه الأول بزاوية المدار (مثال: نايل سات 7° غرب).</li>
+      <li>اختر القمر من قائمة الأقمار في جهاز الاستقبال. فإن لم يكن القمر في القائمة، أضفه أولًا بزاوية المدار (مثال: نايل سات 7° غرب).</li>
       <li>ادخل على <b>إضافة تردد / Add TP</b>.</li>
-      <li>اكتب التردد ومعدل الترميز زي ما هما في الكارت على الموقع، واختار الاستقطاب H أو V.</li>
+      <li>اكتب التردد ومعدل الترميز كما هما في البطاقة على الموقع، واختر الاستقطاب H أو V.</li>
       <li>نوع البث بيختلف من تردد لتردد، وبيتحدد من التردد نفسه: لو مكتوب <b>DVB-S2 8PSK</b> اختار DVB-S2 و8PSK، ولو مكتوب <b>DVB-S QPSK</b> اختار DVB-S وQPSK. الاختيار الغلط بيخلي البحث مايلاقيش قنوات.</li>
       <li>اضغط بحث، وبعد ما يخلص هتلاقي قنوات التردد في قائمة القنوات.</li>
     </ol>
@@ -282,19 +282,19 @@ small,.note,.muted{font-size:13px}
 <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#0e7c6b"/></marker></defs>
 </svg><figcaption>نفس المسار في أغلب الرسيفرات: التركيب ← اختيار القمر ← إضافة تردد ← بحث. الأسماء ممكن تختلف شوية من جهاز لجهاز.</figcaption></figure>
   <section class="block">
-    <h2>لو مفيش إشارة خالص</h2>
+    <h2>إذا لم توجد إشارة إطلاقًا</h2>
     <ul>
       <li>التأكد إن القمر المختار في الرسيفر هو نفسه القمر اللي الطبق عليه.</li>
-      <li>لو كل الترددات واقفة على قمر واحد، المشكلة في الطبق أو السلك أو الـ LNB مش في التردد.</li>
+      <li>إذا توقفت كل الترددات على قمر واحد، فالمشكلة في الطبق أو السلك أو الـ LNB، لا في التردد.</li>
       <li>لو تردد واحد بس واقف، جرّب تردد تاني من نفس القمر، وبعدها ابلّغ عن التردد من صفحته.</li>
     </ul>
   </section>
-  <section class="block"><h2>أسئلة شائعة</h2><div class="faq"><details><summary>ليه القناة بتقول «لا توجد إشارة» والتردد مكتوب صح؟</summary><p>غالبًا التردد اتغيّر أو القناة نقلت لتردد تاني، أو طبقك محتاج ضبط أدق. جرّب تردد تاني من نفس القمر، ولو كل الترددات واقفة يبقى فيه مشكلة في الطبق أو السلك أو الـ LNB.</p></details><details><summary>إيه الفرق بين DVB-S و DVB-S2؟</summary><p>الاتنين معايير بث رقمي، بس DVB-S2 أحدث وبيشيل قنوات HD وأعلى جودة. لو التردد مكتوب عليه DVB-S2 اختار 8PSK، ولو DVB-S اختار QPSK.</p></details><details><summary>إيه معنى H و V؟</summary><p>H يعني استقطاب أفقي و V رأسي. لو الاستقطاب غلط القنوات مش هتظهر، حتى لو التردد ومعدل الترميز صح.</p></details><details><summary>إيه هو معدل الترميز (Symbol Rate)؟</summary><p>رقم بيوصف سرعة نقل البيانات على التردد، وأغلب ترددات الأقمار العربية 27500. لازم يتكتب زي ما هو بالظبط.</p></details><details><summary>القناة عليها علامة قفل يعني إيه؟</summary><p>يعني القناة مشفّرة وبتفتح باشتراك من الباقة (زي beIN أو OSN). التردد نفسه صحيح، بس البث محتاج كارت أو اشتراك.</p></details><details><summary>الترددات بتتغيّر كل قد إيه؟</summary><p>مفيش موعد ثابت. القنوات بتغيّر تردداتها مع تجديد العقود أو نقل البث. الصفحة دي بتتحدّث من قاعدة بيانات KingOfSat، وتاريخ آخر تحديث مكتوب فوق.</p></details></div></section>
+  <section class="block"><h2>أسئلة شائعة</h2><div class="faq"><details><summary>لماذا تقول القناة «لا توجد إشارة» والتردد مكتوب بشكل صحيح؟</summary><p>غالبًا التردد اتغيّر أو القناة نقلت لتردد تاني، أو طبقك محتاج ضبط أدق. جرّب تردد تاني من نفس القمر، ولو كل الترددات واقفة يبقى فيه مشكلة في الطبق أو السلك أو الـ LNB.</p></details><details><summary>ما الفرق بين DVB-S وDVB-S2؟</summary><p>الاتنين معايير بث رقمي، بس DVB-S2 أحدث وبيشيل قنوات HD وأعلى جودة. لو التردد مكتوب عليه DVB-S2 اختار 8PSK، ولو DVB-S اختار QPSK.</p></details><details><summary>ما معنى H وV؟</summary><p>H يعني استقطابًا أفقيًا وV رأسيًا. وإذا كان الاستقطاب خاطئًا فلن تظهر القنوات، حتى لو كان التردد ومعدل الترميز صحيحين.</p></details><details><summary>ما معدل الترميز (Symbol Rate)؟</summary><p>رقم يوصف سرعة نقل البيانات على التردد، وأغلب ترددات الأقمار 27500. ويجب كتابته كما هو بالضبط.</p></details><details><summary>ما معنى علامة القفل على القناة؟</summary><p>تعني أن القناة مشفّرة وتُفتح باشتراك من الباقة (مثل beIN أو OSN). التردد نفسه صحيح، لكن البث يحتاج بطاقة أو اشتراكًا.</p></details><details><summary>كم مرة تتغيّر الترددات؟</summary><p>لا موعد ثابت. تغيّر القنوات تردداتها مع تجديد العقود أو نقل البث. وتُحدَّث هذه الصفحة من قاعدة بيانات KingOfSat، وتاريخ آخر تحديث مكتوب أعلاه.</p></details></div></section>
 <section class="block" id="brands">
   <h2>دليل حسب نوع الرسيفر</h2>
-  <p>أسماء القوائم بتختلف من جهاز لجهاز، فالأدق إنك ترجع لصفحة الشركة المصنّعة لجهازك. دي صفحات رسمية للشركات اللي عندها دليل أو تحميل متاح.</p>
+  <p>تختلف أسماء القوائم من جهاز إلى آخر، والأدق أن ترجع إلى صفحة الشركة المصنّعة لجهازك. وهذه صفحات رسمية للشركات التي لديها دليل أو تحميل متاح.</p>
   <div class="brandgrid"><a class="brandcard" href="https://dreambox.de/de/downloads/" target="_blank" rel="nofollow noopener"><b>Dreambox</b><span>مركز التحميل والأدلة</span></a><a class="brandcard" href="https://uk.humaxdigital.com/support/" target="_blank" rel="nofollow noopener"><b>Humax</b><span>الدعم والأدلة</span></a><a class="brandcard" href="https://starsat.com/faqs/" target="_blank" rel="nofollow noopener"><b>StarSat</b><span>الأسئلة الشائعة والأدلة</span></a><a class="brandcard" href="https://www.tigerreceiver.com/software/" target="_blank" rel="nofollow noopener"><b>Tiger</b><span>السوفتوير والأدلة</span></a><a class="brandcard" href="https://www.octagon-germany.eu/en/support" target="_blank" rel="nofollow noopener"><b>Octagon</b><span>الدعم والتحميل</span></a><a class="brandcard" href="https://www.vuplus.de/en/bedienungsanleitungen" target="_blank" rel="nofollow noopener"><b>Vu+</b><span>الأدلة الرسمية</span></a><a class="brandcard" href="https://www.strong-eu.com/downloads/receivers" target="_blank" rel="nofollow noopener"><b>Strong</b><span>تحميلات الرسيفرات</span></a><a class="brandcard" href="https://mediastar.co/software" target="_blank" rel="nofollow noopener"><b>Mediastar</b><span>السوفتوير</span></a></div>
-  <p class="note">اللينكات دي بتفتح صفحات الشركة المصنّعة بره الموقع. مفيش صفحات لأجهزة تانية لأن مفيش دليل رسمي متاح منها، ولو رسيفرك مش في القائمة استخدم الخطوات العامة اللي فوق.</p>
+  <p class="note">تفتح هذه الروابط صفحات الشركة المصنّعة خارج الموقع. ولا توجد صفحات لأجهزة أخرى لأنه لا يتوفر لها دليل رسمي، وإن لم يكن جهازك في القائمة فاستخدم الخطوات العامة أعلاه.</p>
 </section>
 </main><footer class="foot"><div class="wrap">
     <p class="foot-note">البيانات من كتالوج <a href="https://en.kingofsat.tv/" target="_blank" rel="nofollow noopener">KingOfSat</a> (en.kingofsat.tv)، مأخوذة بتاريخ 3 ديسمبر 2026. الترددات بتتغيّر لما القنوات تعدّل بثّها، والتاريخ المكتوب على كل تردد هو تاريخ آخر تعديل مسجّل عند المصدر لا تاريخ تجربة شخصية.</p>
