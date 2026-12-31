@@ -1,13 +1,30 @@
 {
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "source": "KingOfSat",
  "source_url": "https://en.kingofsat.net/",
  "telegram": {
   "enabled": false,
   "bot": null
  },
- "count": 1085,
+ "count": 1086,
  "changes": [
+  {
+   "ch": "AL24 News International",
+   "type": "added",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "",
+   "to": "11033.6 V",
+   "from_key": "",
+   "to_key": "hotbird-13e",
+   "from_pos": "",
+   "to_pos": "هوت بيرد 13° شرق",
+   "date": "2026-12-30",
+   "date_src": "source",
+   "source_date": "2026-12-30",
+   "detected_date": "2026-12-31",
+   "source": "KingOfSat"
+  },
   {
    "ch": "Tanasuh Quran",
    "type": "added",
