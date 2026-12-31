@@ -200,7 +200,7 @@ def render_tp(t, key, code, gen, links, anchor_suffix=""):
         '  <div class="tp-meta">\n'
         '    <span>آخر تحديث: %s</span>\n'
         '    <span class="badge %s">%s</span>\n'
-        '    <button class="report" data-tp="%s-%s-%s">بلّغ إن التردد مش شغال</button>\n'
+        '    <button class="report" data-tp="%s-%s-%s">أبلغ أن التردد لا يعمل</button>\n'
         '  </div>\n'
         '  <ul class="tp-specs">\n'
         '    <li><b>الاستقطاب</b> %s</li>\n'

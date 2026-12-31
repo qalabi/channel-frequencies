@@ -273,7 +273,7 @@ small,.note,.muted{font-size:13px}
     <h2>قنواتك</h2>
     <div id="summary" hidden></div>
     <ul class="wlist" id="wlist"></ul>
-    <button class="watch" id="check" type="button">افحص التغييرات دلوقتي</button>
+    <button class="watch" id="check" type="button">افحص التغييرات الآن</button>
     <div id="channel-sync-slot"></div>
     <div id="out"></div>
   </section>
@@ -286,7 +286,7 @@ small,.note,.muted{font-size:13px}
   </section>
 
   <section class="block">
-    <h2>إزاي تضيف قناة؟</h2>
+    <h2>كيف تضيف قناة؟</h2>
     <p>افتح صفحة القناة واضغط «أضف لقنواتي». القناة تُحفظ في قائمتك لتراجع ترددها هنا، ولا تُرسل منها إشعارات تلقائية.</p>
   </section>
 </main>
@@ -497,7 +497,7 @@ document.addEventListener('DOMContentLoaded',initReports);
     var fresh = 0, changed = 0, gone = 0;
 
     if (!names.length) {
-      list.innerHTML = '<li><div class="cur">مفيش قنوات محفوظة. أضف قناة من صفحتها لتظهر هنا.</div></li>';
+      list.innerHTML = '<li><div class="cur">لا قنوات محفوظة. أضف قناة من صفحتها لتظهر هنا.</div></li>';
       summary.hidden = true;
     } else {
       var html = names.map(function(n){

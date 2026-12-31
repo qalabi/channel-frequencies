@@ -236,7 +236,7 @@ def render_tp(tp, prefix, generated, ident=None):
             '<div class="tp-head"><div class="tp-freq"><span class="fnum">%s</span> <span class="pol">%s</span></div>'
             '<button class="copy" data-copy="%s · %s · %s" aria-label="انسخ التردد">نسخ</button></div>'
             '<div class="tp-meta"><span>آخر تحديث: %s</span><span class="badge %s">%s</span>%s'
-            '<button class="report" data-tp="%s">بلّغ إن التردد مش شغال</button></div>'
+            '<button class="report" data-tp="%s">أبلغ أن التردد لا يعمل</button></div>'
             '<ul class="tp-specs"><li><b>الاستقطاب</b> %s</li><li><b>معدل الترميز</b> %s</li>'
             '<li><b>FEC</b> %s</li><li><b>النظام</b> %s</li><li><b>القمر</b> %s</li></ul>%s</article>') % (
                 1 if encrypted else 0, 1 if hd else 0, esc(names), esc(ident), esc(f), esc(pol), esc(f), esc(pol), esc(sr),
@@ -381,7 +381,7 @@ def make_archive_section(articles):
     if not articles:
         return ""
     return ('<section class="block tp-archive" aria-labelledby="tp-archive-title">'
-            '<h2 id="tp-archive-title">ترددات مش في آخر قراءة للمصدر</h2>'
+            '<h2 id="tp-archive-title">ترددات غير موجودة في آخر قراءة للمصدر</h2>'
             '<p class="note">هذه الترددات محفوظة للمراجعة فقط؛ وجودها هنا لا يؤكد أنها ما زالت في المصدر أو تعمل.</p>'
             '<div class="tps tp-archive-grid">' + "".join(articles) + '</div></section>')
 
@@ -514,7 +514,7 @@ def update_snapshot_note_date(page, generated):
     if date == "غير مسجّل":
         return page
     return re.sub(
-        r'(<p\b[^>]*class="[^"]*\bnote\b[^"]*"[^>]*>الصفحة دي لقطة من )[^،]+(،)',
+        r'(<p\b[^>]*class="[^"]*\bnote\b[^"]*"[^>]*>هذه الصفحة لقطة من )[^،]+(،)',
         lambda m: m.group(1) + esc(date) + m.group(2),
         page, count=1, flags=re.I)
 

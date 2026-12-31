@@ -96,7 +96,7 @@ class PagegenTests(unittest.TestCase):
                 len(position["transponders"]), key)
         for key in ("nilesat-7w", "hotbird-13e", "turksat-42e"):
             page = self.outputs[key + ".html"]
-            self.assertIn("ترددات مش في آخر قراءة للمصدر", page, key)
+            self.assertIn("ترددات غير موجودة في آخر قراءة للمصدر", page, key)
             self.assertIn("هذه الترددات محفوظة للمراجعة فقط", page, key)
             self.assertNotRegex(page, r'<section class="block tp-archive"[^>]*(?:hidden|display\s*:\s*none)')
             archived = pagegen.archive_article_matches(page)
@@ -198,7 +198,7 @@ class PagegenTests(unittest.TestCase):
             pagegen.build_one(template, position, DATA["generated"])
 
     def test_snapshot_note_uses_generated_data_date(self):
-        expected = "الصفحة دي لقطة من " + pagegen.ar_date(DATA["generated"])
+        expected = "هذه الصفحة لقطة من " + pagegen.ar_date(DATA["generated"])
         for key in pagegen.PAGES:
             if key == "badr-26e":
                 self.assertEqual(self.outputs[key + ".html"], (ROOT / (key + ".html")).read_text(encoding="utf-8"))
