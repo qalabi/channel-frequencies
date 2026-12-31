@@ -465,18 +465,18 @@ document.addEventListener('DOMContentLoaded',initReports);
     var bits = [];
 
     if (cur) {
-      bits.push('<div class="cur">التردد دلوقتي: <b>' + fq(cur.label) + '</b>' +
+      bits.push('<div class="cur">التردد الآن: <b>' + fq(cur.label) + '</b>' +
         (cur.p ? ' · ' + esc(cur.p) : '') + '</div>');
     } else {
-      bits.push('<div class="cur">مش لاقي القناة في بيانات المصدر الحالية.</div>');
+      bits.push('<div class="cur">لم أجد القناة في بيانات المصدر الحالية.</div>');
     }
     if (change) {
       bits.push('<div class="chg">اتغيّر من <b>' + fq(change.from) + '</b> لـ <b>' + fq(change.to) + '</b>' +
         ' · تاريخ المصدر ' + esc(arDate(change.date)) + '</div>');
     } else if (stored && cur && stored !== cur.label) {
-      bits.push('<div class="chg">اللي حفظته: <b>' + fq(stored) + '</b> — بقى <b>' + fq(cur.label) + '</b></div>');
+      bits.push('<div class="chg">ما حفظته: <b>' + fq(stored) + '</b> — بقى <b>' + fq(cur.label) + '</b></div>');
     } else if (stored) {
-      bits.push('<div class="cur">زي ما حفظته، مفيش تغيير.</div>');
+      bits.push('<div class="cur">كما حفظته، لا تغيير.</div>');
     }
     if (p.many && !change) {
       bits.push('<div class="cur">الاسم موجود على أكتر من قمر — اللي فوق أول واحد في البيانات.</div>');
@@ -516,11 +516,11 @@ document.addEventListener('DOMContentLoaded',initReports);
           : '<b>' + count(changed, 'قناة واحدة اتغيّر ترددها', 'قناتين اتغيّر ترددهما', 'قنوات اتغيّر ترددها', 'قناة اتغيّر ترددها') + '</b>';
       } else {
         summary.className = 'alertbox';
-        summary.innerHTML = 'مفيش تغيير في ترددات قنواتك.';
+        summary.innerHTML = 'لا تغيير في ترددات قنواتك.';
       }
       if (gone) {
         summary.innerHTML += '<br><span class="muted">' +
-          count(gone, 'قناة واحدة مش لاقيها', 'قناتين مش لاقيهم', 'قنوات مش لاقيهم', 'قناة مش لاقيها') +
+          count(gone, 'قناة واحدة غير موجودة', 'قناتان غير موجودتين', 'قنوات غير موجودة', 'قناة غير موجودة') +
           ' في بيانات المصدر الحالية.</span>';
       }
     }
@@ -541,7 +541,7 @@ document.addEventListener('DOMContentLoaded',initReports);
     items = items.filter(function(c){ return c && c.ch; });
     items.sort(function(a,b){ return String(b.date || '').localeCompare(String(a.date || '')); });
     if (!items.length) {
-      latestChanges.innerHTML = '<p class="muted">مفيش تغييرات مسجلة حتى الآن.</p>';
+      latestChanges.innerHTML = '<p class="muted">لا تغييرات مسجلة حتى الآن.</p>';
       return;
     }
     var limit = 20, rows = items.slice(0, limit), html = '<ol class="latest-change-list">';
@@ -581,10 +581,10 @@ document.addEventListener('DOMContentLoaded',initReports);
     if (!stamp) return;
     if (feed && feed.generated) {
       stamp.textContent = 'آخر تحديث للبيانات: ' + arDate(feed.generated) +
-        (liveOk ? '' : ' · (مش قادر أجيب الترددات الحالية دلوقتي، دي نسخة محفوظة في الصفحة)');
+        (liveOk ? '' : ' · (تعذّر إحضار الترددات الحالية الآن، وهذه نسخة محفوظة في الصفحة)');
     } else {
-      stamp.textContent = liveOk ? 'الترددات محمّلة، خلاصة التغييرات مش متاحة دلوقتي.'
-                                 : 'مش قادر أجيب بيانات المصدر دلوقتي.';
+      stamp.textContent = liveOk ? 'الترددات محمّلة، وخلاصة التغييرات غير متاحة الآن.'
+                                 : 'تعذّر إحضار بيانات المصدر الآن.';
     }
     var footerDate = document.getElementById('footer-data-date');
     if (footerDate) footerDate.textContent = feed && feed.generated ? arDate(feed.generated) : 'غير متاح';
@@ -604,7 +604,7 @@ document.addEventListener('DOMContentLoaded',initReports);
     render();
     if (!out) return;
     var w = store(LS) || {}, names = Object.keys(w), byCh = indexFeed(feed || { changes: [] });
-    if (!names.length) { out.innerHTML = '<div class="alertbox">مفيش قنوات متابَعة.</div>'; return; }
+    if (!names.length) { out.innerHTML = '<div class="alertbox">لا قنوات متابَعة.</div>'; return; }
     var moved = [], gone = [];
     names.forEach(function(n){
       var stored = (w[n] && w[n].f) ? String(w[n].f) : '';
@@ -618,9 +618,9 @@ document.addEventListener('DOMContentLoaded',initReports);
         ? '<div class="alertbox bad"><b>اتغيّر تردد:</b><ul><li>' + moved.join('</li><li>') + '</li></ul></div>'
         : '') +
       (gone.length
-        ? '<div class="alertbox bad">مش لاقي في بيانات المصدر: ' + gone.map(esc).join('، ') + '</div>'
+        ? '<div class="alertbox bad">غير موجود في بيانات المصدر: ' + gone.map(esc).join('، ') + '</div>'
         : '') +
-      (!moved.length && !gone.length ? '<div class="alertbox">مفيش تغيير في ترددات قنواتك.</div>' : '');
+      (!moved.length && !gone.length ? '<div class="alertbox">لا تغيير في ترددات قنواتك.</div>' : '');
   });
 
   seenAtLoad = store(SEEN) || '';
