@@ -362,7 +362,7 @@ document.addEventListener('DOMContentLoaded',initReports);
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
     });
   }
-  /* ترددات وأرقام لاتينية وسط كلام عربي: عزل الاتجاه عشان الجملة متتقلبش */
+  /* ترددات وأرقام لاتينية وسط كلام عربي: عزل الاتجاه كي لا تنقلب الجملة */
   function fq(s){ return '<bdi>' + esc(s) + '</bdi>'; }
   function store(k, v){
     try {
@@ -473,7 +473,7 @@ document.addEventListener('DOMContentLoaded',initReports);
       bits.push('<div class="chg">اتغيّر من <b>' + fq(change.from) + '</b> لـ <b>' + fq(change.to) + '</b>' +
         ' · تاريخ المصدر ' + esc(arDate(change.date)) + '</div>');
     } else if (stored && cur && stored !== cur.label) {
-      bits.push('<div class="chg">ما حفظته: <b>' + fq(stored) + '</b> — بقى <b>' + fq(cur.label) + '</b></div>');
+      bits.push('<div class="chg">ما حفظته: <b>' + fq(stored) + '</b> — أصبح <b>' + fq(cur.label) + '</b></div>');
     } else if (stored) {
       bits.push('<div class="cur">كما حفظته، لا تغيير.</div>');
     }
