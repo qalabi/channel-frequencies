@@ -5,6 +5,10 @@ window.CF_LANGS = ["ar", "en", "fr", "es", "de", "pt", "ru", "zh", "hi", "id", "
 window.CF_CAT = {
   ar: {},
   en: {
+    "صفحات قريبة": "Nearby pages",
+    "حاسبة توجيه الطبق": "Dish alignment calculator",
+    "نطاق": "Nitaq",
+
     "الرئيسية": "Home",
     "آخر التغييرات": "Changes",
     "الدليل": "Guide",

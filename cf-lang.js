@@ -97,6 +97,27 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = window.CF_RTL(lang) ? 'rtl' : 'ltr';
   }
+  /* عنوان التبويب والبحث: «تردد <قناة> — <قمر>». في غير العربي بيتحوّل لصيغة
+     البحث نفسها بالحروف اللاتينية — العنوان هو اللي بيجيب الزائر، فما يتغيّرش شكله. */
+  var titleOriginal = null;
+  function applyTitle(){
+    if (document.title && titleOriginal === null) titleOriginal = document.title;
+    if (!titleOriginal) return;
+    if (lang === 'ar') { if (document.title !== titleOriginal) document.title = titleOriginal; return; }
+    var m = titleOriginal.match(/^تردد\s+(.+?)\s+—\s+(.+)$/);
+    var out = titleOriginal;
+    if (m){
+      var sat = window.CF_SATLATIN ? window.CF_SATLATIN(m[2]) : m[2];
+      out = (lang === 'en') ? (m[1] + ' frequency — ' + sat) : (m[1] + ' — ' + sat);
+    } else if (window.CF_T){
+      var tr = window.CF_T(titleOriginal, lang);
+      if (tr && tr !== titleOriginal) out = tr;
+    }
+    if (document.title !== out) document.title = out;
+    var og = document.querySelector('meta[property="og:title"]');
+    if (og) og.setAttribute('content', out);
+  }
+
   function isBrand(el){
     try { return !!(el && el.closest && el.closest('a.brand, .brand')); } catch(e) { return false; }
   }
@@ -211,6 +232,7 @@
   }
   function apply(){
     setDir();
+    applyTitle();
     applyBrand();
     rewriteInternalLinks();
     applyChannelAliases();
