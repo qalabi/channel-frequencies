@@ -1,7 +1,7 @@
 /* نطاق / Nitaq — language layer reads the locale path or legacy ?lang query,
    translates interface text from the catalog, and adds the language switcher. */
 (function(){
-  var NAMES = {ar:'العربية',en:'English',fr:'Français',es:'Español',de:'Deutsch',pt:'Português',ru:'Русский',zh:'中文',hi:'हिन्दी',id:'Bahasa Indonesia',tr:'Türkçe',ur:'اردو'};
+  var NAMES = {ar:'العربية',en:'English',fr:'Français',es:'Español',pt:'Português',ru:'Русский',zh:'中文',hi:'हिन्दी',id:'Bahasa Indonesia',tr:'Türkçe',ur:'اردو'}; /* de مخفي: صفحته أقل من ١٠٠٪ */
   var ROUTE_SLUGS = {
     'index.html':'', 'nilesat-7w.html':'nilesat-7w', 'eutelsat-8w.html':'eutelsat-8w',
     'badr-26e.html':'badr-26e', 'hotbird-13e.html':'hotbird-13e', 'turksat-42e.html':'turksat-42e',
