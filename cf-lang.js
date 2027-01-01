@@ -99,6 +99,30 @@
   }
   /* عنوان التبويب والبحث: «تردد <قناة> — <قمر>». في غير العربي بيتحوّل لصيغة
      البحث نفسها بالحروف اللاتينية — العنوان هو اللي بيجيب الزائر، فما يتغيّرش شكله. */
+  /* بعض النصوص بتتغيّر بعد الترجمة (حالة زر المتابعة: «متابَع ✓»). المراقب ده
+     بيترجم النص العربي لحظة تغيّره بدل ما يفضل عربي في واجهة إنجليزية. */
+  function watchText(){
+    if (lang === 'ar' || !window.CF_T || !window.MutationObserver) return;
+    if (document.__cfTextObserver) return;
+    var busy = false;
+    var mo = new MutationObserver(function(recs){
+      if (busy) return;
+      busy = true;
+      try {
+        for (var i = 0; i < recs.length; i++){
+          var n = recs[i].target;
+          if (!n || n.nodeType !== 3) continue;
+          var k = String(n.nodeValue || '').replace(/\s+/g, ' ').trim();
+          if (!k || !/[\u0600-\u06FF]/.test(k)) continue;
+          var v = window.CF_T(k, lang);
+          if (v && v !== k) n.nodeValue = v;
+        }
+      } finally { busy = false; }
+    });
+    document.__cfTextObserver = mo;
+    mo.observe(document.body, {characterData: true, subtree: true});
+  }
+
   var titleOriginal = null;
   function applyTitle(){
     if (document.title && titleOriginal === null) titleOriginal = document.title;
@@ -233,6 +257,7 @@
   function apply(){
     setDir();
     applyTitle();
+    watchText();
     applyBrand();
     rewriteInternalLinks();
     applyChannelAliases();

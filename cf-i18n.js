@@ -5,6 +5,8 @@ window.CF_LANGS = ["ar", "en", "fr", "es", "de", "pt", "ru", "zh", "hi", "id", "
 window.CF_CAT = {
   ar: {},
   en: {
+    "متابَع ✓": "Following ✓",
+
     "صفحات قريبة": "Nearby pages",
     "حاسبة توجيه الطبق": "Dish alignment calculator",
     "نطاق": "Nitaq",
