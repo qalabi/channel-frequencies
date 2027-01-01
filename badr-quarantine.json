@@ -12512,6 +12512,72 @@
       "detected_date": "2026-12-31",
       "date": "2026-12-30",
       "date_src": "source"
+    },
+    {
+      "ch": "Thmanyah 8",
+      "type": "changed",
+      "from": "12219.9 V",
+      "to": "12207.9 V",
+      "source": "KingOfSat",
+      "source_date": "2027-01-01",
+      "detected_date": "2027-01-01",
+      "date": "2027-01-01",
+      "date_src": "source"
+    },
+    {
+      "ch": "Thmanyah 7",
+      "type": "changed",
+      "from": "12219.9 V",
+      "to": "12207.9 V",
+      "source": "KingOfSat",
+      "source_date": "2027-01-01",
+      "detected_date": "2027-01-01",
+      "date": "2027-01-01",
+      "date_src": "source"
+    },
+    {
+      "ch": "Thmanyah 6",
+      "type": "changed",
+      "from": "12219.9 V",
+      "to": "12207.9 V",
+      "source": "KingOfSat",
+      "source_date": "2027-01-01",
+      "detected_date": "2027-01-01",
+      "date": "2027-01-01",
+      "date_src": "source"
+    },
+    {
+      "ch": "Thmanyah 5",
+      "type": "changed",
+      "from": "12219.9 V",
+      "to": "12207.9 V",
+      "source": "KingOfSat",
+      "source_date": "2027-01-01",
+      "detected_date": "2027-01-01",
+      "date": "2027-01-01",
+      "date_src": "source"
+    },
+    {
+      "ch": "Thmanyah 4K",
+      "type": "changed",
+      "from": "12219.9 V",
+      "to": "12207.9 V",
+      "source": "KingOfSat",
+      "source_date": "2027-01-01",
+      "detected_date": "2027-01-01",
+      "date": "2027-01-01",
+      "date_src": "source"
+    },
+    {
+      "ch": "Thmanyah 4",
+      "type": "changed",
+      "from": "12219.9 V",
+      "to": "12207.9 V",
+      "source": "KingOfSat",
+      "source_date": "2027-01-01",
+      "detected_date": "2027-01-01",
+      "date": "2027-01-01",
+      "date_src": "source"
     }
   ],
   "source_feed_events_held": [
