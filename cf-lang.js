@@ -308,6 +308,9 @@
     sel.setAttribute('aria-label','اللغة / Language');
     sel.style.cssText = 'font:inherit;font-size:14px;padding:4px 8px;border:1px solid #e6e8ec;border-radius:8px;background:#fff;color:inherit;max-width:150px';
     window.CF_LANGS.forEach(function(l){
+      /* اللغة اللي مالهاش اسم في NAMES مخفيّة: صفحتها أقل من ١٠٠٪، فما تتقدّمش.
+         (المسار نفسه بيفضل شغال — إخفاء المفتاح مش حذف الصفحة.) */
+      if (!NAMES[l]) return;
       var o = document.createElement('option');
       o.value = l; o.textContent = NAMES[l] || l;
       if (l === lang) o.selected = true;
