@@ -4,6 +4,23 @@
   var KEY = 'nitaq_favs_v1';
   var ON = '★', OFF = '☆';
 
+  // Localize this module without relying on the removed global `T` helper.
+  // The site language layer publishes CF_T, while the document lang is already
+  // correct before the deferred language bootstrap runs.
+  function T(ar, en) {
+    var lang = window.CF_LANG || (document.documentElement && document.documentElement.lang) || 'ar';
+    try {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q && window.CF_LANGS && window.CF_LANGS.indexOf(q) >= 0) lang = q;
+    } catch (e) {}
+    if (lang === 'ar') return ar;
+    if (typeof window.CF_T === 'function') {
+      var translated = window.CF_T(ar, lang);
+      if (translated && translated !== ar) return translated;
+    }
+    return en || ar;
+  }
+
   function rd() { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function wr(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
   function keyOf(o) { return (o.n || '') + '\u0000' + (o.s || '') + '\u0000' + (o.f || ''); }
