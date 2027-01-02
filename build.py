@@ -41,6 +41,7 @@ POS_META = {
     "hotbird-13e": dict(file="hotbird-13e.html", short="هوت بيرد",  deg="13° شرق", lnb="9750/10600"),
     "turksat-42e": dict(file="turksat-42e.html", short="تركسات",    deg="42° شرق", lnb="9750/10600"),
 }
+POS_FILES = {m['file']: k for k, m in POS_META.items()}  # ملف القمر ← مفتاحه
 
 # أسماء عربية للقنوات المشهورة (المصدر بيسمّي القنوات بالحروف اللاتينية).
 ALIAS_RULES = [
@@ -205,6 +206,52 @@ def pol_ar(p):
 def fmt_freq(f):
     return ("%.2f" % f).rstrip("0").rstrip(".")
 
+
+
+# ---------- آخر تعديل حقيقي لكل صفحة (مش وقت الرفع) ----------
+def _load_changes():
+    """{('pos|name'): 'YYYY-MM-DD'} + {'pos': ...} + تاريخ أحدث تغيير."""
+    path = os.path.join(HERE, "changes.json")
+    per, per_pos, latest = {}, {}, ""
+    try:
+        d = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return per, per_pos, latest
+    for c in d.get("changes", []):
+        dt = (c.get("date") or "").strip()
+        if not dt:
+            continue
+        nm = (c.get("ch") or "").strip()
+        k1 = (c.get("from_key") or c.get("key") or "").strip()
+        k2 = (c.get("to_key") or "").strip()
+        for k in (k1, k2):
+            if k and nm:
+                per[(k, nm)] = max(per.get((k, nm), ""), dt)
+                per_pos[k] = max(per_pos.get(k, ""), dt)
+        latest = max(latest, dt)
+    return per, per_pos, latest
+
+
+def _chanmap():
+    """{'pos|name': {'file':.., 'cat':..}} — بيكتبه tools/catgen.py"""
+    try:
+        return json.load(open(os.path.join(HERE, "data", "chanmap.json"), encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _lastmod_for(url, per, per_pos, latest, cmap, cat_rows):
+    if url.startswith("channels/"):
+        for key, v in cmap.items():
+            if v.get("file") == url:
+                pos, nm = key.split("|", 1)
+                return per.get((pos, nm)) or per_pos.get(pos) or latest
+        return latest
+    if url in POS_FILES:
+        return per_pos.get(POS_FILES[url]) or latest
+    if url.startswith("cat-"):
+        return max([d for d in cat_rows.get(url, []) if d], default=latest) or latest
+    return latest
 
 def head(title, desc, canonical, extra="", js=""):
     return f"""<!DOCTYPE html>
@@ -373,6 +420,42 @@ def index_page(data):
       <span class="satcount">{n_ch} قناة · {len(p['transponders'])} تردد</span>
       <span class="satfta">{n_fta} مفتوحة</span>
     </a>""")
+    cmap = _chanmap()
+    try:
+        cats = json.load(open(os.path.join(HERE, "data", "cats.json"), encoding="utf-8"))
+    except Exception:
+        cats = []
+    cat_block = ""
+    if cats:
+        cat_block = ('  <section class="block" id="cats">\n    <h2>تصنيفات القنوات</h2>\n'
+                     '    <ul class="chans">' +
+                     ''.join('<li><a href="%s.html">%s <span class="rmeta">(%d)</span></a></li>'
+                             % (c["slug"], esc(c["ar"]), c["n"]) for c in cats) +
+                     '</ul>\n  </section>')
+    changes_block = ""
+    try:
+        _ch = json.load(open(os.path.join(HERE, "changes.json"), encoding="utf-8")).get("changes", [])
+    except Exception:
+        _ch = []
+    if _ch:
+        def _pg(c):
+            for k in (c.get("to_key") or "", c.get("from_key") or c.get("key") or ""):
+                v = cmap.get("%s|%s" % (k, c.get("ch") or ""))
+                if v:
+                    return v["file"]
+            return ""
+        rows = []
+        for c in sorted(_ch, key=lambda x: (x.get("date") or ""), reverse=True)[:12]:
+            f = _pg(c)
+            nm = esc(c.get("ch") or "")
+            where = esc(c.get("pos") or c.get("from_pos") or "")
+            kind = {"removed": "خرج", "added": "اتضاف", "moved": "انتقل",
+                    "changed": "اتغيّر"}.get(c.get("type") or "", "اتغيّر")
+            link = '<a href="%s">%s</a>' % (f, nm) if f else nm
+            rows.append('<li>%s <span class="rmeta">%s · %s · %s</span></li>' % (link, kind, where, esc(c.get("date") or "")))
+        changes_block = ('  <section class="block" id="latest">\n    <h2>آخر التغييرات</h2>\n'
+                         '    <ul class="chans">' + ''.join(rows) + '</ul>\n'
+                         '    <p><a href="changes.html">كل التغييرات</a></p>\n  </section>')
     body = [head(title, desc, "index.html",
                  )]
     body.append(f"""
@@ -393,6 +476,8 @@ def index_page(data):
     <h2>الأقمار</h2>
     <div class="satgrid">{''.join(cards)}</div>
   </section>
+  {cat_block}
+  {changes_block}
   {HOWTO}
   {faq_html()}
 </main>
@@ -638,7 +723,8 @@ def main():
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for u in urls:
-        line = "<url><loc>%s%s</loc><lastmod>%s</lastmod>" % (BASE_URL, u, today)
+        line = "<url><loc>%s%s</loc><lastmod>%s</lastmod>" % (
+            BASE_URL, u, _lastmod_for(u, per, per_pos, latest, cmap, cat_rows) or today)
         for l in CF_LANGS:
             line += '<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, alt_url(u, l))
         line += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % alt_url(u, "ar")
