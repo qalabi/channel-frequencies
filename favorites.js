@@ -152,7 +152,7 @@
     if (!a.length) {
       var e = document.createElement('p');
       e.className = 'fav-empty';
-      e.textContent = 'مفيش قنوات محفوظة لسه. دوس ☆ جنب أي قناة عشان تحفظها، وهتلاقيها هنا بعد أي تحديث للصفحة.';
+      e.textContent = 'لا قنوات محفوظة بعد. اضغط ☆ بجوار أي قناة لتحفظها، وستجدها هنا بعد أي تحديث للصفحة.';
       list.appendChild(e);
       return;
     }

@@ -113,7 +113,7 @@
       if (!t) {
         if (mm[2] !== 'L' && mm[2] !== 'R' && badge) {
           badge.className = 'badge unknown';
-          badge.textContent = 'مش في تحديث المصدر';
+          badge.textContent = 'غير موجود في تحديث المصدر';
         }
         continue;
       }
@@ -167,7 +167,7 @@
     if (fm) {
       fm.innerHTML = 'بيانات الترددات من KingOfSat بتتحدّث يوميًا (آخر تحديث: <b>' + d + '</b>)،'
         + ' وقايمة القنوات وعددها من لقطة الصفحة الأصلية.'
-        + ' التغييرات اللي حصلت بعد كده في <a href="alerts.html">تنبيهات الترددات</a>'
+        + ' التغييرات التي حدثت بعد ذلك في <a href="alerts.html">تنبيهات الترددات</a>'
         + ' · <a href="index.html">كل الأقمار</a> · <a href="guide.html">دليل الرسيفر</a>';
     }
 

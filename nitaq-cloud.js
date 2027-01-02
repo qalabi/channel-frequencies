@@ -130,7 +130,7 @@
     var b = document.getElementById('nq-btn'), l = document.getElementById('nq-label');
     if (!b || !l) return;
     b.setAttribute('data-st', dead ? 'err' : (state || (lastErr ? 'err' : 'ok')));
-    l.textContent = state === 'sync' ? 'بيزامن…' : (!s ? 'مزامنة قنواتي' : dead ? 'سجّل دخولك تاني' : (lastErr ? 'المزامنة فيها مشكلة' : 'متزامن'));
+    l.textContent = state === 'sync' ? 'جارٍ المزامنة…' : (!s ? 'مزامنة قنواتي' : dead ? 'سجّل دخولك مرة أخرى' : (lastErr ? 'المزامنة فيها مشكلة' : 'متزامن'));
   }
   function paint(state) {
     try { document.documentElement.classList.toggle('nitaq-cloud-in', !!s && !dead); } catch (e) {}
@@ -171,7 +171,7 @@
     if (inB) inB.addEventListener('click', function () {
       var c = creds();
       if (!c.email || !c.password) { msg('اكتب البريد وكلمة السر', 'bad'); return; }
-      msg('بيدخل…', '');
+      msg('جارٍ الدخول…', '');
       authReq('token?grant_type=password', c).then(function (j) {
         adopt(j, c.email);
         return pull().then(function () { return push(); });
@@ -193,7 +193,7 @@
       }).catch(function (e) { msg(e.message, 'bad'); });
     });
     if (nowB) nowB.addEventListener('click', function () {
-      msg('بيزامن…', '');
+      msg('جارٍ المزامنة…', '');
       push().then(function () { msg(lastErr ? lastErr : 'تم', lastErr ? 'bad' : 'ok'); paint(); });
     });
     if (outB) outB.addEventListener('click', function () { s = null; writeSession(null); d.remove(); paint(); });

@@ -28,7 +28,7 @@
   }
 
   function listHTML(list, n) {
-    var h = '<div class="peer-wrap"><p class="peer-head">على نفس التردد <b>' + n + '</b> قناة — دي اللي المفروض تظهر لما تبحث على الرسيفر:</p><ul class="peer-list">';
+    var h = '<div class="peer-wrap"><p class="peer-head">على نفس التردد <b>' + n + '</b> قناة — هذه هي التي يُفترض أن تظهر عندما تبحث على الرسيفر:</p><ul class="peer-list">';
     var shown = 0;
     for (var i = 0; i < list.length && shown < MAX; i++) {
       var p = list[i];
