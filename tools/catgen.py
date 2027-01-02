@@ -111,7 +111,7 @@ def main():
 <main class="wrap">
   <nav class="crumbs"><a href="index.html">الرئيسية</a> / <span>تصنيف: %s</span></nav>
   <h1>قنوات %s</h1>
-  <p class="lede">%d قناة في التصنيف ده، كل واحدة بلينك صفحتها اللي فيها التردد ومعدل الترميز.</p>
+  <p class="lede">%d قناة في هذا التصنيف، كل واحدة بلينك صفحتها التي فيها التردد ومعدل الترميز.</p>
   <section class="block">
     <h2>القنوات</h2>
     <ul class="chans">%s</ul>
