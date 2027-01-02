@@ -50,8 +50,18 @@ def page_index():
             m[(pos.group(1), nm.group(1).strip())] = 'channels/' + os.path.basename(f)
     return m
 
+AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+
+def ar_date(iso):
+    try:
+        y, m, d = iso.split('-')
+        return '%d %s %s' % (int(d), AR_MONTHS[int(m) - 1], y)
+    except Exception:
+        return iso
+
 def main():
     data = json.load(open(os.path.join(ROOT, 'data.json'), encoding='utf-8'))
+    build.gen = ar_date(data.get('generated') or '')
     pmap = page_index()
 
     # تصنيف كل قناة + تجميع
@@ -71,8 +81,12 @@ def main():
     for cat, rows in sorted(bycat.items(), key=lambda kv: -len(kv[1])):
         if cat in SKIP:
             continue
+        by_name = {}
+        for nm, f in rows:
+            by_name.setdefault(nm, []).append(f)
+        uniq = sorted(((nm, fs) for nm, fs in by_name.items()), key=lambda r: r[0].lower())
         cats.append({'slug': slug(cat), 'name': cat, 'ar': AR.get(cat, cat),
-                     'n': len(rows), 'rows': sorted(rows, key=lambda r: r[0].lower())})
+                     'n': len(uniq), 'rows': uniq})
 
     # ١) صفحات التصنيفات
     for c in cats:
@@ -81,7 +95,10 @@ def main():
                 'كل قناة بلينك صفحتها وترددها.' % (c['ar'], c['n']))
         body = [build.head(title, desc, c['slug'] + '.html')]
         items = ''.join(
-            '<li><a href="../%s">%s</a></li>' % (f, html.escape(n)) for n, f in c['rows'])
+            '<li><a href="../%s">%s</a>%s</li>' % (
+                fs[0], html.escape(n),
+                (' <span class="rmeta">(%d تردد)</span>' % len(fs)) if len(fs) > 1 else '')
+            for n, fs in c['rows'])
         others = ''.join(
             '<li><a href="%s.html">%s <span class="rmeta">(%d)</span></a></li>' % (o['slug'], html.escape(o['ar']), o['n'])
             for o in cats if o['slug'] != c['slug'])[:6000]
@@ -110,7 +127,8 @@ def main():
         if cat in SKIP:
             continue
         c = next(x for x in cats if x['name'] == cat)
-        for name, f in rows:
+        for name, fs in rows:
+            f = fs[0] if isinstance(fs, list) else fs
             path = os.path.join(ROOT, f)
             h = open(path, encoding='utf-8').read()
             block = ('<!-- CATLINK -->\n  <section class="block">\n'

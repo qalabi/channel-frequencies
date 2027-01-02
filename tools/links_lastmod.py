@@ -75,10 +75,18 @@ def main():
         return ''
     KIND = {'removed': 'خرج من البث', 'added': 'اتضاف', 'moved': 'انتقل تردد',
             'changed': 'اتغيّر تردده'}
-    rows = []
-    for c in sorted(ch, key=lambda x: (x.get('date') or ''), reverse=True)[:12]:
+    rows, seen_ch = [], set()
+    for c in sorted(ch, key=lambda x: (x.get('date') or ''), reverse=True):
         f, nm = page_of(c), (c.get('ch') or '')
         link = '<a href="%s">%s</a>' % (f.replace('channels/', 'channels/'), nm) if f else nm
+        if not f:
+            continue          # التغيير لقناة مالهاش صفحة = مش رابط، مش بنعرضه هنا
+        sig = ((c.get('ch') or ''), (c.get('pos') or c.get('from_pos') or ''))
+        if sig in seen_ch:
+            continue
+        seen_ch.add(sig)
+        if len(rows) >= 12:
+            continue
         rows.append('<li>%s <span class="rmeta">%s · %s · %s</span></li>'
                     % (link, KIND.get(c.get('type') or '', 'اتغيّر'),
                        (c.get('pos') or c.get('from_pos') or ''), c.get('date') or ''))
