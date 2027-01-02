@@ -1,13 +1,2407 @@
 {
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "source": "KingOfSat",
  "source_url": "https://en.kingofsat.net/",
  "telegram": {
   "enabled": false,
   "bot": null
  },
- "count": 1086,
+ "count": 1184,
  "changes": [
+  {
+   "ch": "TV Congo",
+   "type": "removed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12149.1 V",
+   "to": "",
+   "from_freqs": [
+    "12149.1 V"
+   ],
+   "to_freqs": [],
+   "from_key": "hotbird-13e",
+   "to_key": "",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "",
+   "available_elsewhere": [
+    {
+     "key": "eutelsat-8w",
+     "pos": "يوتلسات 8° غرب",
+     "url": "eutelsat-8w.html",
+     "freqs": [
+      "3826 R",
+      "3977 R"
+     ]
+    }
+   ],
+   "date": "2027-01-02",
+   "date_src": "run",
+   "source_date": null,
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "StudioMed TV HD",
+   "type": "removed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10795.8 V",
+   "to": "",
+   "from_freqs": [
+    "10795.8 V"
+   ],
+   "to_freqs": [],
+   "from_key": "hotbird-13e",
+   "to_key": "",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "",
+   "available_elsewhere": [],
+   "date": "2027-01-02",
+   "date_src": "run",
+   "source_date": null,
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Sky Cinema Christmas HD Italia",
+   "type": "removed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12465.8 V",
+   "to": "",
+   "from_freqs": [
+    "12465.8 V"
+   ],
+   "to_freqs": [],
+   "from_key": "hotbird-13e",
+   "to_key": "",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "",
+   "available_elsewhere": [],
+   "date": "2027-01-02",
+   "date_src": "run",
+   "source_date": null,
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Power TV (Poland)",
+   "type": "removed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10795.8 V",
+   "to": "",
+   "from_freqs": [
+    "10795.8 V"
+   ],
+   "to_freqs": [],
+   "from_key": "hotbird-13e",
+   "to_key": "",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "",
+   "available_elsewhere": [],
+   "date": "2027-01-02",
+   "date_src": "run",
+   "source_date": null,
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Music Gold",
+   "type": "removed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10795.8 V",
+   "to": "",
+   "from_freqs": [
+    "10795.8 V"
+   ],
+   "to_freqs": [],
+   "from_key": "hotbird-13e",
+   "to_key": "",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "",
+   "available_elsewhere": [],
+   "date": "2027-01-02",
+   "date_src": "run",
+   "source_date": null,
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Home TV Polska",
+   "type": "removed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10795.8 V",
+   "to": "",
+   "from_freqs": [
+    "10795.8 V"
+   ],
+   "to_freqs": [],
+   "from_key": "hotbird-13e",
+   "to_key": "",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "",
+   "available_elsewhere": [],
+   "date": "2027-01-02",
+   "date_src": "run",
+   "source_date": null,
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "CNBC Europe HD",
+   "type": "removed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "11178.8 H",
+   "to": "",
+   "from_freqs": [
+    "11178.8 H"
+   ],
+   "to_freqs": [],
+   "from_key": "hotbird-13e",
+   "to_key": "",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "",
+   "available_elsewhere": [],
+   "date": "2027-01-02",
+   "date_src": "run",
+   "source_date": null,
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Brazzers TV",
+   "type": "removed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10930 H",
+   "to": "",
+   "from_freqs": [
+    "10930 H"
+   ],
+   "to_freqs": [],
+   "from_key": "hotbird-13e",
+   "to_key": "",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "",
+   "available_elsewhere": [],
+   "date": "2027-01-02",
+   "date_src": "run",
+   "source_date": null,
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Brazzers HD",
+   "type": "removed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10930 H",
+   "to": "",
+   "from_freqs": [
+    "10930 H"
+   ],
+   "to_freqs": [],
+   "from_key": "hotbird-13e",
+   "to_key": "",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "",
+   "available_elsewhere": [],
+   "date": "2027-01-02",
+   "date_src": "run",
+   "source_date": null,
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Al Jazeera Live",
+   "type": "removed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "12111 V",
+   "to": "",
+   "from_freqs": [
+    "12111 V"
+   ],
+   "to_freqs": [],
+   "from_key": "hotbird-13e",
+   "to_key": "",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "",
+   "available_elsewhere": [
+    {
+     "key": "eutelsat-8w",
+     "pos": "يوتلسات 8° غرب",
+     "url": "eutelsat-8w.html",
+     "freqs": [
+      "10971.3 V"
+     ]
+    }
+   ],
+   "date": "2027-01-02",
+   "date_src": "run",
+   "source_date": null,
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Sports Xtra 8",
+   "type": "changed",
+   "key": "eutelsat-8w",
+   "pos": "يوتلسات 8° غرب",
+   "from": "11054.2 H",
+   "to": "11054.5 H",
+   "from_freqs": [
+    "11054.2 H"
+   ],
+   "to_freqs": [
+    "11054.5 H"
+   ],
+   "from_key": "eutelsat-8w",
+   "to_key": "eutelsat-8w",
+   "from_pos": "يوتلسات 8° غرب",
+   "to_pos": "يوتلسات 8° غرب",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Sports Xtra 3",
+   "type": "changed",
+   "key": "eutelsat-8w",
+   "pos": "يوتلسات 8° غرب",
+   "from": "11054.2 H",
+   "to": "11054.5 H",
+   "from_freqs": [
+    "11054.2 H"
+   ],
+   "to_freqs": [
+    "11054.5 H"
+   ],
+   "from_key": "eutelsat-8w",
+   "to_key": "eutelsat-8w",
+   "from_pos": "يوتلسات 8° غرب",
+   "to_pos": "يوتلسات 8° غرب",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Sports Max 5 HD Arabic",
+   "type": "changed",
+   "key": "eutelsat-8w",
+   "pos": "يوتلسات 8° غرب",
+   "from": "11054.2 H",
+   "to": "11054.5 H",
+   "from_freqs": [
+    "11054.2 H"
+   ],
+   "to_freqs": [
+    "11054.5 H"
+   ],
+   "from_key": "eutelsat-8w",
+   "to_key": "eutelsat-8w",
+   "from_pos": "يوتلسات 8° غرب",
+   "to_pos": "يوتلسات 8° غرب",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Sports Max 2 HD Turkey",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11345 V",
+   "to": "11344.5 V",
+   "from_freqs": [
+    "11345 V"
+   ],
+   "to_freqs": [
+    "11344.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Sports International HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11305 V",
+   "to": "11304.5 V",
+   "from_freqs": [
+    "11305 V"
+   ],
+   "to_freqs": [
+    "11304.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Sports HD",
+   "type": "changed",
+   "key": "eutelsat-8w",
+   "pos": "يوتلسات 8° غرب",
+   "from": "11054.2 H",
+   "to": "11054.5 H",
+   "from_freqs": [
+    "11054.2 H"
+   ],
+   "to_freqs": [
+    "11054.5 H"
+   ],
+   "from_key": "eutelsat-8w",
+   "to_key": "eutelsat-8w",
+   "from_pos": "يوتلسات 8° غرب",
+   "to_pos": "يوتلسات 8° غرب",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Sports 8 HD",
+   "type": "changed",
+   "key": "eutelsat-8w",
+   "pos": "يوتلسات 8° غرب",
+   "from": "11054.2 H",
+   "to": "11054.5 H",
+   "from_freqs": [
+    "11054.2 H"
+   ],
+   "to_freqs": [
+    "11054.5 H"
+   ],
+   "from_key": "eutelsat-8w",
+   "to_key": "eutelsat-8w",
+   "from_pos": "يوتلسات 8° غرب",
+   "to_pos": "يوتلسات 8° غرب",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Sports 6 HD",
+   "type": "changed",
+   "key": "eutelsat-8w",
+   "pos": "يوتلسات 8° غرب",
+   "from": "11054.2 H",
+   "to": "11054.5 H",
+   "from_freqs": [
+    "11054.2 H"
+   ],
+   "to_freqs": [
+    "11054.5 H"
+   ],
+   "from_key": "eutelsat-8w",
+   "to_key": "eutelsat-8w",
+   "from_pos": "يوتلسات 8° غرب",
+   "to_pos": "يوتلسات 8° غرب",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Sports 5 HD Turkey",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11345 V",
+   "to": "11344.5 V",
+   "from_freqs": [
+    "11345 V"
+   ],
+   "to_freqs": [
+    "11344.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Sports 4 HD Turkey",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V",
+   "to": "11264.5 V",
+   "from_freqs": [
+    "11265 V"
+   ],
+   "to_freqs": [
+    "11264.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Sports 4 HD",
+   "type": "changed",
+   "key": "eutelsat-8w",
+   "pos": "يوتلسات 8° غرب",
+   "from": "11054.2 H",
+   "to": "11054.5 H",
+   "from_freqs": [
+    "11054.2 H"
+   ],
+   "to_freqs": [
+    "11054.5 H"
+   ],
+   "from_key": "eutelsat-8w",
+   "to_key": "eutelsat-8w",
+   "from_pos": "يوتلسات 8° غرب",
+   "to_pos": "يوتلسات 8° غرب",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Sports 2 HD Turkey",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V",
+   "to": "11264.5 V",
+   "from_freqs": [
+    "11265 V"
+   ],
+   "to_freqs": [
+    "11264.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Sports 1 HD Turkey",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11385 V | 12073.1 V",
+   "to": "11384.5 V | 12073.1 V",
+   "from_freqs": [
+    "11385 V",
+    "12073.1 V"
+   ],
+   "to_freqs": [
+    "11384.5 V",
+    "12073.1 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Movies Premiere 2 HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11345 V",
+   "to": "11344.5 V",
+   "from_freqs": [
+    "11345 V"
+   ],
+   "to_freqs": [
+    "11344.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN H&E HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11345 V",
+   "to": "11344.5 V",
+   "from_freqs": [
+    "11345 V"
+   ],
+   "to_freqs": [
+    "11344.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN Box Office 1",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11305 V",
+   "to": "11304.5 V",
+   "from_freqs": [
+    "11305 V"
+   ],
+   "to_freqs": [
+    "11304.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "beIN",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11385 V",
+   "to": "11384.5 V",
+   "from_freqs": [
+    "11385 V"
+   ],
+   "to_freqs": [
+    "11384.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Yıldız TV",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11225 V",
+   "to": "11224.5 V",
+   "from_freqs": [
+    "11225 V"
+   ],
+   "to_freqs": [
+    "11224.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Yaristayiz TV",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11345 V",
+   "to": "11344.5 V",
+   "from_freqs": [
+    "11345 V"
+   ],
+   "to_freqs": [
+    "11344.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Yaban TV HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11305 V",
+   "to": "11304.5 V",
+   "from_freqs": [
+    "11305 V"
+   ],
+   "to_freqs": [
+    "11304.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Witness Eye",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V",
+   "to": "11424.5 V",
+   "from_freqs": [
+    "11425 V"
+   ],
+   "to_freqs": [
+    "11424.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Ticari beIN Sports 5 HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11345 V",
+   "to": "11344.5 V",
+   "from_freqs": [
+    "11345 V"
+   ],
+   "to_freqs": [
+    "11344.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Ticari beIN Sports 4",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V",
+   "to": "11264.5 V",
+   "from_freqs": [
+    "11265 V"
+   ],
+   "to_freqs": [
+    "11264.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Ticari beIN Sports 2 HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V",
+   "to": "11264.5 V",
+   "from_freqs": [
+    "11265 V"
+   ],
+   "to_freqs": [
+    "11264.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Telenews",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V",
+   "to": "11424.5 V",
+   "from_freqs": [
+    "11425 V"
+   ],
+   "to_freqs": [
+    "11424.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Tarim TV HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V",
+   "to": "11424.5 V",
+   "from_freqs": [
+    "11425 V"
+   ],
+   "to_freqs": [
+    "11424.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Taraftar 2 HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V",
+   "to": "11264.5 V",
+   "from_freqs": [
+    "11265 V"
+   ],
+   "to_freqs": [
+    "11264.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "TYT Türk",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V",
+   "to": "11424.5 V",
+   "from_freqs": [
+    "11425 V"
+   ],
+   "to_freqs": [
+    "11424.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "TV5 Monde Europe HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V",
+   "to": "11264.5 V",
+   "from_freqs": [
+    "11265 V"
+   ],
+   "to_freqs": [
+    "11264.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "TV Net HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11225 V",
+   "to": "11224.5 V",
+   "from_freqs": [
+    "11225 V"
+   ],
+   "to_freqs": [
+    "11224.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "TV 5 Turkey",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11225 V",
+   "to": "11224.5 V",
+   "from_freqs": [
+    "11225 V"
+   ],
+   "to_freqs": [
+    "11224.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "TV 100 HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11225 V",
+   "to": "11224.5 V",
+   "from_freqs": [
+    "11225 V"
+   ],
+   "to_freqs": [
+    "11224.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "TRT World HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11506.6 V | 12226.4 V",
+   "to": "11506.1 V | 12226.4 V",
+   "from_freqs": [
+    "11506.6 V",
+    "12226.4 V"
+   ],
+   "to_freqs": [
+    "11506.1 V",
+    "12226.4 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "TRT Spor HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11565 V | 11794.4 V | 12226.4 V",
+   "to": "11564.5 V | 11794.4 V | 12226.4 V",
+   "from_freqs": [
+    "11565 V",
+    "11794.4 V",
+    "12226.4 V"
+   ],
+   "to_freqs": [
+    "11564.5 V",
+    "11794.4 V",
+    "12226.4 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "TRT Haber HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11565 V | 11957.7 V | 12226.4 V",
+   "to": "11564.5 V | 11957.7 V | 12226.4 V",
+   "from_freqs": [
+    "11565 V",
+    "11957.7 V",
+    "12226.4 V"
+   ],
+   "to_freqs": [
+    "11564.5 V",
+    "11957.7 V",
+    "12226.4 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "TRT Arabi HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11506.6 V | 12092.3 H",
+   "to": "11506.1 V | 12092.3 H",
+   "from_freqs": [
+    "11506.6 V",
+    "12092.3 H"
+   ],
+   "to_freqs": [
+    "11506.1 V",
+    "12092.3 H"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "TRT 2",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11565 V",
+   "to": "11564.5 V",
+   "from_freqs": [
+    "11565 V"
+   ],
+   "to_freqs": [
+    "11564.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Semerkand Way",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V",
+   "to": "11424.5 V",
+   "from_freqs": [
+    "11425 V"
+   ],
+   "to_freqs": [
+    "11424.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Semerkand HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V",
+   "to": "11424.5 V",
+   "from_freqs": [
+    "11425 V"
+   ],
+   "to_freqs": [
+    "11424.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Rocky Collection HD",
+   "type": "added",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "",
+   "to": "12465.8 V",
+   "from_freqs": [],
+   "to_freqs": [
+    "12465.8 V"
+   ],
+   "from_key": "",
+   "to_key": "hotbird-13e",
+   "from_pos": "",
+   "to_pos": "هوت بيرد 13° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Rehber TV",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V",
+   "to": "11424.5 V",
+   "from_freqs": [
+    "11425 V"
+   ],
+   "to_freqs": [
+    "11424.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Rai 1",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11385 V",
+   "to": "11384.5 V",
+   "from_freqs": [
+    "11385 V"
+   ],
+   "to_freqs": [
+    "11384.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Nickelodeon Turkey HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11385 V",
+   "to": "11384.5 V",
+   "from_freqs": [
+    "11385 V"
+   ],
+   "to_freqs": [
+    "11384.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Nick Junior Turkey",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11345 V",
+   "to": "11344.5 V",
+   "from_freqs": [
+    "11345 V"
+   ],
+   "to_freqs": [
+    "11344.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "National Geographic Wild HD Polska",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11345 V",
+   "to": "11344.5 V",
+   "from_freqs": [
+    "11345 V"
+   ],
+   "to_freqs": [
+    "11344.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "National Geographic HD Turkey",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11345 V",
+   "to": "11344.5 V",
+   "from_freqs": [
+    "11345 V"
+   ],
+   "to_freqs": [
+    "11344.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Mezzo",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11385 V",
+   "to": "11384.5 V",
+   "from_freqs": [
+    "11385 V"
+   ],
+   "to_freqs": [
+    "11384.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Mezzo",
+   "type": "changed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10930 H | 11410.9 H | 12655 H",
+   "to": "11410.9 H | 12655 H",
+   "from_freqs": [
+    "10930 H",
+    "11410.9 H",
+    "12655 H"
+   ],
+   "to_freqs": [
+    "11410.9 H",
+    "12655 H"
+   ],
+   "from_key": "hotbird-13e",
+   "to_key": "hotbird-13e",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "هوت بيرد 13° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Meltem TV",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11225 V | 12422.8 V",
+   "to": "11224.5 V | 12422.8 V",
+   "from_freqs": [
+    "11225 V",
+    "12422.8 V"
+   ],
+   "to_freqs": [
+    "11224.5 V",
+    "12422.8 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "MCM Top HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V",
+   "to": "11264.5 V",
+   "from_freqs": [
+    "11265 V"
+   ],
+   "to_freqs": [
+    "11264.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Kablo Info",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V | 12422 H",
+   "to": "11424.5 V | 12422 H",
+   "from_freqs": [
+    "11425 V",
+    "12422 H"
+   ],
+   "to_freqs": [
+    "11424.5 V",
+    "12422 H"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Halk TV",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11225 V | 12379.8 V",
+   "to": "11224.5 V | 12379.8 V",
+   "from_freqs": [
+    "11225 V",
+    "12379.8 V"
+   ],
+   "to_freqs": [
+    "11224.5 V",
+    "12379.8 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "GZT HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11225 V",
+   "to": "11224.5 V",
+   "from_freqs": [
+    "11225 V"
+   ],
+   "to_freqs": [
+    "11224.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "France 24 HD (in English)",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V",
+   "to": "11264.5 V",
+   "from_freqs": [
+    "11265 V"
+   ],
+   "to_freqs": [
+    "11264.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Fenerbahçe TV HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11305 V",
+   "to": "11304.5 V",
+   "from_freqs": [
+    "11305 V"
+   ],
+   "to_freqs": [
+    "11304.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Fenerbahçe TV",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V",
+   "to": "11424.5 V",
+   "from_freqs": [
+    "11425 V"
+   ],
+   "to_freqs": [
+    "11424.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "FTV HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11385 V",
+   "to": "11384.5 V",
+   "from_freqs": [
+    "11385 V"
+   ],
+   "to_freqs": [
+    "11384.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Eurosport 2 HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V | 12245.6 H",
+   "to": "11264.5 V | 12245.6 H",
+   "from_freqs": [
+    "11265 V",
+    "12245.6 H"
+   ],
+   "to_freqs": [
+    "11264.5 V",
+    "12245.6 H"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Eurosport 1 HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11385 V | 12245.6 H",
+   "to": "11384.5 V | 12245.6 H",
+   "from_freqs": [
+    "11385 V",
+    "12245.6 H"
+   ],
+   "to_freqs": [
+    "11384.5 V",
+    "12245.6 H"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Euronews HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V",
+   "to": "11264.5 V",
+   "from_freqs": [
+    "11265 V"
+   ],
+   "to_freqs": [
+    "11264.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Eleven Sports 4 HD",
+   "type": "changed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10795.8 V | 11116.5 V",
+   "to": "11116.5 V",
+   "from_freqs": [
+    "10795.8 V",
+    "11116.5 V"
+   ],
+   "to_freqs": [
+    "11116.5 V"
+   ],
+   "from_key": "hotbird-13e",
+   "to_key": "hotbird-13e",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "هوت بيرد 13° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Eleven Sports 3 HD",
+   "type": "changed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10795.8 V | 11116.5 V",
+   "to": "11116.5 V",
+   "from_freqs": [
+    "10795.8 V",
+    "11116.5 V"
+   ],
+   "to_freqs": [
+    "11116.5 V"
+   ],
+   "from_key": "hotbird-13e",
+   "to_key": "hotbird-13e",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "هوت بيرد 13° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Eleven Sports 2 HD",
+   "type": "changed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10795.8 V | 11116.5 V",
+   "to": "11116.5 V",
+   "from_freqs": [
+    "10795.8 V",
+    "11116.5 V"
+   ],
+   "to_freqs": [
+    "11116.5 V"
+   ],
+   "from_key": "hotbird-13e",
+   "to_key": "hotbird-13e",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "هوت بيرد 13° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Eleven Sports 1 HD",
+   "type": "changed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10795.8 V | 11116.5 V",
+   "to": "11116.5 V",
+   "from_freqs": [
+    "10795.8 V",
+    "11116.5 V"
+   ],
+   "to_freqs": [
+    "11116.5 V"
+   ],
+   "from_key": "hotbird-13e",
+   "to_key": "hotbird-13e",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "هوت بيرد 13° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Eleven Extra Poland",
+   "type": "added",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "",
+   "to": "10757.4 V",
+   "from_freqs": [],
+   "to_freqs": [
+    "10757.4 V"
+   ],
+   "from_key": "",
+   "to_key": "hotbird-13e",
+   "from_pos": "",
+   "to_pos": "هوت بيرد 13° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Ekotürk HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11225 V | 12344.8 V",
+   "to": "11224.5 V | 12344.8 V",
+   "from_freqs": [
+    "11225 V",
+    "12344.8 V"
+   ],
+   "to_freqs": [
+    "11224.5 V",
+    "12344.8 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Discovery Channel HD Turkey",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11385 V | 12188 V",
+   "to": "11384.5 V | 12188 V",
+   "from_freqs": [
+    "11385 V",
+    "12188 V"
+   ],
+   "to_freqs": [
+    "11384.5 V",
+    "12188 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Digiturk 4K",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11305 V",
+   "to": "11304.5 V",
+   "from_freqs": [
+    "11305 V"
+   ],
+   "to_freqs": [
+    "11304.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Da Vinci HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11305 V",
+   "to": "11304.5 V",
+   "from_freqs": [
+    "11305 V"
+   ],
+   "to_freqs": [
+    "11304.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Cem TV",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V",
+   "to": "11424.5 V",
+   "from_freqs": [
+    "11425 V"
+   ],
+   "to_freqs": [
+    "11424.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Cay TV (Rize)",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V",
+   "to": "11424.5 V",
+   "from_freqs": [
+    "11425 V"
+   ],
+   "to_freqs": [
+    "11424.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Canal+ 1 HD Polska",
+   "type": "changed",
+   "key": "hotbird-13e",
+   "pos": "هوت بيرد 13° شرق",
+   "from": "10719 V | 10795.8 V",
+   "to": "10719 V",
+   "from_freqs": [
+    "10719 V",
+    "10795.8 V"
+   ],
+   "to_freqs": [
+    "10719 V"
+   ],
+   "from_key": "hotbird-13e",
+   "to_key": "hotbird-13e",
+   "from_pos": "هوت بيرد 13° شرق",
+   "to_pos": "هوت بيرد 13° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "CNN International HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11385 V | 12245.6 H",
+   "to": "11384.5 V | 12245.6 H",
+   "from_freqs": [
+    "11385 V",
+    "12245.6 H"
+   ],
+   "to_freqs": [
+    "11384.5 V",
+    "12245.6 H"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "CGTN HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V",
+   "to": "11264.5 V",
+   "from_freqs": [
+    "11265 V"
+   ],
+   "to_freqs": [
+    "11264.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "CGTN Documentary HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11305 V",
+   "to": "11304.5 V",
+   "from_freqs": [
+    "11305 V"
+   ],
+   "to_freqs": [
+    "11304.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "CBeebies HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V",
+   "to": "11264.5 V",
+   "from_freqs": [
+    "11265 V"
+   ],
+   "to_freqs": [
+    "11264.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Bloomberg Europe",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11385 V",
+   "to": "11384.5 V",
+   "from_freqs": [
+    "11385 V"
+   ],
+   "to_freqs": [
+    "11384.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Baby TV",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11385 V | 12188 V",
+   "to": "11384.5 V | 12188 V",
+   "from_freqs": [
+    "11385 V",
+    "12188 V"
+   ],
+   "to_freqs": [
+    "11384.5 V",
+    "12188 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "BI Kanal",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V",
+   "to": "11424.5 V",
+   "from_freqs": [
+    "11425 V"
+   ],
+   "to_freqs": [
+    "11424.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "BBC News HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V",
+   "to": "11264.5 V",
+   "from_freqs": [
+    "11265 V"
+   ],
+   "to_freqs": [
+    "11264.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "BBC Earth HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11265 V | 12245.6 H",
+   "to": "11264.5 V | 12245.6 H",
+   "from_freqs": [
+    "11265 V",
+    "12245.6 H"
+   ],
+   "to_freqs": [
+    "11264.5 V",
+    "12245.6 H"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Al Sunnah Al Nabawiyah TV",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V | 12149.8 V",
+   "to": "11424.5 V | 12149.8 V",
+   "from_freqs": [
+    "11425 V",
+    "12149.8 V"
+   ],
+   "to_freqs": [
+    "11424.5 V",
+    "12149.8 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Al Quran Al Kareem TV",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V | 12149.8 V",
+   "to": "11424.5 V | 12149.8 V",
+   "from_freqs": [
+    "11425 V",
+    "12149.8 V"
+   ],
+   "to_freqs": [
+    "11424.5 V",
+    "12149.8 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Al Jazeera Satellite Channel",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11385 V",
+   "to": "11384.5 V",
+   "from_freqs": [
+    "11385 V"
+   ],
+   "to_freqs": [
+    "11384.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Al Jazeera English HD",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11385 V",
+   "to": "11384.5 V",
+   "from_freqs": [
+    "11385 V"
+   ],
+   "to_freqs": [
+    "11384.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "ASTV",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V",
+   "to": "11424.5 V",
+   "from_freqs": [
+    "11425 V"
+   ],
+   "to_freqs": [
+    "11424.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "24KZ TV",
+   "type": "changed",
+   "key": "turksat-42e",
+   "pos": "تركسات 42° شرق",
+   "from": "11425 V",
+   "to": "11424.5 V",
+   "from_freqs": [
+    "11425 V"
+   ],
+   "to_freqs": [
+    "11424.5 V"
+   ],
+   "from_key": "turksat-42e",
+   "to_key": "turksat-42e",
+   "from_pos": "تركسات 42° شرق",
+   "to_pos": "تركسات 42° شرق",
+   "available_elsewhere": [],
+   "date": "2027-01-01",
+   "date_src": "source",
+   "source_date": "2027-01-01",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
+  {
+   "ch": "Extra News HD",
+   "type": "changed",
+   "key": "nilesat-7w",
+   "pos": "نايل سات 7° غرب",
+   "from": "11861.6 V | 12302.8 H",
+   "to": "11861.6 V",
+   "from_freqs": [
+    "11861.6 V",
+    "12302.8 H"
+   ],
+   "to_freqs": [
+    "11861.6 V"
+   ],
+   "from_key": "nilesat-7w",
+   "to_key": "nilesat-7w",
+   "from_pos": "نايل سات 7° غرب",
+   "to_pos": "نايل سات 7° غرب",
+   "available_elsewhere": [],
+   "date": "2026-12-30",
+   "date_src": "source",
+   "source_date": "2026-12-30",
+   "detected_date": "2027-01-02",
+   "source": "KingOfSat"
+  },
   {
    "ch": "AL24 News International",
    "type": "added",

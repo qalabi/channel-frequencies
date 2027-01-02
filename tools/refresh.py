@@ -34,6 +34,13 @@ SEEN = os.path.join(ROOT, "last-seen.json")
 FREQS = os.path.join(ROOT, "freqs.json")
 TG = os.path.join(ROOT, "tg.json")
 
+# One-day review hold: today's three full refresh-path reads disagreed with one
+# single-page read for Music TV on Hotbird. Keep the prior comparison value
+# through Jan 2 so the Jan 3 refresh can confirm or clear the candidate.
+UNCONFIRMED_REMOVALS_UNTIL = {
+    ("hotbird-13e", "Music TV"): "2027-01-03",
+}
+
 UA = ("Mozilla/5.0 (compatible; nitaq-frequency-bot/1.0; "
       "+https://qalabi.github.io/channel-frequencies/)")
 
@@ -235,51 +242,67 @@ def load_baseline():
 
 
 def diff(old_freqs, new_freqs, dates, ar_names, today):
-    """Compare channel transmissions by channel, satellite, frequency and polarization."""
-    def appearances(freq_map):
+    """Compare each channel's frequency set once per satellite."""
+    def channels_for(freq_map, key):
+        channels = (freq_map or {}).get(key, {})
+        if not isinstance(channels, dict):
+            return {}
         out = {}
-        for key, channels in (freq_map or {}).items():
-            if not isinstance(channels, dict):
+        for name, labels in channels.items():
+            name = (name or "").strip()
+            if not name:
                 continue
-            for name, labels in channels.items():
-                name = (name or "").strip()
-                if not name:
-                    continue
-                for label in str(labels or "").split("|"):
-                    label = " ".join(label.split())
-                    if label:
-                        out.setdefault(name, set()).add((key, label))
+            values = set()
+            for label in str(labels or "").split("|"):
+                label = " ".join(label.split())
+                if label:
+                    values.add(label)
+            if values:
+                out[name] = values
         return out
-
-    old = appearances(old_freqs)
-    new = appearances(new_freqs)
 
     def change_date(name, key):
         upd, tpdate = dates.get((key, name), ("", ""))
         return tpdate or upd or None
 
-    def base(name, kind, old_item, new_item):
-        old_key, old_label = old_item if old_item else ("", "")
-        new_key, new_label = new_item if new_item else ("", "")
-        # Keep the source's date separate from the comparison date. A removal
-        # cannot inherit a source date that is absent from the current snapshot.
-        source_date = None if kind == "removed" else change_date(name, new_key or old_key)
+    def make_change(name, kind, key, old_labels, new_labels):
+        old_labels = sorted(old_labels)
+        new_labels = sorted(new_labels)
+        old_key = key if old_labels else ""
+        new_key = key if new_labels else ""
+        old_pos = ar_names.get(key, key) if old_labels else ""
+        new_pos = ar_names.get(key, key) if new_labels else ""
+        elsewhere = []
+        if kind == "removed":
+            for other_key in sorted((new_freqs or {}).keys()):
+                if other_key == key:
+                    continue
+                other_labels = channels_for(new_freqs, other_key).get(name, set())
+                if other_labels:
+                    elsewhere.append({
+                        "key": other_key,
+                        "pos": ar_names.get(other_key, other_key),
+                        "url": other_key + ".html",
+                        "freqs": sorted(other_labels),
+                    })
+        source_date = None if kind == "removed" else change_date(name, key)
         detected_date = today
         date = source_date or detected_date
         date_src = "source" if source_date else "run"
-        old_pos = ar_names.get(old_key, old_key) if old_key else ""
-        new_pos = ar_names.get(new_key, new_key) if new_key else ""
         return {
             "ch": name,
             "type": kind,
             "key": new_key or old_key,
             "pos": new_pos or old_pos,
-            "from": old_label,
-            "to": new_label,
+            "from": " | ".join(old_labels),
+            "to": " | ".join(new_labels),
+            "from_freqs": old_labels,
+            "to_freqs": new_labels,
             "from_key": old_key,
             "to_key": new_key,
             "from_pos": old_pos,
             "to_pos": new_pos,
+            "available_elsewhere": elsewhere,
             "date": date,
             "date_src": date_src,
             "source_date": source_date,
@@ -288,22 +311,54 @@ def diff(old_freqs, new_freqs, dates, ar_names, today):
         }
 
     out = []
-    for name in sorted(set(old) | set(new)):
-        removed = sorted(old.get(name, set()) - new.get(name, set()))
-        added = sorted(new.get(name, set()) - old.get(name, set()))
-        if len(removed) == 1 and len(added) == 1:
-            out.append(base(name, "changed", removed[0], added[0]))
-        else:
-            for item in removed:
-                out.append(base(name, "removed", item, None))
-            for item in added:
-                out.append(base(name, "added", None, item))
-    out.sort(key=lambda c: (c["date"], c["ch"]), reverse=True)
+    keys = sorted(set(old_freqs or {}) | set(new_freqs or {}))
+    for key in keys:
+        old = channels_for(old_freqs, key)
+        new = channels_for(new_freqs, key)
+        for name in sorted(set(old) | set(new)):
+            old_labels = old.get(name, set())
+            new_labels = new.get(name, set())
+            if old_labels == new_labels:
+                continue
+            if old_labels and new_labels:
+                kind = "changed"
+            elif old_labels:
+                kind = "removed"
+            else:
+                kind = "added"
+            out.append(make_change(name, kind, key, old_labels, new_labels))
+    out.sort(key=lambda c: (c["date"], c["ch"], c["key"]), reverse=True)
     return out
 
 
-def merge_feed(existing, fresh, generated):
+def defer_unconfirmed_removals(rows, today):
+    """Keep named, date-bounded removal candidates out of the feed for review."""
+    held, publishable = [], []
+    for row in rows:
+        hold_until = UNCONFIRMED_REMOVALS_UNTIL.get((row.get("key"), row.get("ch")))
+        if row.get("type") == "removed" and hold_until and today < hold_until:
+            held.append(row)
+        else:
+            publishable.append(row)
+    return publishable, held
+
+
+def merge_seen_channels(baseline, source, held_unconfirmed):
+    """Advance current observations while retaining prior values for pending checks."""
+    merged = {key: dict(channels) for key, channels in (baseline or {}).items()}
+    held = {(c.get("key"), c.get("ch")) for c in (held_unconfirmed or [])}
+    for key, channels in (source or {}).items():
+        merged[key] = dict(channels)
+    for key, name in held:
+        prior = (baseline or {}).get(key, {}).get(name)
+        if prior is not None:
+            merged.setdefault(key, {})[name] = prior
+    return merged
+
+
+def merge_feed(existing, fresh, generated, replace_satellites=None):
     by_key = {}
+    replace_satellites = (set(replace_satellites) if replace_satellites is not None else None)
 
     def identity(c):
         return (
@@ -328,6 +383,12 @@ def merge_feed(existing, fresh, generated):
 
     for c in (existing or []):
         c = with_dates(c)
+        # Replace only refreshed satellites' current-day rows; a scoped refresh
+        # must preserve same-day changes belonging to other satellites.
+        same_day = c.get("detected_date") == generated
+        touched = {c.get("key"), c.get("from_key"), c.get("to_key")} - {None, ""}
+        if same_day and (replace_satellites is None or touched.intersection(replace_satellites)):
+            continue
         by_key[identity(c)] = c
     for c in fresh:
         c = with_dates(c)
@@ -397,7 +458,9 @@ def main():
 
     raw_fresh = diff(comparison_freqs, source_freqs, snapshot_dates(raw_partial), ar_names,
                      raw_partial["generated"])
-    fresh, held_fresh = split_fresh_changes(raw_fresh, quarantine)
+    publishable_raw, held_unconfirmed = defer_unconfirmed_removals(
+        raw_fresh, raw_partial["generated"])
+    fresh, held_fresh = split_fresh_changes(publishable_raw, quarantine)
     if args.only:
         with open(DATA, encoding="utf-8") as f:
             existing_data = json.load(f)
@@ -409,10 +472,10 @@ def main():
     if quarantine:
         quarantine = json.loads(json.dumps(quarantine))
         append_source_updates(quarantine, held_fresh)
-    print("تغيّرات المصدر: %d · للنشر: %d · محجوبة في سجل بدر: %d"
-          % (len(raw_fresh), len(fresh), len(held_fresh)))
+    print("تغيّرات المصدر: %d · للنشر بعد التعليق: %d · معلّقة للتأكيد: %d · محجوبة في سجل بدر: %d"
+          % (len(raw_fresh), len(fresh), len(held_unconfirmed), len(held_fresh)))
     for c in raw_fresh[:20]:
-        suffix = " [محجوب: بدر]" if c in held_fresh else ""
+        suffix = " [معلّق للتأكيد]" if c in held_unconfirmed else (" [محجوب: بدر]" if c in held_fresh else "")
         print("  %-30s %s → %s  (%s)%s"
               % (c["ch"], c["from"], c["to"], ar_date(c["date"]), suffix))
 
@@ -431,7 +494,10 @@ def main():
         except Exception:  # noqa: BLE001
             old_feed = []
     old_feed = filter_existing_changes(old_feed, quarantine)
-    changes = merge_feed(old_feed, fresh, snap["generated"])
+    changes = merge_feed(
+        old_feed, fresh, snap["generated"],
+        replace_satellites={key for key, _code, _ar in only},
+    )
 
     feed = {"generated": snap["generated"], "source": snap["source"],
             "source_url": snap["source_url"], "telegram": telegram_block(),
@@ -450,9 +516,7 @@ def main():
                            for p in snap["positions"]]}
     with open(FREQS, "w", encoding="utf-8") as f:
         json.dump(light, f, ensure_ascii=False, separators=(",", ":"))
-    merged_seen = dict(baseline_freqs)
-    for k, v in source_freqs.items():
-        merged_seen[k] = v
+    merged_seen = merge_seen_channels(baseline_freqs, source_freqs, held_unconfirmed)
     with open(SEEN, "w", encoding="utf-8") as f:
         json.dump({"generated": raw_snap["generated"], "channels": merged_seen}, f,
                   ensure_ascii=False, separators=(",", ":"))

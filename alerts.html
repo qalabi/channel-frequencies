@@ -412,7 +412,9 @@ document.addEventListener('DOMContentLoaded',initReports);
   function pick(name, stored, chs){
     var cands = candidates(name), cur = null, change = null;
     if (stored) {
-      change = chs.filter(function(c){ return c.from === stored; })[0] || null;
+      change = chs.filter(function(c){
+        return c.from === stored || (Array.isArray(c.from_freqs) && c.from_freqs.indexOf(stored) >= 0);
+      })[0] || null;
       if (change) cur = cands.filter(function(c){ return c.key === change.key; })[0] || null;
       if (!cur) cur = cands.filter(function(c){ return c.label === stored; })[0] || null;
     }
@@ -545,7 +547,7 @@ document.addEventListener('DOMContentLoaded',initReports);
     }
     var limit = 20, rows = items.slice(0, limit), html = '<ol class="latest-change-list">';
     rows.forEach(function(c){
-      var kind = c.type === 'added' ? 'إضافة إرسال' : (c.type === 'removed' ? 'إزالة إرسال' : 'تغيير إرسال');
+      var kind = c.type === 'added' ? 'إضافة إرسال' : (c.type === 'removed' ? 'اختفاء من القمر' : 'تغيير إرسال');
       var oldPlace = c.from_pos || c.pos || '';
       var newPlace = c.to_pos || c.pos || '';
       var oldValue = c.from ? (oldPlace ? oldPlace + ' · ' : '') + c.from : '—';
@@ -557,10 +559,21 @@ document.addEventListener('DOMContentLoaded',initReports);
       var sourceDate = c.source_date || (c.date_src === 'source' ? c.date : '');
       var dateLabel = sourceDate ? arDate(sourceDate) : 'تاريخ غير معلن';
       var detectedLabel = c.detected_date ? ' · اكتُشف في ' + esc(arDate(c.detected_date)) : '';
+      var elsewhere = Array.isArray(c.available_elsewhere) ? c.available_elsewhere : [];
+      var elsewhereHtml = elsewhere.map(function(place){
+        var href = place.url || (place.key ? place.key + '.html' : '');
+        var label = place.pos || place.key || '';
+        var labels = Array.isArray(place.freqs) && place.freqs.length ? ' · ' + fq(place.freqs.join(' / ')) : '';
+        return href ? '<a href="' + esc(href) + '">' + esc(label) + '</a>' + labels : esc(label) + labels;
+      }).filter(Boolean);
+      var availability = elsewhereHtml.length
+        ? '<div class="latest-change-meta">ما زالت موجودة على ' + elsewhereHtml.join('، ') + '</div>'
+        : '';
       html += '<li><div class="latest-change-head"><span class="latest-change-name">' + esc(c.ch) + '</span>' +
         '<span class="latest-change-kind">' + kind + '</span></div>' +
         '<div class="latest-change-values"><span>قديم: ' + fq(oldValue) + '</span><span>جديد: ' + fq(newValue) + '</span></div>' +
-        '<div class="latest-change-meta">تاريخ المصدر: ' + esc(dateLabel) + detectedLabel + ' · المصدر: ' + sourceLabel + '</div></li>';
+        '<div class="latest-change-meta">تاريخ المصدر: ' + esc(dateLabel) + detectedLabel + ' · المصدر: ' + sourceLabel + '</div>' +
+        availability + '</li>';
     });
     html += '</ol>';
     if (items.length > limit) {
