@@ -133,6 +133,9 @@ def main():
     out, seen = [], set()
     for b in blocks:
         loc = re.search(r'<loc>([^<]+)</loc>', b).group(1)
+        rel_chk = loc[len(BASE):]
+        if rel_chk.endswith('.html') and not os.path.exists(os.path.join(ROOT, rel_chk)):
+            continue          # صفحة اتشالت من الريبو = تتشال من الخريطة
         seen.add(loc)
         b2 = re.sub(r'<lastmod>[^<]*</lastmod>', '<lastmod>%s</lastmod>' % lastmod_of(loc), b, count=1)
         out.append(b2)

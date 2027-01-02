@@ -37,7 +37,7 @@ SKIP = {'Adult', 'Erotic'}  # مش بنولّد صفحات عامة للمحتو
 
 def slug(cat):
     s = re.sub(r'[^a-z0-9]+', '-', cat.lower()).strip('-')
-    return 'cat-' + s
+    return 'cat-' + (s or 'other')   # تصنيف عربي بحت (زي «بدون تصنيف») مالوش slug لاتيني
 
 def page_index():
     """(poskey, name) -> filename من صفحات القنوات نفسها"""
@@ -72,10 +72,15 @@ def main():
                 key = (p['key'], c['n'])
                 cat = (c.get('cat') or '').strip() or 'بدون تصنيف'
                 cat_of.setdefault(key, cat)
-    for key, cat in cat_of.items():
-        f = pmap.get(key)
-        if f:
-            bycat.setdefault(cat, []).append((key[1], f))
+    # القنوات اللي خرجت من data.json لسه ليها صفحات — تصنيفها من شارة الصفحة نفسها
+    for (poskey, name), f in pmap.items():
+        cat = cat_of.get((poskey, name))
+        if not cat:
+            h = open(os.path.join(ROOT, f), encoding='utf-8').read()
+            m = re.search(r'<div class="badges">\s*<span class="badge">([^<]+)</span>', h)
+            cat = (m.group(1).strip() if m else '') or 'بدون تصنيف'
+            cat_of[(poskey, name)] = cat
+        bycat.setdefault(cat, []).append((name, f))
 
     cats = []
     for cat, rows in sorted(bycat.items(), key=lambda kv: -len(kv[1])):
